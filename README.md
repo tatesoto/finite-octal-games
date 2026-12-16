@@ -6,6 +6,8 @@ Yuya Yokouchi
 
 [日本語版の論文と解説](README.ja.md) · [Verification guide](VERIFICATION.md) · [BibTeX](papers.bib)
 
+The papers and verification materials are archived on [Zenodo](https://doi.org/10.5281/zenodo.25306346).
+
 Two players take turns removing a permitted number of tokens from one heap. The player who cannot move loses. With finitely many removal amounts and no splitting, the winners for heaps of size $1,2,3,\ldots$ eventually repeat in a cycle.
 
 **What changes if a player who takes exactly $r$ tokens may split the remainder into any two nonempty heaps?**
