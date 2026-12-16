@@ -1,0 +1,672 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=23mm,bottom=24mm,left=24mm,right=24mm]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{link}{HTML}{174F6D}
+\usepackage[unicode,pdftitle={One splitting digit and three-heap arithmetic in finite octal games},pdfauthor={Yuya Yokouchi},colorlinks,linkcolor=link,urlcolor=link,citecolor=link]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\band}{\mathbin{\&}}
+\newcommand{\mex}{\operatorname{mex}}
+\newcommand{\ind}[1]{[#1]}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\pp}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PS}{\mathsf{PSPACE}}
+\newcommand{\NE}{\mathsf{NEXP}}
+\newcommand{\ce}{\Sigma^0_1}
+\newcommand{\lgg}{\mathcal G}
+\newcommand{\lfam}{\mathcal F}
+\newcommand{\Tb}{\mathsf T}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\detokenize{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\gap}{\medskip\noindent}
+\title{\vspace{-14pt}One splitting digit and three-heap arithmetic\\in finite octal games}
+\author{Yuya Yokouchi}
+\date{\small The author is checking the results. This manuscript has not been peer reviewed.\\[3pt]\footnotesize\textcopyright\ 2026 Yuya Yokouchi\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a family of finite octal games indexed by~$k\ge1$ in which the winner on a single heap is independent of~$k$ at every heap size. Two heaps can test divisibility by~$k$. With three heaps, additive equations and tests for losing positions in games~$k$ and~$k+1$ suffice to express multiplication. It follows that satisfiability of these systems is undecidable.
+More generally, we fix a list of affine functions of a common parameter to supply the game indices. Two nonproportional functions suffice for undecidability, even for conjunctions of equations and three-heap tests. For proportional nonconstant functions, every first-order formula with only the parameter free defines an effectively ultimately periodic set. With at most two heaps per test, existential satisfiability is $\NP$-complete for every fixed list.
+The games have thirteen nonzero digits. Only the position of the single splitting digit varies. The nim-values agree at every size when truncated at four. We give a formula for every nim-value and determine the least eventual outcome period of the pairs~$(n,n+216e)$ for each integer~$e\ge1$.
+\end{abstract}
+\noindent\textbf{Keywords:} octal games, divisibility, Presburger arithmetic. \quad
+\textbf{MSC 2020:} 91A46.
+
+\section{Introduction}
+
+Consider two heaps of sizes~$202$ and~$154$. In the game $\lgg_1$ defined in Section~\ref{sec:family} the nim-values are $6$ and $5$, so the first player wins. Forbid the split after removing~$129$ tokens and both values become~$5$, so the second player wins. Yet no single heap changes winner. How much arithmetic can one recover from the outcomes of several heaps when all single heaps agree?
+
+Gu's example~\cite[Theorem~1.2]{gu} of a finite octal game in the sense of Guy and Smith~\cite{guy} has nim-values growing linearly on $37$ residue classes. Adding one varying heap to any fixed position still gives ultimately periodic outcomes. We allow several heap sizes to vary together.
+
+In our family $(\lgg_k)_{k\ge1}$, a split is allowed only after removing~$216k-87$ tokens. Deleting that digit gives the same game for every~$k$ and preserves the locations of the nim-values $0,1,2,3$. In fact, truncating the values at four gives identical sequences. The running maximum through size~$N$ is $N/(54k)+O(1)$. On a common progression, the index~$k$ acts as a divisor.
+\begin{equation}\label{eq:readout}
+ g_k(216x+94)=4\big(1+\lfloor x/k\rfloor\big)\qquad(x\ge0).
+\end{equation}
+Take consecutive terms of this progression. The first player wins exactly when the two quotients differ, that is, when $k\mid(x+1)$. For instance, heaps of sizes~$94$ and~$310$ have values $(4,8)$ for $k=1$ and $(4,4)$ for $k=2$.
+
+Three heaps let us test whether the bitwise exclusive or of two values equals a third. We ask whether a system of such tests and additive equations has a solution in the heap sizes and the index~$k$. When every test uses~$k$, the possible indices form an effectively ultimately periodic set. Allowing some tests to use~$k+1$ lets us express multiplication. Theorem~\ref{th:logic} locates this change in decidability for arbitrary finite lists of affine indices.
+
+\paragraph{Outcome constraints.}
+Write $\pp_r(j;n_1,\ldots,n_r)$ when the sum of heaps of sizes $n_i$ is a second-player win in $\lgg_j$. All heaps in one atom have the \emph{same} rule. We study formulas over $\N=\{0,1,\ldots\}$ with addition, equality, $0,1$ and these predicates up to some fixed arity $r$. Order may be used since inequalities admit additive slack variables. Constants and integer coefficients are encoded in binary. The input to the satisfiability problem is the formula.
+
+A fixed, finite, nonempty list $\lfam$ of integer affine functions positive on a common tail supplies the allowed indices $j=f(t)$, $f\in\lfam$. The parameter $t$ ranges over the positive integers for which all indices are positive. It is shared by all atoms, and may also occur in additive constraints. We ask whether some $t$ and heap variables satisfy the formula. In the unrestricted case indices are arbitrary positive variables. A list is \emph{proportional} if all its coefficient pairs are proportional over $\mathbb Q$; a singleton always is. Proportionality refers to the indices~$j$ themselves.
+
+\begin{theorem}\label{th:logic}
+The following entries are completeness results for existential satisfiability. They hold even for conjunctions without negations or disjunctions.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Allowed indices & $r=1$ & $r=2$ & $r\ge3$\\
+\midrule
+Proportional affine list & $\NP$ & $\NP$ & $\PS$\\
+Nonproportional affine list & $\NP$ & $\NP$ & $\ce$\\
+Unrestricted & $\NP$ & $\NE^{*}$ & $\ce$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small $^{*}$The hardness part of this entry assumes the NEXP lower bound of Barros, Cadilhac and P\'erez~\cite[Corollary~2.3]{bcp}. The upper bound follows from~\cite{low}.}\par\smallskip
+For a proportional list of nonconstant functions and any fixed arity, the truth set in $t$ of every first-order formula with $t$ as the only free variable is effectively ultimately periodic. This also holds for every affine list when $r\le2$.
+\end{theorem}
+
+Here $\ce$-completeness means completeness for computably enumerable sets under computable many-one reductions. The finite complexity bounds use polynomial-time many-one reductions. The polynomial-time equivalence between the unrestricted two-heap problem and existential Presburger arithmetic with divisibility is independent of the starred lower bound. In particular the two-heap problem is decidable by the classical theorem of Beltiukov and Lipshitz~\cite{bel,lip}.
+
+\paragraph{Relation to earlier work.}
+The linear growth in Gu's example~\cite{gu} and in our games is confined to certain residue classes. Appendix~\ref{app:g350} gives a second one-split example with three recurring values per high band. Our construction varies the divisor in~\eqref{eq:readout} without changing the progression or the low values. The proof controls two columns of heaps and uses two pairs of split options to supply every earlier group of four nim-values.
+
+Starchak~\cite[Theorems 1 and 3]{starchak} characterizes finite-automaton recognition by existential arithmetic with bitwise minimum, and obtains computably enumerable relations by adjoining concatenation. In our setting neither concatenation nor multiplication by the parameter is supplied. We derive a common variable shift from two nonproportional scales and use it to verify multiplication. The contrast with one-parametric Presburger arithmetic~\cite{bgw,ms} concerns fixed binary XOR applied \emph{after} division. It differs also from parametric B\"uchi arithmetic~\cite{kms}, where the parameter is the radix of a valuation predicate.
+
+\section{The octal family}\label{sec:family}
+
+In a finite octal game the $s$th digit after the point specifies the numbers of nonempty heaps that may remain after removing $s$ tokens from a single heap. Write $D_i$ for the removal amounts permitting exactly $i$ such heaps; the digit is $\sum_{i=0}^2 2^i\ind{s\in D_i}$. Brackets denote indicators. We take integer part zero and use normal play, with no pass. Equal parts are allowed. For $k\ge1$ put
+\begin{equation}\label{eq:code}
+\begin{aligned}
+ P&=216k,\quad M=18k-7,\quad d=P-87=12M-3,\\
+ D_0&=\{1,5,23\},\qquad D_2=\{d\},\\
+ D_1&=\{5,7,9,12,15,43,45,84,108,132\}.
+\end{aligned}
+\end{equation}
+The resulting game $\lgg_k$ has length $\max(132,d)$ and thirteen nonzero digits. Only digit $d$ permits splitting, and that digit is $4$. For $k=1$ the splitting digit is at 129 and the final digit is at 132. The nim-sequence $g=g_k$ is defined by $g(0)=0$ and, for $n>0$,
+\[
+ g(n)=\mex\bigl(\{0:n\in D_0\}\cup\{g(n-s):s\in D_1,\ s<n\}
+ \cup\{g(x)\xor g(y):x,y\ge1,\ x+y=n-d\}\bigr).
+\]
+Here $\mex$ is the least missing nonnegative integer and $\xor$ is bitwise exclusive or. By the Sprague--Grundy theorem, $\pp_r$ holds precisely when the XOR of the $r$ nim-values is zero. Let $h$ be the sequence obtained by deleting the splitting digit, so the last set in the recurrence is omitted.
+
+\begin{theorem}\label{th:game}
+The maximum of $h$ is 5. For all $k\ge1$ and $n\ge0$,
+\begin{equation}\label{eq:formula}
+ g_k(n)=h(n)+4\max\left(0,\fl{\frac{n-94}{P}}\right)\ind{h(n)\ge4}
+                +\ind{n\in\{P-14,P-12\}} .
+\end{equation}
+In particular $\min(g_k(n),4)=\min(h(n),4)$ for every $n$. Both $h$ and the common one-heap outcome word have least eventual period 216 and least onset 4.
+\end{theorem}
+
+\subsection{The split-free sequence}
+
+Write $n=12t+r$ with $1\le r\le12$ for $n>0$; here $t$ is a row number. For the word
+\[
+ W=(2,0,2,4,0,2,0,4,2,0,2,4,5,4,0,4,5,4)
+\]
+indexed from zero, the formula is $h(0)=h(3)=0$ and otherwise
+\begin{equation}\label{eq:h}
+ h(n)=\begin{cases}
+ W_{t\bmod18},&r\in\{10,12\},\\
+ (r\bmod2)+2\big((t\bmod2)\xor\ind{r\in\{3,8\}}\big),&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Indeed the first four rows, computed directly, are
+\[
+ \mathtt{100010121212},\quad \mathtt{321232303030},\quad
+ \mathtt{103010121212},\quad \mathtt{321232303434}.
+\]
+For $n>48$, the odd steps 7 and 43 reach the same ordinary column three rows apart except at $r=5,7$, where that column is special. At $r=5$ use 9 and 45 instead, and at $r=7$ use 5 and 15, reaching columns 2 and 4 one row apart. Thus both values below four of parity opposite to $n$ occur. No odd step supplies the proposed mex: it gives a low value of opposite parity or, at an odd parent, a value at least four.
+
+Outside columns 10 and 12 every even step removes an odd number of rows, toggling the second bit. Reaching the exceptional size 3 gives zero at an odd parent, harmlessly; the step 12 always supplies the toggled value. In the special columns, put $E=\{1,7,9,11\}$. It remains to check
+\[
+ \mex\bigl(\{1,3\}\cup\{W_{(t-e)\bmod18}:e\in E,\ e\le t\}\bigr)=W_{t\bmod18}.
+\]
+At $t=4,\ldots,10$ the left side reads $0,2,0,4,2,0,2$. From $t=11$ all four lags occur; substitution for $t\bmod18=0,\ldots,17$ gives exactly $W$. This proves~\eqref{eq:h} by induction. The outcome word fails shifts 108 and 72 at sizes 4 and 10 respectively. Any eventual period induces a period of the cyclic 216-block, and every proper divisor of 216 divides 108 or 72. The mismatch at 3 and 219 proves the onset assertion as well.
+
+\subsection{The splitting rule}
+
+Let $G$ be the right-hand side of~\eqref{eq:formula}. Call values below four low and write a high value as $4b+a$ with band $b\ge1$ and tag $0\le a<4$. The high heaps of any band $b$ lie in columns 10 and 12 of rows
+\begin{equation}\label{eq:rows}
+ 18k(b-1)+18i+j,\qquad 0\le i<k,\quad j\in\{7,11,12,13,15,16,17,21\},
+\end{equation}
+with the two heaps of row 3 added to band 1. The tag is zero in odd rows and one in even rows except in row $M+5$, where it is two. These facts follow from~\eqref{eq:h}; in particular the last correction in~\eqref{eq:formula} applies only at high heaps.
+
+We prove $g_k(n)=G(n)$ by induction on $n$. The options without splitting have exactly the same low values under $G$ as under $h$. They supply every required low value and avoid the proposed value whenever it is low.
+
+\paragraph{Low targets.}
+Two low children have XOR of parity opposite to $n$, since $d$ is odd, unless one child has size 3. In that case the other has size $y=n-12M$. Since $12M=132+216(k-1)$, the indices $y$ and $n-132$ differ by a multiple of 216. If $y\ge4$, then $h(y)=h(n-132)$ by periodicity, so any low result already occurs via the direct step 132. For $y=1,2,3$ the parent values are $3,2,1$ and the options are $1,0,0$. The exceptional parent of size 3 admits no split.
+
+Two children in distinct bands, counting the low values as band zero, give XOR at least four. For two high children in the same band, write their rows as $u,v$ and columns as $r,s$. The parent has row $u+v+M+1$ and column $r+s-15\in\{5,7,9\}$. Its value is 1 for an even row sum $u+v$, and 3 for an odd one. An XOR of 1 requires tags 0 and 1, with odd row sum; an XOR of 3 requires 1 and 2, with even row sum. Neither equals the target.
+
+\paragraph{High targets.}
+A high heap has even size, so it cannot split into two high heaps. Each high option therefore belongs to the band of its unique high child. For a parent in row $t$, column $r$, and a high child in row $u$, column $s$, the other child has size
+\begin{equation}\label{eq:mate}
+ 12(t-u-M)+3+r-s.
+\end{equation}
+For $t-u\ge M+1$ the alternatives $s=10,12$ have the same high value and their partners have values 1 and 3 in some order, since their columns are 1 and 3 or 3 and 5 of the same positive row.
+
+For a target in band $b\ge2$ take in each earlier band $a$ the two rows $18k(a-1)+7$ and $18k(a-1)+12$. Their tags are 0 and 1. The gaps are at least $18k-5=M+2$, so~\eqref{eq:mate} supplies all four tags in every earlier band.
+
+Within the target band, direct high options change row parity and hence tag. Each positive tag has a tag-zero predecessor one row earlier. A split within the band requires $t-u\ge M$. After subtracting the common row origin $18k(b-1)$, the last row is $M+10$ and the last four local rows are $M+4,M+5,M+6,M+10$. The only possible donors are row 7 and, in band 1, row 3. Row 7 can serve only the last row; row 3 can serve the last four. The gap from row 7 is $M+3$, and the gaps from row 3 are $M+1,M+2,M+3,M+7$. Thus equality at $M$ never occurs. All these donors have tag zero and the targets have even tags, so no such split supplies the proposed value. At row $M+5$ the alternatives in row 3 supply tag 1 in addition to the direct tag 0. This completes the mex verification and the proof of Theorem~\ref{th:game}.
+
+\begin{cor}\label{cor:rate}
+Equation~\eqref{eq:readout} holds. For $n\ge P-11$,
+\[
+ g_k(n+P)=g_k(n)+4\ind{g_k(n)\ge4},\qquad
+ \max_{0\le i\le N}g_k(i)=\frac{N}{54k}+O(1).
+\]
+The error in the second assertion is bounded independently of $k$. The range of every $g_k$ is $\{0,1,\ldots,6\}\cup\{4b,4b+1:b\ge2\}$.
+\end{cor}
+\begin{proof}
+In~\eqref{eq:h}, $h(216x+94)=4$, and neither correction site lies in that progression. For $n\ge P-11$ both corrections vanish and the floor is nonnegative. The shift fails at $P-12$, where 6 becomes 9. Band $b\ge2$ begins at $P(b-1)+94$ and has only tags 0 and 1. Together with the first band's tags this gives the range and the uniform maximum estimate.
+\end{proof}
+
+\section{Outcomes of sums}
+
+Any fixed finite impartial position, kept fixed independently of $k$, has some nim-value $a$. Its sum with a heap of size $n$ in $\lgg_k$ is losing precisely when $g_k(n)=a$. For $a<4$ these sets are identical for all $k$, while for $a\ge4$ they are finite for each $k$. The resulting periodic tail is independent of $k$, but its onset need not be: the last occurrence of 6 is at $216k-12$.
+
+\begin{prop}\label{pr:diagonal}
+For $e\ge1$, the first-player wins among pairs $(n,n+216e)$ in $\lgg_k$ have density
+\[
+ \frac{2}{27}\min(1,e/k).
+\]
+The least eventual period is $216k$ if $e<k$, and 216 otherwise.
+\end{prop}
+\begin{proof}
+In each interval $[216q+94,216q+309]$, $q\ge0$, the high heaps have offsets from $216q$ in
+\[
+ \mathcal B=\{94,96,142,144,154,156,166,168,190,192,202,204,214,216,262,264\}.
+\]
+It suffices to consider $n\ge\max(94,216k-11)$. This discards the initial exception at $3$, the high heaps $46,48$ before the first displayed block, and both corrections in~\eqref{eq:formula} for either member of the pair. On this tail the low values and the high tags agree at $n$ and $n+216e$. Thus the pair wins exactly at high heaps for which
+$\lfloor q/k\rfloor<\lfloor(q+e)/k\rfloor$. There are $\min(k,e)$ consecutive active blocks per $k$ blocks. If $e<k$, the gap from the last win to the next first win is $216(k-e)+46$, uniquely longest per period. Otherwise the 216-block has 16 wins, excluding period 72, and residues 0 and 108 differ, excluding period 108.
+\end{proof}
+
+\begin{prop}\label{pr:total}
+Let $k<j$, allowing $j=\infty$ for the split-free game. The smallest total size of a position distinguishing the outcomes in the two games is $216k+140$ with at most two heaps and $216k+33$ with at most $r$ heaps for any $r\ge3$.
+\end{prop}
+\begin{proof}
+Put $N=216k-14$. The first changes occur at $N,N+2$ (5 in $\lgg_j$, 6 in $\lgg_k$), and the next at $N+108$. The first high heap is 46, of value 4; the first of value 5 is 154. Two changed heaps cost at least $2N>N+154$. With one changed heap at $N$ or $N+2$, a second heap of value 5 or 6 costs at least 154. A later change needs at least another 46 tokens, again giving a total of at least $N+154$. For arbitrarily many heaps the remaining XOR cannot be high below cost 46, and at cost 46 its only possible high value is 4. Thus the lower bound is $N+47$ in this case. The positions $(N,154)$ and $(N,46,1)$ attain the respective bounds.
+\end{proof}
+
+For a fixed $k$, the graph of $g_k$ is Presburger definable by~\eqref{eq:formula}. Thus $\pp_2$ is Presburger definable as equality of two values. In contrast, put $a(u)=216k(u-1)+94$ for $u\ge1$. The triple
+\[
+ \big(a(u),a(u+1),a(2u+1)\big)
+\]
+is losing precisely when $u\xor(u+1)=2u+1$, that is, when $u+1$ is a power of two. This is not an ultimately periodic condition on $u$. Hence $\pp_3$ is not Presburger definable even at fixed $k$, by the characterization of Presburger sets as semilinear sets~\cite{gs}.
+
+\section{One and two heaps}\label{sec:two}
+
+All upper bounds below allow arbitrary Boolean combinations in the quantifier-free part. Auxiliary variables for intermediate sums avoid duplicating subexpressions; subtractions can be moved across additive equalities and inequalities. Positive conjunctions of additive constraints alone already give $\NP$-hardness by encoding Boolean variables in $\{0,1\}$ and requiring at least one true literal per clause.
+
+The one-heap predicate is independent of the index and given by a fixed ultimately periodic set. This gives the $\NP$ upper bound by integer programming~\cite{pap}. For the two-heap predicate, write
+\[
+ u(n)=\max(0,n-94),\qquad
+ z\le u(n)<z+216j,\qquad 216j\mid z.
+\]
+There is a unique nonnegative $z$ satisfying these conditions. At a high heap it determines the band injectively for a fixed $j$; the tag is given by $h(n)-4$ plus the correction in~\eqref{eq:formula}. These tag and low-value tests are Presburger formulas of constant size. Choosing one witness $z$ per occurrence suffices for either polarity of a two-heap atom: in the high case compare the witnesses and tags, and otherwise compare the low values or reject a mixed pair. This is a polynomial-size translation into existential Presburger arithmetic with divisibility (EPAD).
+
+If $j$ is affine in $t$, one may instead impose $z=216j w$ for a fresh nonnegative $w$. This is a term in one-parametric Presburger arithmetic: only multiplication by $t$ is added to linear arithmetic. The existential upper bound follows from Mansutti and Starchak~\cite[Theorem 3]{ms}. The same translation inside arbitrary quantifiers gives an effectively ultimately periodic truth set by~\cite[Theorem 1.15]{bgw} and effective elimination~\cite{ms}.
+
+For unrestricted indices, observe that for $j\ge1$, $x\ge0$,
+\begin{equation}\label{eq:div}
+ j\mid x\quad\Longleftrightarrow\quad
+ \pp_2\big(j;216x+94,216(x+j-1)+94\big).
+\end{equation}
+Indeed the two floors in~\eqref{eq:readout} agree exactly at remainder zero. Thus natural-number EPAD reduces back to our problem. For clarity, the following details establish hardness even for positive conjunctions over natural numbers when starting from the signed homogeneous systems in~\cite[Corollary 2.3]{bcp}.
+
+Replace each positive variable by $1+x$ with $x\in\N$. Move negative terms across equalities and inequalities. For nonnegative forms $U,V$, write $U\le V$ as $U+s=V$ and $U<V$ as $U+1+s=V$ with a fresh natural slack variable $s$. These substitutions preserve conjunctions and increase the size only polynomially.
+
+For $u,v\ge0$, a zero product is equivalent to $(u+1)\mid v$ and $(v+1)\mid u$: if both are positive each would exceed the other. Express any signed linear form $F$ as $F^+-F^-$ with nonnegative parts of zero product, so that $|F|=F^++F^-$. For an atom $F\mid G$, choose $b\in\{0,1\}$ with $b\le |F|$ and impose
+\[
+ (1-b)|F|=0,\qquad (1-b)|G|=0,\qquad (|F|+1-b)\mid |G|.
+\]
+The first two equalities are zero-product tests. If $F=0$ they force $G=0$; otherwise $b=1$ and the last atom is the original divisibility. All divisors used in~\eqref{eq:div} are now positive. This proves the $\NE$ lower bound, and~Lechner, Ouaknine and Worrell~\cite{low} give the matching upper bound. For general EPAD, write integer variables as differences of naturals. Define the absolute values and the bit $b$ outside the Boolean formula, imposing $b\le |F|$ and $(1-b)|F|=0$. These constraints determine $b$ uniquely. Replace each atom in place by the conjunction of the other two tests. This also handles negated atoms and costs only polynomial size.
+
+The existential restriction matters. With unrestricted indices, the full first-order theory for two heaps defines $\operatorname{lcm}(x,x+1)$ for $x>0$ by least positive common divisibility. This number is $x^2+x$, so squares and hence products are definable.
+
+\section{Three heaps at a common scale}\label{sec:scale}
+
+For nonnegative $a,b,c$, abbreviate
+\[
+ \Tb_j(a,b,c)=\pp_3(j;216a+94,216b+94,216c+94),\qquad
+ F_j(a)=1+\lfloor a/j\rfloor.
+\]
+Equation~\eqref{eq:readout} gives
+\begin{equation}\label{eq:test}
+ \Tb_j(a,b,c)\quad\Longleftrightarrow\quad F_j(a)\xor F_j(b)=F_j(c).
+\end{equation}
+A primitive-positive definition uses existential quantifiers and conjunctions of atoms only. In particular a fixed number of copies of a variable can be added, but products of variables are not primitive.
+
+\begin{lemma}\label{lem:copy}
+For any allowed index $j$ there are primitive-positive definitions of a copy of $\N$ with addition, order, $0,1$, and bitwise XOR and AND. The representative of $u$ in this copy is $U=ju$.
+\end{lemma}
+\begin{proof}
+For $A>0$, $\Tb_j(2A-1,2A,0)$ tests $j\mid A$. The two consecutive quotients must differ, and at a change the XOR is one exactly when $2A/j$ is even. Taking $A=U+j$ tests membership, including $U=0$. Addition and order are inherited; the representative of 1 is $j$. On representatives $U,V,W$ the test
+\[
+ \Tb_j(4U,4V+j,4W+2j)
+\]
+says $(4u+1)\xor(4v+2)=4w+3$, equivalently $u\xor v=w$. Finally $2(u\band v)=u+v-(u\xor v)$ defines bitwise AND.
+\end{proof}
+
+\paragraph{A space lower bound.}
+One copy suffices for $\PS$-hardness. For a polynomial-space deterministic machine on a given input, let $F$ be a polynomial-size Boolean circuit computing the next configuration from $m$ bits, let $s$ be the initial configuration and $C$ the acceptance test. Halting configurations may be made absorbing. Choose $L\ge1$ with $L+1$ a power of two, tested by $L\band(L+1)=0$. Let $U_1,\ldots,U_m\le L$ encode the successive configurations in their bit columns. Evaluate the circuits bitwise, using $L\xor x$ for NOT and $0,L$ for constant truth values. Impose
+\[
+ U_i=(2F_i(U)+s_i)\band L\quad(1\le i\le m),
+ \qquad C(U)\ge1 .
+\]
+If $L=2^h-1$, the least significant column is $s$ and each next column is the transition of the preceding one. A satisfying assignment is exactly an accepting finite prefix. Gate variables keep the conjunction polynomial in size. All constraints lie in the copy of Lemma~\ref{lem:copy}.
+
+\paragraph{Proportional indices.}
+Write the fixed list as $c_i l(t)$, where $c_i$ are positive integer constants and $l$ is an integer affine function positive on the parameter domain. This follows by dividing a coefficient pair by its gcd. Suppose first that $l$ is nonconstant. Set $K=216l(t)$ and expand each number as $n=Kq+s$, $0\le s<K$.
+
+For every formula, its satisfying assignments in these coordinates form a finite union of products
+\begin{equation}\label{eq:rect}
+ R(\boldsymbol q)\ \times\ S(t,\boldsymbol s),
+\end{equation}
+with $R$ recognized by a finite automaton on synchronized, zero-padded binary words and $S$ Presburger definable. The automaton for $R$ is independent of $t$. For example, $n_1+n_2=n_3$ is the union over $\epsilon=0,1$ of the products given by
+\[
+ q_1+q_2+\epsilon=q_3,\qquad s_1+s_2=s_3+\epsilon K .
+\]
+The first equation involves only quotients. The second is linear in $t$ and the remainders because the carry is fixed. Equality is coordinatewise. The constants $0,1$ have quotient zero, and repeated doubling and addition suffice for binary constants and coefficients. To use $t$ itself as an operand, split on its quotient $j=\lfloor t/K\rfloor$. Only finitely many $j$ occur since $K$ grows linearly with positive slope. Each case fixes the quotient track and imposes $t=jK+s$ on the other factor.
+
+For an atom with index $c l(t)$, use $h(s)$ at $q=0$ and $h(216+s)$ at $q>0$. At a high heap the band is
+\[
+ 1+\max\left(0,\fl{\frac{q-\ind{s<94}}{c}}\right),
+\]
+and the correction in~\eqref{eq:formula} applies when $q=c-1$ and $s\in\{K-14,K-12\}$. After these finite splits, the XOR of a fixed number of values is checked by a binary automaton on the quotients. Indeed division by a fixed integer with remainder is Presburger definable, and XOR is checked bit by bit.
+
+Finite unions of~\eqref{eq:rect} are effectively closed under Boolean operations relative to the valid domains and under projection of any pair $(q,s)$: the bound on $s$ is independent of $q$. Binary regular relations are closed under projection, allowing arbitrary zero padding of the retained tracks. This proves the representation by induction. When the heap variables are all quantified, the remaining Presburger condition on $t$ is effectively ultimately periodic.
+
+For the existential fragment one need not construct a union explicitly. Name intermediate terms by addition constraints, using repeated doubling for binary coefficients. Guess the truth of each atom and the finite cases just described, including carries. A branch consists of a polynomial-size existential Presburger problem and an intersection of polynomially many fixed binary automata on the quotient tracks. The former is in $\NP$ and the latter in $\PS$: store one state per automaton and guess a common column of bits at each step. The product has at most exponentially many states, so a binary counter of polynomial length suffices to bound a shortest accepting path. This gives a nondeterministic polynomial-space procedure, hence a deterministic one by Savitch's theorem. Fixed lists of constant indices have the same space upper bound by applying fixed automata directly to the original variables. When all indices are constant, a free $t$ may be used as a heap size; its truth set is binary recognizable but need not be ultimately periodic, as the Mersenne example shows.
+
+\section{Three heaps at two nonproportional scales}\label{sec:hard}
+
+Fix $\phi(t)=at+b$ and $\psi(t)=ct+\eta$ with $a\eta-bc\ne0$, both positive on a common tail. We use only the two predicates $\Tb_{\phi(t)}$ and $\Tb_{\psi(t)}$. These abbreviate three heaps from the single progression $216\N+94$ in each game. All further definitions are primitive positive.
+
+In the two copies of Lemma~\ref{lem:copy} the representatives of the same number need not agree. To relate the copies, we use just one linear equality on representatives. Its effect is to shift arbitrarily long binary words by a common, existentially chosen width.
+
+\begin{lemma}[Shift]\label{lem:shift}
+After possibly exchanging $\phi,\psi$, there exist fixed integers $t_0$ and $H=2^u\ge4$ such that one can restrict $t$ to exactly the values $t_0+H^w$, $w\ge1$. In the $\psi(t)$-copy one can then define the number $T=t-t_0$ and the relation $y=Tx$ for arbitrary $x$.
+\end{lemma}
+
+\begin{proof}
+Choose $t_0\ge1$ so that every function in $\lfam$ is positive for all $t\ge t_0$. Suppose first that $a,c>0$. Exchange the functions if necessary to make $a\eta-bc>0$, then increase $t_0$ until
+\[
+ c\phi(t)=AT+B,\quad a\psi(t)=AT+D,\quad
+ A=ac,\quad B=c\phi(t_0),\quad D=a\psi(t_0),\quad A<B<D<2B.
+\]
+Take $H=2^u>(A+B)(A+D)$ and require $T\ge1$. In either copy, a positive power $s=H^w$, $w\ge1$, is tested by $s\ge H$, $s\band(s-1)=0$, and $H-1\mid s-1$, the latter a linear equality with an auxiliary variable. Here we use $2^i-1\mid 2^j-1$ if and only if $i\mid j$ for positive $i,j$, by reduction modulo $2^i-1$.
+
+Pair a value $y$ in the $\psi(t)$-copy with a value $z$ in the $\phi(t)$-copy by imposing
+\begin{equation}\label{eq:pair}
+ (AT+D)y=(AT+B)z.
+\end{equation}
+This is just $aY=cZ$ on representatives $Y=\psi(t)y$, $Z=\phi(t)z$. Pair $y=As+B$ and $z=As'+D$, where $s,s'$ are positive powers of $H$ in their respective copies. The ratio $z/y$ lies strictly between 1 and 2. If $s'>s$, then $s'\ge Hs$ gives $z>2y$; if $s'<s$, then $s\ge Hs'$ gives $z<y$. Hence $s=s'$ and~\eqref{eq:pair} gives $s=T$. Conversely every such $T$ satisfies the constraints.
+
+Call a number sparse if each base-$H$ digit is 0 or 1. This is definable in either copy: choose $R\ge1$ with $(H-1)R+1$ a power of two and impose $x\band R=x$. The possible masks are exactly $R=(H^m-1)/(H-1)$, $m\ge1$.
+
+Choose sparse $\alpha,\beta$ in the $\psi(t)$-copy and sparse $\gamma,\delta$ in the $\phi(t)$-copy. Pair
+\[
+ y=A\alpha+B\beta,\qquad z=A\gamma+D\delta .
+\]
+No digit sum in either expansion of~\eqref{eq:pair} exceeds $(A+B)(A+D)<H$. With negative digit indices read as zero, we prove by induction on $i$ that
+\[
+ \beta_i=\delta_i,\qquad \alpha_i=\gamma_i=\beta_{i-w}.
+\]
+Indeed all earlier corresponding digits agree. Comparing digit $i$ and cancelling the common earlier terms gives
+\begin{equation}\label{eq:digit}
+ A\big(D\alpha_i-B\gamma_i-(D-B)\beta_{i-w}\big)+BD(\beta_i-\delta_i)=0 .
+\end{equation}
+The expression in parentheses has magnitude at most $D$. Since $BD>AD$, we have $\beta_i=\delta_i$. The remaining equality forces $\alpha_i=\gamma_i=0$ if $\beta_{i-w}=0$ and both 1 otherwise. Thus $\alpha=T\beta$. Conversely these choices with $\gamma=\alpha$, $\delta=\beta$ always work.
+
+If one function is constant, call it $\psi(t)=\eta$. Again take $t_0$ on the common positive tail, large enough that $B=\phi(t_0)>A=a>0$, $H=2^u>A+B$. The representative $\eta(t-t_0)$ makes $T$ directly available in the $\psi(t)$-copy, so require it to be a positive power of $H$. Choose sparse $\alpha,\beta$ there and sparse $\delta$ in the other copy. Impose $A\alpha+B\beta=\phi(t)\delta$ by multiplying the representative of $\delta$ by $\eta$ and comparing it with the corresponding linear sum of representatives. At digit $i$ we have
+$A\alpha_i+B\beta_i=A\delta_{i-w}+B\delta_i$.
+Since $B>A$, we again get $\beta=\delta$ and $\alpha=T\beta$, with the converse immediate.
+
+Finally every $x$ is $\sum_{i=0}^{u-1}2^i\beta^{(i)}$ for sparse $\beta^{(i)}$, by distributing its binary digits according to their exponents modulo $u$. Apply the sparse construction to each of the fixed number $u$ of summands and take the same linear combination of the outputs.
+\end{proof}
+
+\begin{lemma}[Multiplication]\label{lem:mult}
+In the copy of Lemma~\ref{lem:shift}, one can define $xy=z$ for $0\le x,y,z<T/2$.
+\end{lemma}
+\begin{proof}
+Choose $\mu\ge1$ with $Q=1+T\mu-\mu$ a power of two. Then $Q=T^\ell$ and $\mu=1+T+\cdots+T^{\ell-1}$ for some $\ell\ge1$. Say that a word $U$ is admissible if
+\[
+ U<Q,\qquad U\band(T\mu/2)=0 .
+\]
+Each of its $\ell$ base-$T$ digits is then less than $T/2$. Halving an even number means introducing a variable whose double is that number.
+
+We retain the shift $T$ from Lemma~\ref{lem:shift} and reuse the letters $A,B,D$ for words in base $T$. The digits of $A$ are the successive quotients of $x$ by powers of two, and those of $B$ are the successive doubles of $y$. The bits in $R$ select the terms of $B$ to copy into $C$. The word $S$ stores their suffix sums. The words $D$ and $E$ drop the lowest digit of $A$ and $S$, respectively. Require all seven words to be admissible and impose
+\begin{equation}\label{eq:pack}
+\begin{aligned}
+ A&=x+TD, & A&=2D+R, & R\band \mu&=R,\\
+ B&=(2TB+y)\band(Q-1), & C&=B\band(TR-R),\\
+ S&=z+TE, & S&=E+C.
+\end{aligned}
+\end{equation}
+All products by $T$ use the shift lemma. The digits $R_i$ are bits. There is no carry in $2D+R$ or $E+C$. The first line is therefore the binary expansion $A_0=x$, $A_i=2A_{i+1}+R_i$ with $A_{\ell}=0$. The second gives $B_i=2^i y$; the mask $TR-R$ has digit $T-1$ when $R_i=1$ and 0 otherwise. Consequently $C_i=R_i B_i$. The last line gives $S_0=z$, $S_i=S_{i+1}+C_i$ with $S_{\ell}=0$. It follows that $z=\sum_i R_i 2^i y=xy$.
+
+Conversely take $\ell$ to be the binary length of $x$, or 1 for $x=0$. If $x>0$ then every $B_i$ is at most $xy=z$; when $x=0$ only $B_0=y$ is needed. Each suffix sum of the $C_i$ is at most $z$. The indicated expansions are admissible and satisfy~\eqref{eq:pack}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:logic}]
+A finite system of equations of addition and multiplication over $\N$ can be translated into the $\psi(t)$-copy, requiring every original variable to be less than $T/2$. If the system has a solution, choose $T=H^w$ larger than twice every entry in that solution. Conversely the lemmas recover a solution from any satisfying assignment. The Davis--Putnam--Robinson--Matiyasevich theorem~\cite{mat} gives $\ce$-hardness. Membership follows by enumerating assignments and using~\eqref{eq:formula}. Unrestricted indices include this special case. For predicates on exactly $r>3$ heaps the unused heaps can have size 2 and nim-value zero.
+\end{proof}
+
+The distinction is already present between indices $t$ and $t+1$. With the single index $t$, first-order truth as a function of $t$ is effectively ultimately periodic. With both indices, even emptiness of the set defined by an existential conjunction is undecidable. Each individual position still has a nim-value given by~\eqref{eq:formula}.
+
+\appendix
+\section{Octal notation}
+The 132 digits following the point in the code of $\lgg_1$ are, in order,
+\[
+\begin{array}{r@{\qquad}l}
+1\text{--}44 & \mathtt{10003020200200200000001000000000000000000020} \\
+45\text{--}88 & \mathtt{20000000000000000000000000000000000000020000} \\
+89\text{--}132 & \mathtt{00000000000000000002000000000000000000004002}
+\end{array}
+\]
+The integer part is zero. Replacing digit 129 by zero gives the split-free code. For $k\ge2$ append $216k-220$ zeros and then a final 4 to that split-free code.
+
+
+\section{Multiplication with five three-heap tests}\label{sec:direct}
+For unrestricted indices we give a primitive-positive definition independent of the shift construction. For $a\ge1$, put $D(j,a):\Leftrightarrow \Tb_j(2a-1,2a,0)$, which tests $j\mid a$. Write $W(q)$ for
+\[
+ q=c+2,\qquad \Tb_1(c,c+1,2c+2)\qquad\text{for some }c\ge0.
+\]
+This says that $q$ is a power of two at least 2: $(q-1)\xor q=2q-1$ if and only if $(q-1)\band q=0$.
+
+First impose a quadratic bound with two tests. Define $C(b,q)$ by
+\[
+ b=j+1,\qquad W(q),\qquad q=a+3j+1,\qquad \Tb_j(a,a+j,2a+2j)
+\]
+for some $j\ge1$, $a\ge0$. Write $a=js+r$, $0\le r<j$. The last test gives
+\[
+ (s+1)\xor(s+2)=2s+3+\lfloor 2r/j\rfloor.
+\]
+The left side is odd, so the floor is zero and $A=s+2$ is a power of two. Thus $q=b+(b-1)A+r>A$ is a power of two, whence $A\mid b+r<2b$. If $A>b$, we get $b+r=A$, hence $q=bA$. Then $b$ is also a power of two, contradicting $b<A<2b$. If $A=b$, then $r=0$; if $A<b$, then $q\le b+(b-1)^2+b-2$. In particular $q\le b^2$. Conversely $C(b,b^2)$ holds for every power of two $b\ge2$ by taking $a=(b-1)(b-2)$.
+
+For $x,y,z\in\N$ let $X=2x+1$, $Y=2y+2$ and $Z=4z+4x+2y+2$. Require
+\[
+ \begin{aligned}
+ &X,Y\le u,\qquad u+v=X+Y,\qquad \Tb_u(X,Y,2u),\\
+ &C(b,q),\qquad b\le u\le2b,\qquad Z\le4q,\\
+ &D(4u,4Z),\qquad D(4u+1,4Z+v)
+ \end{aligned}
+\]
+for some $u,v,b,q$. On the first line the two quotients plus one belong to $\{1,2\}$ and have XOR equal to 3. Thus $u=\max(X,Y)$ and $v=\min(X,Y)$. On the last line $Z=ut$ with $t\le4u$ and $t\equiv v\pmod{4u+1}$. Consequently $t=v$ and $Z=XY$, or $z=xy$. Conversely if $z=xy$, choose these $u,v$ (distinct by parity), the largest power of two $b\le u$ and $q=b^2$. All the constraints hold, and exactly five atoms of the form~\eqref{eq:test} have been used.
+
+\section{A one-split game with three values per high band}\label{app:g350}
+In $\lgg_1$ only $4m$ and $4m+1$ occur in each band $m\ge2$. Can a third value occur in every such band while deleting the split still preserves all one-heap outcomes? The following 350-digit game realizes $4m+2$ as well. Its values grow on twelve residue classes modulo 224, compared with sixteen modulo 216 for $\lgg_1$.
+
+Use the notation and recurrence of Section~\ref{sec:family} with
+\[
+\begin{aligned}
+D_0&=\{1,82,84,110,112,180,182,348,350\},\\
+D_1&=\{3,5,9,11,13,14,42,182,210\},\\
+D_2&=\{179\}.
+\end{aligned}
+\]
+
+The code has 350 digits, of which 18 are nonzero. Write $g$ for its nim-sequence and $h$ for the sequence obtained by setting digit 179 to zero.
+
+\begin{prop} For every \(n\ge0\), \(\min(g(n),4)=\min(h(n),4)\).
+The sequence \(h\) has maximum 5. For every \(n\ge309\),
+
+\[
+h(n+224)=h(n),\qquad
+g(n+224)=g(n)+4[g(n)\ge4].
+\]
+
+The common one-heap outcome sequence has least eventual period 224 and
+least onset 309. The growing residue classes modulo 224 are
+
+\[
+110,112,124,126,138,140,180,182,194,196,208,210.
+\]
+
+In particular \(\max_{0\le i\le n}g(i)=n/56+O(1)\). The set of one-heap
+values is exactly \(\{0,1,2,3\}\cup\{4m,4m+1,4m+2:m\ge1\}\).
+
+\end{prop}
+\subsection{The two columns}
+
+Write each \(n>0\) as \(14t+r\), \(t\ge0\), \(1\le r\le14\). The
+following formulas define two candidate sequences \(G,H\) with value
+zero at \(n=0\).
+
+Both sequences are zero at \(n=3\). At every other site outside columns
+12 and 14 their common value is
+
+\[
+\begin{cases}
+1+2\big((t\bmod2)\oplus[r=3]\big), & r\ \text{odd},\\
+2\big((t\bmod2)\oplus[r\in\{6,8\}]\big),&r\in\{2,4,6,8,10\}.
+\end{cases}
+\]
+
+Columns 12 and 14 are identical. For \(0\le t\le24\) the values of \(G\)
+are \[
+2,0,2,0,2,4,2,4,0,4,0,2,5,4,5,0,2,0,2,0,2,4,2,4,6.
+\] For \(H\) replace the last 6 by 5. For \(t\ge25\) write \(t=16m-7+j\)
+with \(m\ge2\) and \(0\le j<16\). The values indexed by
+\(j=0,\ldots,15\) are \[
+\begin{aligned}
+G:\ &4m,0,2,4m+1,4m,4m+1,0,2,0,2,0,2,0,2,4m,4m+2,\\
+H:\ &4,0,2,5,4,5,0,2,0,2,0,2,0,2,4,5.
+\end{aligned}
+\]
+
+Call values below 4 low, and call \([4m,4m+3]\) band \(m\). For
+\(m\ge1\), let \(a\) denote the offset of a value \(4m+a\) in its band.
+Every high site lies in column 12 or 14, and its row satisfies \begin{equation}
+ t\bmod2=1\oplus\sigma(a),\qquad
+ \sigma(a)=(a\bmod2)\oplus\lfloor a/2\rfloor . \label{eq:phase350}
+\end{equation} Here and below a high site refers to \(G\), and \eqref{eq:phase350} follows by
+inspection, including band 1.
+
+\subsection{Proof}
+
+The program \texttt{g350/verify.py} checks the two initial segments used below.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+
+\item
+  Starting at zero and using only \(D_0,D_1\), compute \(h\) through
+  \(n=742\). It equals \(H\) at every index. For the continuation
+  compare \(n\) with \(n-224\) for \(n>742\): both exceed 350 and all
+  queried predecessor pairs start at or above \(743-224-210=309\), where
+  \(H\) is 224-periodic. This proves the equality by induction.
+\item
+  Starting at zero and using all three sets, compute \(g\) through
+  \(n=350\). It equals \(G\) at every index. This check requires only
+  the positive pairs \(x\le y\) with \(x+y=n-179\).
+\end{enumerate}
+
+Equivalently the checks use the following pseudocode, with
+\((F,L,b)=(H,742,0)\) or \((G,350,1)\):
+
+\begin{verbatim}
+v[0] = 0
+for n = 1,...,L:
+    S = {v[n-s] : s in D1 and s<n}
+    if n in D0: insert 0 into S
+    if b:
+        for x = 1,...,floor((n-179)/2):
+            insert v[x] XOR v[n-179-x] into S
+    v[n] = mex(S)
+    assert v[n] == F(n)
+\end{verbatim}
+
+Assume \(g(i)=G(i)\) for \(i<n\), with \(n>350\). Clipping option values
+at 4 preserves the mex clipped at 4. Since \(G,H\) agree after clipping,
+the direct moves alone supply every low value below \(G(n)\), and omit
+\(G(n)\) itself when this value is low.
+
+\textbf{Low targets.} A split using the exceptional heap 3 contributes
+nothing new: \(G(3)=0\) and \(179+3=182\in D_1\). Every other low heap
+has the parity of its size. Thus the XOR of two such low heaps has
+parity opposite to \(n\) and cannot equal a prescribed low value.
+Children in different bands have XOR at least 4.
+
+If both children are in the same positive band, write their rows as
+\(u,v\), their columns as \(r,s\in\{12,14\}\) and their offsets as
+\(a,b\). The target is \[
+ 14(u+v+14)+(r+s-17),\qquad r+s-17\in\{7,9,11\}.
+\] Its prescribed value is \(1+2((u+v)\bmod2)=1+2\sigma(a\oplus b)\) by
+\eqref{eq:phase350}. This differs from the offered \(a\oplus b\): for odd XORs it
+interchanges 1 and 3, and for even XORs parity suffices. This proves the
+low cases.
+
+\textbf{High targets.} Such a target is even. A split of two high heaps
+is therefore impossible. For a target in row \(t\), column
+\(r\in\{12,14\}\) and a high child in row \(u\), column
+\(s\in\{12,14\}\), the complementary heap has size \[
+ 14(t-u-13)+3+r-s .
+\] The two choices of \(s\) give column 3 and either column 1 or 5, and
+the two high children have a common value \(w\). In conjunction with the
+direct moves, the complete contribution from row \(u\) to high options
+is consequently \begin{equation}
+\begin{array}{c|l}
+\delta=t-u & \text{options from the row}\\\hline
+1,3 & w\\
+13 & w,\ w\oplus1\\
+14\ \text{or}\ \delta\ge16 & w\oplus1,\ w\oplus3\\
+15 & w,\ w\oplus1,\ w\oplus3\\
+\text{otherwise}&\varnothing .
+\end{array} \label{eq:opts350}
+\end{equation} Indeed the odd complementary columns have opposite phases, except at
+row zero where their values are 0 and 1. All even direct removals are
+\(14\) times \(1,3,13,15\). Every entry of \eqref{eq:opts350} remains in the band of
+\(w\).
+
+Let the target belong to band \(m\ge2\), in row \(t_m+j\) with
+\(t_m=16m-7\) and \(j\in\{0,3,4,5,14,15\}\). Every earlier band contains
+offsets 0 and 1 in rows \(t_i\) and \(t_i+3\) for \(i\ge2\); for band 1
+use rows 5 and 12. If both gaps are at least 14 these two rows supply
+all four offsets by \eqref{eq:opts350}. The only exception occurs at \(j=0\) in the
+immediately preceding band. The row of offset 0 then supplies 1 and 3,
+the row of offset 1 at gap 13 supplies 1 and 0, and the row of offset 2
+at gap 1 supplies 2. This also holds for \(m=2\), since the latter two
+rows are 12 and 24.
+
+Within band \(m\), apply \eqref{eq:opts350} only to the earlier rows of that band. The
+complete offset sets are \[
+\begin{array}{c|rrrrrr}
+j&0&3&4&5&14&15\\\hline
+\text{offered}&\varnothing&\{0\}&\{1\}&\{0\}&\{1,3\}&\{0,1,3\}\\
+\text{mex}&0&1&0&1&0&2 .
+\end{array}
+\] These are exactly the six offsets of \(G\). The induction is
+complete.
+
+\subsection{Consequences}
+
+The two formulas give the mixed law and the outcome identity. On the
+common outcome tail, shifts 112 and 32 fail at 334 and 310,
+respectively. These are the prime-divisor tests for \(224=2^5\cdot7\);
+the least eventual period is therefore 224. At 308 both values are 4 and
+at \(308+224\) both are zero, proving the least onset. The same period
+and onset are minimal for the mixed law: any such period eventually
+preserves the zero test, and no positive multiple of 224 can start at
+308 or earlier since the displayed drop would persist.
+
+For \(m\ge2\), the first occurrences of \(4m,4m+1,4m+2\) are
+\(224m-86,224m-44,224m+124\), respectively. This proves the maximum
+estimate and the value-set assertion. Each missing nimber \(4m+3\) is
+the XOR of \(4m+2\) and \(1\). A nimber already attained by a positive heap can be paired with the heap of size 3, whose value is zero. Thus every nimber is the value of a sum of two positive heaps. The games already differ on a sum of two heaps: \((348,180)\) is
+losing without the split, with values \((5,5)\), and winning with it,
+with values \((6,5)\).
+
+\paragraph{Formal proofs and numerical checks.}
+The accompanying Lean proofs cover the formula for $g_k$ for every $k\ge1$ and the construction in Appendix~\ref{sec:direct}, including the translation of systems of polynomial equations. The argument for two nonproportional indices and the complexity classification in Theorem~\ref{th:logic} are proved on paper. The Python scripts check the recurrence and arithmetic identities on finite ranges, including the initial segments used in Appendix~\ref{app:g350}.
+
+\paragraph{Use of generative AI.}
+The author used ChatGPT 6.3 Astra to develop the constructions and proofs, draft the manuscript, write verification code, check the calculations and critically review the arguments. The author takes responsibility for the results and their presentation.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{bcp}
+I. Barros, M. Cadilhac and G. A. P\'erez.
+NEXP-completeness of existential Presburger arithmetic with divisibility.
+Preprint, 2026. \arx{2606.14167v4}.
+
+\bibitem{bel}
+A. P. Beltiukov.
+Decidability of the universal theory of natural numbers with addition and divisibility.
+\emph{Zap. Nauchn. Sem. LOMI} \textbf{60} (1976), 15--28.
+\href{https://www.mathnet.ru/eng/znsl2066}{Math-Net.Ru: znsl2066}.
+
+\bibitem{bgw}
+T. Bogart, J. Goodrick and K. Woods.
+Parametric Presburger arithmetic: logic, combinatorics, and quasi-polynomial behavior.
+\emph{Discrete Anal.} (2017), Paper 4. \arx{1608.08520}.
+
+\bibitem{gs}
+S. Ginsburg and E. H. Spanier.
+Semigroups, Presburger formulas, and languages.
+\emph{Pacific J. Math.} \textbf{16} (1966), 285--296.
+
+\bibitem{gu}
+Q. (Alex) Gu.
+A finite octal game whose nim-sequence is not ultimately periodic.
+Zenodo, 2026. \doi{10.5281/zenodo.25230944}.
+
+\bibitem{guy}
+R. K. Guy and C. A. B. Smith.
+The $G$-values of various games.
+\emph{Proc. Cambridge Philos. Soc.} \textbf{52} (1956), 514--526.
+
+\bibitem{kms}
+J. Kaszycki, A. Mansutti and M. Starchak.
+Parametric recognizability over the integers.
+Preprint, 2026. \arx{2611.41371v1}.
+
+\bibitem{low}
+A. Lechner, J. Ouaknine and J. Worrell.
+On the complexity of linear arithmetic with divisibility.
+\emph{LICS} (2015), 667--676. \doi{10.1109/LICS.2015.67}.
+
+\bibitem{lip}
+L. Lipshitz.
+The Diophantine problem for addition and divisibility.
+\emph{Trans. Amer. Math. Soc.} \textbf{235} (1978), 271--283.
+\doi{10.1090/S0002-9947-1978-0469886-1}.
+
+\bibitem{ms}
+A. Mansutti and M. R. Starchak.
+One-parametric Presburger arithmetic has quantifier elimination.
+\emph{MFCS 2025}, LIPIcs \textbf{345} (2025), Article 72.
+\doi{10.4230/LIPIcs.MFCS.2025.72}.
+
+\bibitem{mat}
+Yu. V. Matiyasevich.
+Diophantine representation of enumerable predicates.
+\emph{Math. USSR-Izv.} \textbf{5} (1971), 1--28.
+\href{https://www.mathnet.ru/eng/im1910}{Math-Net.Ru: im1910}.
+
+\bibitem{pap}
+C. H. Papadimitriou.
+On the complexity of integer programming.
+\emph{J. ACM} \textbf{28} (1981), 765--768.
+
+\bibitem{starchak}
+M. R. Starchak.
+On the existential arithmetics with addition and bitwise minimum.
+\emph{FoSSaCS 2023}, LNCS \textbf{13992} (2023), 176--195.
+\href{https://doi.org/10.1007/978-3-031-30829-1_9}{doi:10.1007/978-3-031-30829-1\_9}.
+\end{thebibliography}
+\end{document}
+

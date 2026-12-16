@@ -1,0 +1,377 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[hidelinks,pdfauthor={Yuya Yokouchi},pdftitle={Sharp bounds for nonperiodic nim-sequences in finite octal games}]{hyperref}
+\newcommand{\mex}{\operatorname{mex}}
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\cl}[2]{[#1]_{#2}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Sharp bounds for nonperiodic nim-sequences in finite octal games}
+\author{Yuya Yokouchi}
+\date{\small The author is checking the results. This manuscript has not been peer reviewed.\\[3pt]\footnotesize\textcopyright\ 2026 Yuya Yokouchi\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among bounded nim-sequences of finite octal games that are not ultimately periodic, the least possible limit superior is four. The least number of values occurring infinitely often is also four. A single 630-digit game attains both bounds. Its values are $0,1,2,4$, and even its one-heap outcomes fail to be ultimately periodic. We construct the game by encoding a sumset recurrence in blocks of sixteen heaps. For the lower bounds we show that ultimate periodicity follows whenever the binary vectors $g(n+2)\oplus g(n)$ eventually lie in a common two-dimensional subspace.
+\end{abstract}
+
+\section{How few values can recur?}
+
+Finite octal games can have bounded nim-sequences that never settle into a cycle~\cite{ref2,ref5}. How many different values must recur in such a sequence? For subtraction games with infinitely many permitted removals, three values suffice~\cite{ref4}. In a finite octal game, even the four values $0,1,2,3$ force periodicity. Replacing $3$ by $4$ changes the answer.
+
+Write $g(n)$ for the Grundy value of one heap of size $n$ under normal play. A single heap is losing if and only if $g(n)=0$. A sequence is ultimately periodic if some positive shift preserves all sufficiently late terms. Write $I(g)$ for the set of values occurring infinitely often.
+
+\begin{theorem}\label{th:sharp}
+Among finite octal games with bounded nim-sequence $g$ that is not ultimately periodic,
+\[
+ \min_g |I(g)|=4,\qquad \min_g\limsup_{n\to\infty}g(n)=4.
+\]
+A game with $630$ digits after the point, of which $12$ allow splitting, attains both minima with $I(g)=\{0,1,2,4\}$. Its one-heap outcome sequence is not ultimately periodic. Hence both minima remain the same under this additional requirement.
+\end{theorem}
+
+The construction in Sections~\ref{sec:blocks} and~\ref{sec:example} gives the upper bounds. The lower bounds follow from the next theorem, proved in Sections~\ref{sec:plane}--\ref{sec:end}. Identify nonnegative integers with binary vectors of finite support, with addition given by bitwise exclusive or $\oplus$.
+
+\begin{theorem}\label{th:rank}
+If for some $N\ge1$
+\[
+  \dim_{\F}\operatorname{span}\{g(n+2)\oplus g(n):n\ge N\}\le 2,
+\]
+then $g$ is ultimately periodic.
+\end{theorem}
+
+Equivalently, the even and odd terms from $N$ onward lie in two possibly equal translates of the same binary plane. Indeed, summing successive differences cancels the intermediate terms. Conversely, the difference of two points in a translate belongs to the plane.
+
+Any three vectors $a,b,c$ satisfy the hypothesis as a set of possible tail values, since their differences lie in the span of $a\oplus b$ and $a\oplus c$. Appendix~\ref{app:three} gives a direct proof for this case. The four values $0,1,2,3$ also form a plane, whereas $0,1,2,4$ have affine dimension three. In a bounded sequence, all values outside $I(g)$ disappear after some finite index. Thus every bounded nonperiodic example has at least four infinitely recurring values and exceeds $3$ infinitely often.
+
+\begin{corollary}
+Given a finite octal code and a specified $N\ge1$, one can decide each of the following conditions on $n\ge N$: the rank bound of Theorem~\ref{th:rank}, the bound $g(n)\le3$, and the occurrence of at most three distinct values.
+\end{corollary}
+\begin{proof}
+Search in parallel for a finite violation of the chosen condition and for a certificate of periodicity~\cite{ref3}.
+Enumerate pairs of positive integers $L,p$. For each pair compute the sequence through $L+p-1$ and extend it by repeating the last $p$ terms.
+Let $K$ be the largest removal, or $0$ if there are no moves. For $n\ge 2L+2p+K$, every split of either $n$ or $n+p$ has a child of size at least $L+p$. Adding or subtracting $p$ from this child gives a split of the other heap with the same option value. The unary moves also agree. Thus the option sets for this candidate repeat with period $p$ from that point on, so checking \eqref{eq:mex} through $2L+3p+K$ suffices.
+Once a period is certified, inspect $N\le n<\max(N,L)+p$. For the rank test use the differences at these indices, evaluating the two extra terms by periodicity. If no violation occurs, Theorem~\ref{th:rank} guarantees that the search finds a period.
+\end{proof}
+
+\section{Encoding a sumset in blocks of sixteen heaps}\label{sec:blocks}
+Let $T,U,R$ be the finite sets of removals leaving zero, one and two positive heaps respectively. Only $R$ may contain zero. Put $g(0)=0$. For $n\ge1$,
+\begin{equation}\label{eq:mex}
+g(n)=\mex\bigl(\{0:n\in T\}\cup\{g(n-u):u\in U,\ u<n\}
+\cup\{g(i)\oplus g(j):i,j\ge1,\ n-i-j\in R\}\bigr),
+\end{equation}
+where $\mex$ is the least missing nonnegative integer. If we know that $g(n)\in E$, we need only find the least member of $E$ missing from the options.
+
+The digit for a removal of $s$ tokens is $[s\in T]+2[s\in U]+4[s\in R]$, where brackets denote indicators. Write $\mathbb N_0=\{0,1,\ldots\}$.
+
+For any finite $D\subseteq\mathbb N_0$ containing $0$, define $S\subseteq\mathbb N_{>0}$ by
+\begin{equation}\label{eq:greedy}
+ k\in S\quad\Longleftrightarrow\quad k\notin S+S+D\qquad(k\ge1).
+\end{equation}
+Both summands from $S$ are positive, so this determines $S$ in increasing order. Allow removal of $1,\ldots,6$ counters to leave no heap, removal of $1$ to leave one positive heap, and removal of $6+16d$ for each $d\in D$ to leave two positive heaps. Equal parts are allowed.
+
+\begin{lemma}\label{lem:block}
+The sequence $g(1),g(2),\ldots$ starts with $1,2$. The next sixteen terms form block $1$, and so on. Block $k$ is
+\[
+\begin{cases}
+\mathtt{1212010101021212} & (k\in S),\\
+\mathtt{1242420102424212} & (k\notin S).
+\end{cases}
+\]
+
+In particular, $g(16k-9)=0$ if and only if $k\in S$.
+\end{lemma}
+\begin{proof}
+Set $f(t)=g(t-6)$ for $t\ge7$. The option values are $0$ for $t\le12$, $f(t-1)$ for $t>7$, and $f(x)\oplus f(y)$ for $x,y\ge7$, $x+y+16d=t$. Direct recursion for $7\le t\le24$ gives the prefix and first block. A split with $d>0$ requires $t\ge30$. Induct on $t=16k+j$, $k\ge2$, $-7\le j\le8$. The required labels are
+\[
+\begin{array}{c|ccccccc}
+j&\pm1&\pm3&\pm5&\pm7&0&\pm2&\pm4,\pm6,8\\ \hline
+ k\in S&0&0&1&1&1&1&2\\
+ k\notin S&0&4&4&1&1&2&2
+\end{array}
+\]
+The prefix occupies offsets $7,8$, whose values agree in both rows. Even offsets have values in $\{1,2\}$ and odd offsets in $\{0,1,4\}$. At an even target, an equal split gives $0$. The two children have the same parity, so their xor cannot be $2$. At an odd target, the children have opposite parity, so their xor cannot be $4$. The preceding term also avoids the respective forbidden values.
+
+Adding the offsets of possible child labels modulo $16$ excludes $0$ at $\pm1$ and $1$ at $0,\pm7$. At $\pm3,\pm5,\pm2$, respectively, the options $0,1,1$ arise only from the pairs
+\[
+(\mp2,\pm5),\qquad(\pm2,\pm3),\qquad(\mp3,\pm5),
+\]
+in two blocks indexed by $S$. The unary move misses each tested option. Each pair sums to $j$ as integers, so the two block indices must add to $k-d$. Conversely, every representation $k=a+b+d$ with $a,b\in S$ supplies the option at the listed offsets of blocks $a,b$. Thus the test succeeds precisely when $k\notin S$.
+
+For each remaining option below the target mex, the table gives a fixed $x$ to pair with $t-x$ using $d=0$. A dash means that no further witness is needed.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+j&-7&-5&-3&3&5&7&-6&-4&4&6&8\\ \hline
+0&9&18&-&-&14&7&-&-&-&-&-\\
+1&-&-&14&18&-&-&9&19&13&7&7\\
+2&-&15&17&15&17&-&-&-&-&-&-\\
+3&-&7&9&23&9&-&-&-&-&-&-
+\end{array}
+\]
+In every entry $7\le x\le24$ and $t-x\ge7$. The offset of $t-x$ has the same value in both rows of the first table. These exclusions and witnesses give the mex.
+\end{proof}
+
+\section{A game with twelve splitting digits}\label{sec:example}
+Take
+\[
+D=\{0,3,9,15,16,22,27,30,32,33,35,39\}.
+\]
+The resulting code starts with $0.311115$. Beyond the sixth digit the only nonzero digits are $4$ at positions $6+16d$ for $d\in D\setminus\{0\}$. The last is at position $630$.
+
+\subsection{Three sumsets}
+We use the interval identities of Li~\cite[Section~2]{Li} for the greedy extension problem of Erd\H{o}s. Here the shifts in $D$ determine the entire sequence, starting at $k=1$. All intervals below are integer intervals. In each union $a$ ranges over $1,8,8^2,\ldots$. Put
+\[
+\begin{aligned}
+ Y_0&=\{0\}\cup\bigcup_a[4a,8a-1],&
+ Y_1&=\bigcup_a[2a-1,4a-1],\\
+ Y_2&=[0,1]\cup\bigcup_a[8a-1,16a-1].&&
+\end{aligned}
+\]
+Writing $2Y=Y+Y$ and taking complements in $\mathbb N_0$ gives
+\[
+\begin{aligned}
+2Y_0&=\{0\}\cup\bigcup_a[4a,16a-2]=\overline{Y_1},\\
+2Y_1&=\bigcup_a[2a,8a-2]=\overline{Y_2},\\
+2Y_2&=[0,2]\cup\bigcup_a[8a-1,32a-2],\qquad 1+2Y_2=\overline{Y_0}.
+\end{aligned}
+\]
+Indeed, let $[u,v]$ contain the larger summand and let $m=\min Y$. The interval sums $[u+m,v+m]$ and $[2u,2v]$ meet or are adjacent since $2u\le v+m+1$, and cover every possibility.
+
+\subsection{Six residue classes modulo 73}
+Set $M=73$, $A=\{1,8,10\}$, $Q=A\cup\{3,15,30\}$, $Q_0=Q\setminus\{15\}$. We claim
+\[
+ S=(A+M\mathbb N_0)\ \cup\ (3+MY_0)\ \cup\ (15+MY_1)\ \cup\ (30+MY_2),
+\]
+where $MY_i=\{My:y\in Y_i\}$. The following finite tests are reproduced in \texttt{check\_blocks.py}.
+\begin{itemize}\setlength\itemsep{1pt}
+\item With $x,y\in Q$, $x\le y$, $d\in D$, all sums landing in $Q$ modulo $M$ are
+$3+3+9=15$, $15+15+0=30$, and $30+30+16=M+3$.
+\item Every $n\in[1,M]$ outside $Q$ lies in $Q_0+Q_0+D$. Every $n\in[M+1,2M]$ outside $Q\cup\{69\}$ modulo $M$ belongs to
+$(A\cup(M+A))+(Q_0\cup\{M+15\})+D$.
+\end{itemize}
+Call the proposed set $C$. The quotients of sums in $C+C+D$ with residues $15,30,3$ form $2Y_0,2Y_1,1+2Y_2$, respectively. The extra unit comes from $30+30+16=76$. No sum lands in $A$. Thus the identities for $Y_i$ give $n\in C$ exactly when $n\notin C+C+D$ on the six classes in $Q$. Except for residue $69$, the second test covers the other classes, since $Q_0\cup\{M+15\}\subset C$ and a summand from $A+M\mathbb N_0$ can be increased by any multiple of $M$. Finally $15+15+39=30+30+9=69$ covers the last class since $2Y_1\cup2Y_2=\mathbb N_0$: indeed $Y_2=\overline{2Y_1}$ and $0\in Y_2$. Uniqueness proves the claim.
+
+\subsection{Nonperiodicity and the number of losses}
+The set $Y_0$ contains arbitrarily long intervals and has arbitrarily long gaps. It cannot be ultimately periodic. Taking the subsequence $3+73q$ shows the same for $S$. By Lemma~\ref{lem:block}, the outcome at heap size $16k-9$ detects membership in $S$, so the one-heap outcomes cannot be ultimately periodic either. Both blocks occur infinitely often and their combined range is $\{0,1,2,4\}$. This proves attainability in Theorem~\ref{th:sharp}.
+
+The intervals defining $Y_0,Y_1,Y_2$ cover each nonnegative integer once except at $a-1$ and $2a-1$ for powers $a$ of eight, where they cover it twice. Counting the three full residue classes as well gives
+\[
+ |S\cap[1,73N]|=4N+2\log_8 N+O(1).
+\]
+Each block has two zeros and each block indexed by $S$ has two more. There are $X/16+O(1)$ complete blocks through heap size $X$. Hence
+\[
+ \#\{n\in[1,X]:g(n)=0\}=\frac{77X}{584}+4\log_8 X+O(1).
+\]
+The file \texttt{game630.octal} gives the code in full. The script \texttt{check\_blocks.py} checks the tables of Lemma~\ref{lem:block} and the finite residue calculations above. Appendix~\ref{app:dyadic} gives a second choice of $D$ using the exponent of $2$ in an integer.
+
+\section{Reduction to a binary plane}\label{sec:plane}
+We now prove Theorem~\ref{th:rank}. The sets $T,U,R$ in \eqref{eq:mex} are again arbitrary.
+
+For example, $T=U=\{1,\dots,6\}$ and $R=\{1\}$ (code $0.733333$) give $g(n)=n\bmod8$. By induction, smaller values occur among the subtraction options except possibly $0$ at $n\equiv7\bmod8$, when an equal split supplies it. A split gives the opposite parity to $n$, so cannot hit the claimed value. Deleting the split gives $0.333333$, with $g(n)=n\bmod7$ by the same subtraction argument. In the split game the two-step differences are $2$ and $6$. The eight labels lie in the two translates of $\{0,2,4,6\}$.
+
+\paragraph{Proof strategy.}
+We reduce the recurrence to four labels. On large even indices only the three nonzero labels can occur. If some progression of even multiples eventually omits one of them, Section~\ref{sec:missing} gives periodicity by reducing the splits to bounded lags, following the approach of~\cite{ref1,ref2,ref6}. Otherwise we color an edge by the label of a fixed even multiple of its length. The split rule forbids triangles with three different colors. In Section~\ref{sec:chain} this forces a nested sequence of divisibility conditions. Section~\ref{sec:end} uses the order in the mex recurrence to rule out this last case.
+
+\paragraph{Which splits matter?}
+Choose a plane $V=\{0,A,B,C\}$, $C=A\oplus B$, containing the differences in the theorem. Telescoping gives $g(n)\in a_{n\bmod2}\oplus V$ for $n\ge N$. In a split $n=i+j+s$, $i,j\ge N$, the XOR of child labels lies in the target coset precisely when $a_{s\bmod2}\in V$: in the quotient the discrepancy is $a_{n\bmod2}\oplus a_{i\bmod2}\oplus a_{j\bmod2}=a_{s\bmod2}$.
+
+Retain only such removals for splits with both children large. All other relevant moves have one bounded child or are unary, hence use fixed positive lags on a tail. If no split is retained, the output is determined by parity and a bounded window over a finite alphabet, proving periodicity.
+
+Fix a retained $r$. Among the shifted sites $t=n+r\ge N+r$, even sites have values in $V$ and odd ones in $\kappa\oplus V$ for some $\kappa$, chosen zero if that coset is $V$. Write
+\[
+ f(t)=g(t-r)\oplus \epsilon(t),\qquad
+ \epsilon(t)=\begin{cases}0&t\text{ even},\\ \kappa&t\text{ odd}.\end{cases}
+\]
+For a retained $s$ put $\delta=s-r$ and collect these shifts in $\Delta$. Then $0\in\Delta$, and either $\kappa=0$ or every shift is even. Thus $\epsilon(x+y+\delta)=\epsilon(x)\oplus\epsilon(y)$. On sites $x,y\ge r+1$ the split excludes
+\begin{equation}
+ f(x+y+\delta)\ne f(x)\oplus f(y)\qquad(\delta\in\Delta).
+ \label{law}
+\end{equation}
+Taking $x=y$ and $\delta=0$ shows that all sufficiently large even sites have nonzero labels. Fix $M>r$ so $f(t)\in V$ for $t\ge M$, with even sites nonzero there, and $M\ge N+r$. For all sufficiently large $t$, $f(t)$ is the first member of $V$, ordered by the integer $v\oplus\epsilon(t)$, missing from
+\begin{equation}
+ \Lambda_t\ \cup\
+ \{f(x)\oplus f(y):x,y\ge M,\ \delta\in\Delta,\ x+y+\delta=t\}.
+ \label{mex}
+\end{equation}
+Here $\Lambda_t\subseteq V$ depends only on the parity of $t$ and $f(t-1),\ldots,f(t-D)$ for a fixed $D\ge1$. Indeed whole removals eventually vanish, and each split with a small shifted child $y<M$ has lag $y+s-r\ge1$. This includes small-child moves even at discarded removals.
+
+\section{A missing color on a progression of multiples}\label{sec:missing}
+Call the three nonzero members of $V$ colors. For an even modulus $P$, write $\cl iP$ for the class of positions $t\ge M$ congruent to $i$ modulo $P$. Its palette is the set of labels occurring infinitely often on the class. Call a class regular if its restriction is ultimately periodic, with period measured as a multiple of $P$. A class is regular if and only if all its subclasses under any given finite refinement are regular.
+
+\begin{lemma}\label{lem:1}
+If the palettes of all irregular classes are cosets of one common subgroup $\{0,h\}$ of order two, then $f$ is ultimately periodic.
+\end{lemma}
+
+\begin{proof}
+For a split from an irregular class $k=i+j+\delta$ to two irregular classes $i,j$ (indices modulo $P$), the sum of the child palettes is disjoint from the target palette or equals it. In the latter case \eqref{law} forces
+\[
+  f(x+y+\delta)=f(x)\oplus f(y)\oplus h
+\]
+for all sufficiently large $x\in\cl iP,y\in\cl jP$. Choose $y<y'$ of the same label in the second class. As $x$ runs through the first class, $x+y+\delta$ runs through the tail of the target class. The displayed identity gives period $y'-y$ there, contradicting irregularity. Thus a split with two irregular children can affect the choice only if one child is bounded.
+
+If a child $x$ is in a regular class beyond its onset, replace $y$ by the least $y_0\ge M$ of the same label and same residue modulo a common period of all regular classes, divisible by $P$. Then $x+y-y_0$ retains the label of $x$. Only finitely many $y_0$ occur. Any earlier child is bounded already. Hence only bounded lags are needed for \eqref{mex} on an irregular class; a periodic phase gives the palette or, on regular classes, the output itself. Finite-state repetition finishes the proof.
+\end{proof}
+
+\paragraph{At most two colors.} Suppose some even $P$ has at most two colors on the tail of $\cl0P$. If $\cl0P$ is regular, refine $P$ so that its multiples eventually have constant color $A$. Two labels in any palette cannot differ by $A$, by applying \eqref{law} to sufficiently separated occurrences and their difference. Thus each irregular palette is a pair differing by $B$ or $C$.
+
+Suppose irregular classes $i,j$ have pairs of different types, say $B,C$ respectively. Their pairwise XORs exhaust $V$, so the palette at $i+j$ cannot be a singleton by \eqref{law}. If its two labels differ by $B$, one of the two labels at $j$ translates the pair at $i$ onto the target pair. For every sufficiently large $y$ of this chosen label in $\cl jP$ and all sufficiently large $x\in\cl iP$, we have $f(x+y)=f(x)\oplus f(y)\oplus B$. Two such $y<y'$ yield a period on $\cl iP$ by comparing $x+y'$ with $(x+y'-y)+y$. The case of a target pair differing by $C$ is symmetric. This contradiction gives Lemma~\ref{lem:1}'s hypothesis.
+
+Now let $\cl0P$ be irregular with palette $\{A,B\}$. Put $H=\{0,C\}$. If the palette at $i$ meets both $H$-cosets, adjacent sites in $\cl iP$ change coset infinitely often. Some ordered pair of labels crossing cosets therefore recurs at distance $P$. Pick two occurrences starting at $z,z+d$ with $d$ sufficiently large. Relabel $A,B$ so that $f(d)=A$. For all sufficiently large $x\in\cl iP$ the labels $u=f(x),v=f(x+d)$ satisfy
+\[
+                    u\oplus v\in\{0,B\}.
+\]
+Indeed \eqref{law} excludes $A$. If $u\oplus v=C$, choose $w\in\{z,z+P\}$ of label in the coset opposite $u,v$. Since $f(w)=f(w+d)$, the two values $u\oplus f(w)$ and $v\oplus f(w+d)$ are $A,B$ in some order. By \eqref{law} the common difference $x-w=(x+d)-(w+d)$ must avoid both, though it is a large multiple of $P$.
+
+Thus modulo $\{0,B\}$ the labels on $\cl iP$ are eventually periodic with period $d$. Some $v_0$ divisible by $P$ has both $A,B$ on $\cl{v_0}d$ infinitely often, since $\cl0P$ is irregular. For any subclass $\cl jd$ of $\cl iP$, choose $L\in\{A,B\}$ whose projection equals the sum of the eventual projections on $\cl jd$ and $\cl{j+v_0}d$. For every sufficiently large $t\in\cl{v_0}d$ with $f(t)=L$ and every sufficiently large $x\in\cl jd$, equation \eqref{law} forces $f(x+t)=f(x)\oplus L\oplus B$. Comparing two such $t$ gives a period on $\cl jd$. Hence $\cl iP$ is regular. All remaining irregular palettes are $H$-cosets, so Lemma~\ref{lem:1} applies.
+
+\section{A divisibility hierarchy}\label{sec:chain}
+Assume henceforth, for a contradiction, that all three colors occur infinitely often on $\cl0P$ for \emph{every} even $P$. Every such class is irregular, since a period would give a constant tail on a finer progression of multiples.
+
+\begin{lemma}\label{lem:2}
+For every even $K\ge M$ there is a proper multiple $K'$ of $K$ such that on multiples of $K$ not divisible by $K'$, the label depends only on the residue modulo $K'$.
+\end{lemma}
+
+\begin{proof}
+Color each edge $ij$ of a complete graph on consecutive integers by $f(K|i-j|)$. There is no rainbow triangle: in \eqref{law} with $\delta=0$, the XOR of two distinct colors is the third.
+
+\paragraph{A disconnected color.} On any finite interval of at least two vertices, some color graph is disconnected \cite[Lemma A]{ref7}. For completeness, induct from two vertices. Delete a vertex $v$ and take a disconnected color $A$ on the remaining vertices. All edges between any two distinct $A$-components have one color, by propagating along $A$-paths using the absence of rainbow triangles. If $A$ is connected before deletion, $v$ has an $A$-neighbor in every component.
+A $B$-neighbor of $v$ then forces all edges from its component to every other component to be $B$. A $C$-neighbor would do the same for $C$, impossible. Thus some color misses $v$.
+
+If the positive lags $m$ of each color $f(Km)$ had gcd one, each would admit a finite subset with gcd one. A signed sum of those lags equal to one gives a path from $0$ to $1$ in a bounded interval of the integer line. Translates join consecutive vertices away from both ends of a sufficiently long interval. Every remaining vertex reaches that interior by repeated steps of one available lag towards the interior. This makes all three color graphs connected, a contradiction. Thus for some color the gcd is $\ell>1$. On the integer line its components are precisely the residue classes modulo $\ell$. Edges between two different components have one color as above, so $K'=K\ell$ works.
+\end{proof}
+
+\paragraph{Irregular even classes.} For any even modulus $L$, let $S_L$ be the set of irregular even classes. Each uses all three colors infinitely often. Indeed, if only two colors recur, translate by a large multiple of $L$ carrying the third color. A change between the two would violate \eqref{law}. The set $S_L$ is a subgroup. It contains $0$. If the difference of two irregular even classes were regular, refine the modulus to make that difference constant on each subclass. Pick one irregular subclass in each source. Choose occurrences whose labels XOR to the fixed color on their difference, with the first occurrence arbitrarily far beyond the second. This contradicts \eqref{law}.
+
+Under refinement $S_L$ is the image of the finer subgroup. Write $S_L$ as the multiples of $b_L\mid L$. These even divisors are unbounded: otherwise choose $L$ realizing their maximum $b$, so $b_{L'}=b$ whenever $L\mid L'$. For $K\ge M$ divisible by $L$, Lemma~\ref{lem:2} gives a regular class $\cl K{K'}$ despite $b\mid K$. It follows by projection to $P=b_L$ that we can choose
+\[
+ P>\max\{M,2D,2\max_{\delta\in\Delta}|\delta|\},
+ \qquad S_P=\{0\}.
+\]
+Odd classes $\cl iP$ with $2i\not\equiv0\pmod P$ are regular too. Refine to make the regular even class $\cl{2i}P$ constant on each subclass. On a subclass $j$ of $i$ the XOR of two recurrent labels cannot be the fixed color on $2j$, by \eqref{law}. Thus its palette has at most two elements. A pair becomes periodic by translating along a multiple of the refined modulus colored by the XOR of the pair. This argument works whenever the doubled class is regular.
+
+\paragraph{Aligning the periods.} Iterate Lemma~\ref{lem:2} to form $P=K_0\mid K_1\mid K_2\mid\cdots$ with strict growth. We need to align regular classes with this chain. For any fixed multiple $L$ of $P$, take $n$ large enough that $m=\gcd(L,K_j)$ is constant for $j\ge n$. \emph{Every residue modulo $L$ divisible by $m$ sees each color arbitrarily far out.} For each color take a multiple of $K_n$ of that color, divisible by $K_j$ but not $K_{j+1}$ for some $j\ge n$. Its class modulo $K_{j+1}$ is constant by Lemma~\ref{lem:2} and meets the prescribed residue modulo $L$ by the Chinese remainder theorem.
+
+Consequently, if two classes modulo $L$ have eventually fixed labels and their indices agree modulo $m$, the labels coincide: otherwise a large positive difference with their XOR as color violates \eqref{law}. Take $L$ to be a common multiple of $P$ and the periods of all regular classes obtained modulo $P$. As $m\mid K_n$, their labels on a tail depend only on the residue modulo $K_n$. Every multiple of $P$ that is not divisible by $K_n$ is divisible by $K_j$ but not by $K_{j+1}$ for some $j<n$. Lemma~\ref{lem:2} fixes its color modulo $K_{j+1}$ and hence modulo $K_n$. Thus for every sufficiently large $n$ we have the following.
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item every nonzero even class modulo $K_n$ is eventually constant;
+\item every odd class with index $i$ satisfying $P\nmid2i$ is eventually constant modulo $K_n$.
+\end{itemize}
+
+\section{Elimination of the remaining classes}\label{sec:end}
+For any nonzero $\delta\in\Delta$, $P\nmid 2\delta$. Its class modulo a high $K_n$ has a fixed tail label. Since pairs of colors can XOR to any member of $V$, even zero, choose two large multiples of $K_n$ whose labels XOR to that fixed label. This contradicts \eqref{law} at their sum plus $\delta$. Hence $\Delta=\{0\}$.
+
+Furthermore, a class modulo $K_n$ with a fixed tail label $c$ has that label \emph{everywhere from $M$ on}. Otherwise take a site $y\ge M$ in the class with $f(y)\ne c$ and a large multiple $x$ of $K_n$ of color $f(y)\oplus c$. Then $f(x+y)=c$, contradicting \eqref{law}.
+
+\paragraph{Odd sites.} If some $K_n$ is divisible by $4$, take such a high level. Every odd class has nonzero doubled class, so all odd classes are regular by the doubling argument in Section~\ref{sec:chain}. Otherwise $K_n\equiv2\pmod4$ for every $n$. The exceptional odd classes $J_n=\cl{K_n/2}{K_n}$ are nested, since consecutive ratios are odd. Their nonempty palettes decrease and stabilize. Let $q$ be the least label in the stabilized palette \emph{in the odd-site order} of \eqref{mex}.
+
+For a sufficiently high $K=K_n$, all sites of $J_n$ are beyond the threshold for \eqref{mex}, exceed $M+D$, and have label at least $q$ in that order: the lower bound holds on a tail of the first stabilized class and $K_n/2$ tends to infinity. We show inductively that $f(t)=q$ on $J_n$. For $1\le u\le D$, $P\nmid 2(t-u)$ since $P\mid 2t$ and $P>2D$. The labels at $t-u$ are therefore the same as at $t'-u$ for any larger $t'\in J_n$ with $f(t')=q$. Such sites exist arbitrarily far out. Thus $\Lambda_t$ cannot supply $q$. In a split $t=x+y$, take $x$ even. If $K\nmid x$, replacing $x$ by $x+t'-t$ preserves its label, so this split cannot give $q$ either. Otherwise $y$ is an earlier site of $J_n$, of label $q$ by induction, and $f(x)\ne0$. Hence $q$ is missing and $f(t)=q$. The other odd classes are regular by doubling, so the entire odd subsequence is ultimately periodic.
+
+\paragraph{Even sites.} Apply the alignment argument again, now including a period for the odd subsequence in $L$. At a sufficiently high $K=K_n$, every nonzero class has a fixed label from $M$ on. Choose $K>M+D$ past the threshold of \eqref{mex}. Let $a$ be the least color. We show by induction that $f(t)=a$ on all positive multiples of $K$. Every such $t$ has label at least $a$ since it is even. The last $D$ labels agree with those before any larger multiple $t'$ of color $a$, so $a\notin\Lambda_t$. A split into two nonmultiples of $K$ can be carried to $t'$ by enlarging one part by $t'-t$, preserving both labels. Two smaller multiples both have color $a$ by induction and give zero. Thus $a$ is missing and $f(t)=a$. This contradicts the presence of all three colors on the multiples of $K$ and completes the proof. \hfill$\square$
+
+\appendix
+\section{A direct proof for three values}\label{app:three}
+Suppose that $|\{g(n):n\ge N\}|\le3$. We prove ultimate periodicity directly, using differences of zero positions when zeros recur and triples in arithmetic progression otherwise.
+
+\begin{proof}
+
+We use the notation of \eqref{eq:mex}.
+If the output belongs to a known set $D$, it is the least member of $D$ missing from the options. Thus only options in $D$ matter. If each relevant option can be witnessed by a unary move or a split with one bounded part, the decision uses only fixed positive lags for large $n$. We may also use a periodic phase to specify $D$ or the output. The last finitely many terms and this phase give a finite deterministic state, hence eventual periodicity.
+
+We will use the following variant of the bounded-part argument~\cite[Appendix A]{ref2}. If one child $i$ is in a tail where its \emph{required property} is periodic modulo $P$, replace the other child $j$ by the least positive $j_0\equiv j\pmod P$ with $g(j_0)=g(j)$. Then $i+j-j_0$ retains that property. Only finitely many $j_0$ arise since the full range is finite. A child before the tail is already bounded.
+
+If $R=\varnothing$ we are done. Otherwise fix $r\in R$ and put $f(x)=g(x-r)$ for $x\ge r+1$. All partitions are allowed, so
+\begin{equation}
+  f(x+y)\ne f(x)\oplus f(y)\quad(x,y\ge r+1).
+  \label{eq:tail-split}
+\end{equation}
+In particular $f$ is nonzero on all large even sites. For $s\in R$ the shifted children of $t$ sum to $t+r-s$; a bounded shifted child $y$ gives positive lag $y+s-r$.
+
+\head{Infinitely many zeros.}
+All splits have the same parity of removal, since otherwise every large heap could split equally. Choose $M>r$ so that $f$ takes values in $\{0,a,b\}$ beyond $M$ (inclusive), with $a,b$ distinct positive integers, and even sites there are nonzero. Set $Z=\{z\ge M:f(z)=0\}$, consisting of odd integers. Take any gap $d=z-z'\ge M$ with $z,z'\in Z$. For odd $x\ge M$, the pair $f(x),f(x+d)$ cannot be $a,b$ in either order: the even site $x+z=x+d+z'$ would avoid both values by \eqref{eq:tail-split}. The pair also cannot be $0,f(d)$ in either order, by \eqref{eq:tail-split} at $x,d$, since each of these two labels is the xor of the other with $f(d)$. Thus
+\begin{equation}
+  f(x)=f(d)\quad\Longleftrightarrow\quad f(x+d)=f(d).
+  \label{eq:tail-gap}
+\end{equation}
+
+If both labels $a,b$ occur at gaps, \eqref{eq:tail-gap} gives a period for each of their indicators on odd sites. A common multiple makes the whole odd subsequence periodic on a tail. Otherwise, say all gaps have label $a$; at least one gap exists. The indicator of $a$ on odd sites is again eventually periodic. Fix $z\in Z$. For even $t\ge M$,
+\[
+   f(t)=b\quad\Longleftrightarrow\quad f(t+z)=a.
+\]
+Indeed $f(t+z)\ne f(t)$; if $f(t+z)=0$, then $t$ is a gap and has label $a$. Thus the even subsequence is eventually periodic.
+
+In both cases take an even period for the known parity. If it is the even subsequence, each split at an odd target has one even child, so the bounded-part argument applies with the value of that child as the required property. If the odd subsequence is known, an even target has two odd or two even children. Two large even children give only $0$ or $a\oplus b$, neither in $\{a,b\}$; for two odd children use the same bounded-part argument. Hence the entire sequence is ultimately periodic.
+
+\head{Finitely many zeros.}
+Let $D$ be the positive values occurring infinitely often. If no xor of two members belongs to $D$, splits with two large children never affect the choice in $D$, and finite memory suffices. This leaves exactly $D=\{a,b,c\}$ with $a\oplus b=c$. Fix $M>r$ with $f(t)\in D$ for $t\ge M$. By \eqref{eq:tail-split}, for $x,y\ge M$, the three labels at $x,y,x+y$ cannot all differ.
+
+There is a positive $h$ with $f(t+h)\ne f(t)$ for every $t\ge M$: take any $h\in U$, or any $h\ge r+1$ with $f(h)=0$ and apply \eqref{eq:tail-split}. If neither exists, induction gives value $1$ for every positive heap. All options have value $0$ and a zero output is excluded, contradicting $|D|=3$.
+
+Consider triples of sites $(x,x+h,x+2h)$, $x\ge M$, with all labels different. If there are finitely many, $2h$ is an eventual period by adjacent inequality. Otherwise fix one such triple. Any such triple starting at $y\ge x+M$ must have the same middle label. Indeed, if the middle labels differ, pair the two triples in parallel or reversed order so that no paired labels agree. This is possible since the endpoints share only one label. The resulting pairing is a three-cycle on $D$, so the three pairwise xors exhaust $D$. In parallel order every pair has difference $y-x$; in reversed order every pair has sum $x+y+2h$. By \eqref{eq:tail-split}, the value at this common difference or sum must avoid all of $D$, a contradiction. For the difference, rewrite \eqref{eq:tail-split} as $f(v-u)\ne f(v)\oplus f(u)$ for $v-u,u\ge M$.
+
+Let $a$ denote this common middle label, relabelling if necessary. On the tail, unequal labels at $t,t+2h$ force three distinct labels with middle $a$, so neither endpoint has label $a$. Hence the indicator of $a$ has eventual period $2h$. At remaining sites the choice is between $b,c$. A split of two large children yielding $b$ or $c$ needs one child labelled $a$. Its indicator is periodic, so the bounded-part argument applies once more. \end{proof}
+
+\section{A construction using the exponent of two}\label{app:dyadic}
+
+The same blocks can encode the residue of $\nu_2(k)$ modulo three, where $\nu_2(k)$ is the exponent of two in $k$. This gives another proof of attainability in Theorem~\ref{th:sharp} without using the interval identities. We give $D$ by a finite rule.
+
+Put $B=30000$, $M=7B$, $A=\{3,8,20,45\}$ and use row indices modulo three and column indices modulo seven.
+{\small\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|rrrrrrr}
+ i&0&1&2&3&4&5&6\\\hline
+ r_{0,i}&-21476&-15068&-14105&-16167&-21830&-20822&-13544\\
+ r_{1,i}&-16736&-13430&-18283&-16071&-15643&-18178&-22351\\
+ r_{2,i}&-15452&-13149&-16873&-12415&-22113&-22490&-14611\\
+ p_i&0&0&1&0&2&2&1
+\end{array}
+\]}
+Set $P(k,t)=Bk+r_{t,k\bmod7}$ for $k\ge1$. Since $-B<r_{t,i}<0$, the numbers $P(k,t)$ with $k\equiv i\pmod7$ run through all positive integers in the residue class of $Bi+r_{t,i}$ modulo $M$. Let $Y$ consist of these 21 residues and $A$. Set $X=Y\cup\{1\}$ and $H=Y-X-X$ in $\mathbb Z/M\mathbb Z$.
+
+Take all representatives in $[0,M)$ outside $H$, and adjoin the following shifts to obtain $D$:
+\[
+\begin{aligned}
+&r_{t,i+j}-r_{t+1,i}-r_{t+2,j} &&(t,i,j),\\
+&r_{t,i}-r_{p_i,i}-1 &&(i,\ t\ne p_i).
+\end{aligned}
+\]
+The script \texttt{check\_dyadic.py} verifies the following facts by enumeration.
+\begin{itemize}
+\item $|X|=26$ and $0\notin H$. The 161 displayed shifts are distinct elements of $[0,M)$. Each has exactly one representation $y-x-x'$ modulo $M$ with $y\in Y$ and $x,x'\in X$, up to exchanging the inputs. The three terms in each formula specify the corresponding residues, since the multiples of $B$ cancel modulo $M$.
+\item Every integer in $[2,M+1]$ outside $Y$ modulo $M$ is a sum of two elements of $A\cup\{1\}$ and a shift outside $H$. The same holds in $[M+2,2M+1]$ if one summand must come from $A$ and we may add $M$ to that summand.
+\end{itemize}
+
+Write $h(k)=\nu_2(k)\bmod3$. We claim that the solution of \eqref{eq:greedy} is
+\[
+ C=\{1\}\cup(A+M\mathbb N_0)\cup\{P(k,h(k)):k\ge1\}.
+\]
+First, $1$ is too small to be a sum. To reach a residue in $Y$ from $C+C+D$ requires a displayed shift. In the first formula the target index must equal the sum of the source indices. Their exponents of two differ modulo three, so the exponent of the sum is the smaller one and cannot be congruent to $t$. In the second formula the only source in residue $1$ is $1$ itself. The two rows therefore have the same index $k$, and only one can be selected. This proves disjointness.
+
+The finite coverage test extends to every larger integer outside $Y$ by adding multiples of $M$ to the summand from $A$. It remains to reach $P(k,t)$ when $t\ne h(k)$. Write $k=2^a b$ with $b$ odd. For $b=1,3$, the cycles $1,2,4$ and $3,6,5$ modulo seven give $p_{k\bmod7}=h(k)$, so the second formula applies. For $b\ge5$, use
+\[
+ k=2^a(b-2)+2^{a+1}=2^a(b-4)+2^{a+2}.
+\]
+The two pairs of exponents modulo three are $(a,a+1)$ and $(a,a+2)$. Exactly one pair avoids $t$. Order its summands to match the first formula. This proves \eqref{eq:greedy} for $C$.
+
+An eventual period $q$ of $C$ would give $h(k+7q)=h(k)$ for all large $k$, since $P(k+7q,t)=P(k,t)+Mq$. Take $k=2^a$ with $a>\nu_2(7q)$ and $a\not\equiv\nu_2(7q)\pmod3$. Then $\nu_2(k+7q)=\nu_2(7q)$, a contradiction. Lemma~\ref{lem:block} now gives the same four values and nonperiodic outcomes.
+
+\paragraph{Use of generative AI.}
+The author used ChatGPT 6.3 Astra to develop the constructions and proofs, draft the manuscript, write verification code, check the calculations and critically review the arguments. The author takes responsibility for the results and their presentation.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}
+\bibitem{ref1} E. R. Berlekamp, J. H. Conway and R. K. Guy, \emph{Winning Ways for Your Mathematical Plays}, vol.~1, 2nd ed., Ch.~4, 2001.
+\bibitem{ref2} C. Eggimann and L. Grigoruk, A counterexample to Guy's periodicity conjecture for octal games, \href{https://hexagonmath.org/2612.02164v1}{Hexagon 2612.02164v1}, Thm.~3.1 and App.~A, 2026.
+\bibitem{ref3} R. K. Guy and C. A. B. Smith, The $G$-values of various games, \href{https://doi.org/10.1017/S0305004100031509}{\emph{Proc. Cambridge Philos. Soc.} 52 (1956), 514--526}.
+\bibitem{ref4} U. Larsson and N. Fox, An aperiodic subtraction game of nim-dimension two, \href{https://cs.uwaterloo.ca/journals/JIS/VOL18/Larsson/larsson8.html}{\emph{J. Integer Seq.} 18 (2015), 15.7.4}.
+\bibitem{ref5} C. D. Long, Undecidability of eventual periodicity for finite octal games, \href{https://hexagonmath.org/2612.02207v1}{Hexagon 2612.02207v1}, Thm.~1.1, 2026.
+\bibitem{ref6} A. Flammenkamp, \href{https://wwwhomes.uni-bielefeld.de/achim/octal.html}{Sprague--Grundy values of octal games}, Bielefeld University, online tables.
+\bibitem{ref7} A. Gy\'arf\'as and G. Simonyi, \href{https://www.math.u-szeged.hu/~hajnal/seminars/kombszem/cikkek/szemi_gallai_color.pdf}{Edge colorings of complete graphs without tricolored triangles}, \emph{J. Graph Theory} 46 (2004), 211--216.
+\bibitem{Li} Z. Li, \href{https://github.com/LiAlreadyExists/Erdos-341/blob/main/paper/Erdos341.tex}{\emph{Counterexamples to Erd\H{o}s Problem 341}}, Section~2, 2026.
+\end{thebibliography}
+\end{document}

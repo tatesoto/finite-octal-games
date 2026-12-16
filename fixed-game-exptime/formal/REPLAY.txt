@@ -1,0 +1,369 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+OK FiniteNames
+OK Octal
+OK ShortLinear
+OK SmallRows
+OK XAsks
+OK TapeStep
+OK XBits
+OK XCarryBase
+OK XMargin
+OK NormalPlay
+OK ShortLayout
+OK MovingFloor
+OK PartialCode
+OK XBlock
+OK XCarryValue
+OK XRules
+OK SmallBoard
+OK MovingPaint
+OK MacroSteps
+OK BinaryTable
+OK XThreshold
+OK XLocal
+OK XCarryGrid
+OK XLogic
+OK XReadout
+OK XTable
+OK XStart
+OK ShortSpec
+OK SingleHead
+OK ShortRecord
+OK ShortPacked
+OK XPowers
+OK XSmall
+OK MovingWindow
+OK XTape
+OK ShortSynthesis
+OK XDiag
+OK XSparse
+OK StackCPU
+OK ShortValidity
+OK ShortIndex
+OK ShortPair
+OK ShortNeed
+OK XWalk
+OK ShortExtract
+OK XSheet
+OK ShortSites
+OK StackSimulation
+OK ShortFlip
+OK ShortValid
+OK ShortTiming
+OK ShortPowers
+OK ShortStencil
+OK RegisterNames
+OK XTimeBase
+OK ShortChunks
+OK ShortSteps
+OK ShortCodes
+OK ShortSeed
+OK StackBlocks
+OK ShortParse
+OK XBitCursor
+OK ShortGrid
+OK ShortWalkBuild
+OK ShortTape
+OK StackMemory
+OK ShortProbe
+OK ShortWorld
+OK ShortParseMacros
+OK ShortStride
+OK EffectiveBits
+OK XTimeBlocks
+OK ShortLift
+OK ShortObserve
+'FixedOctal.Parse.parser_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortParseTime
+OK EffectiveFold
+OK ShortSignals
+OK XParseCPU
+OK XReadOnly
+'FixedOctal.Parse.wide_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortWide
+OK ShortWireProbe
+OK EffectivePair
+OK XCostCore
+OK ShortFilter
+OK ShortWire
+OK XScanLaw
+'FixedOctal.Synthesis.Observation.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortUniform
+OK EffectiveNat
+OK XClockStream
+OK ShortJoin
+OK XOneTape
+OK EffectiveChain
+OK EffectiveSearch
+OK XCostFold
+OK XConcreteSource
+OK ShortNorm
+OK XCode
+OK XRelocate
+OK ZipperStep
+OK XCostNat
+OK ShortAbsorb
+OK ShortMulti
+OK XCounter
+OK XCostPair
+OK ShortLiteral
+OK ShortSeen
+OK XCostRun
+'FixedOctal.Multi.Machine.full_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortSweep
+OK XSeek
+OK XPoly
+OK ShortReach
+OK ShortReal
+'FixedOctal.Join.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortCPUJoin
+'FixedOctal.Multi.Machine.single_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.Machine.single_life' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortSolo
+OK XSim
+OK XPolyFold
+OK ShortBridge
+OK ShortProtect
+OK ShortContacts
+OK XOneHead
+'FixedOctal.Multi.progression_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.e_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.exp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortClasses
+OK XPolyData
+OK XRawFields
+OK ShortFusion
+OK ShortOdd
+OK XOneTime
+OK XPhysical
+OK XDPBits
+OK XHit
+OK ShortRoutes
+OK XPolyOps
+OK XBoard
+OK XOneReduction
+OK XSingle
+OK XDPUnary
+OK XFire
+OK XCodecTimed
+OK XStackOrigin
+OK ShortGeometry
+OK XSignal
+OK XTapeReduction
+OK XDPOption
+OK XCodecTable
+OK XMassClock
+OK ShortGap
+OK ShortLow
+OK ShortSlide
+OK XDouble
+OK ShortWhole
+OK XSuppress
+OK XMealy
+OK XDPMex
+OK XCodecCanonical
+OK ShortInstalled
+OK ShortMixed
+OK XDelay
+OK XDPTable
+OK XRegular
+OK XCodecInverse
+OK XUniversalMachine
+OK XDPE
+OK ShortDigits
+OK XAt
+OK ShortDonors
+OK XPlain
+'FixedOctal.Dial.execute_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Dial.packet_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortDial
+OK XUniversalCorrect
+OK XDPComplete
+OK XFixedCodeConverse
+OK XPacket
+OK ShortFlow
+OK XCells
+OK ShortTower
+OK XHook
+'FixedOctal.Dial.allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Dial.ample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortDialTime
+OK XWindow
+OK XPacketSim
+OK ShortDirect
+OK XInitial
+'FixedOctal.Dial.interpreter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Dial.universal_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Dial.all_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Dial.all_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortDialSelect
+OK XMarked
+OK XPacketStart
+OK ShortPins
+OK ShortRaw
+OK XPrelude
+OK XMarkedWindow
+OK XPacketWord
+OK ShortClock
+OK ShortKeep
+OK ShortRawPlain
+OK XPairFire
+OK XPacketWrapper
+OK ShortRun
+OK XFixed
+OK XWord
+OK ShortRawWindow
+OK XYRow
+OK ShortRails
+OK XGlue
+OK XTop
+OK XRoute
+OK ShortRawGame
+OK ShortRack
+OK XIsolated
+OK ShortRead
+OK ShortScale
+OK ShortSumRows
+OK XFeed
+OK ShortPort
+OK ShortZ
+OK ShortCompile
+OK XTRow
+OK XURow
+OK ShortCycle
+OK XAffine
+OK ShortLeast
+OK XSilent
+OK XAssemble
+OK XAllControls
+OK XPrefixUniversal
+OK XSelectedGame
+OK XDPSelected
+OK XInterval
+OK XDPUniversal
+OK XDensity
+OK XMachineGame
+OK XPeriodDifference
+'FixedOctal.Mass.length_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Mass.LengthBound.exact' depends on axioms: [propext, Quot.sound]
+'FixedOctal.Mass.LengthBound.win' depends on axioms: [propext, Quot.sound]
+'FixedOctal.Mass.LengthBound.lose' depends on axioms: [propext, Quot.sound]
+
+OK ShortLower
+OK XCompiledMass
+OK XClockedPoly
+OK XFinitePeriod
+'FixedOctal.Mass.linear_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortLinearE
+OK XDPTransfer
+OK XMassGuarded
+OK XFinalEXPTIME
+'FixedOctal.Board.exact_coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortExactFamily
+OK XFiniteDFA
+OK XDPGuarded
+'FixedOctal.Universal.checked_diagonal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Universal.checked_positive_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK XMassExactSpec
+OK XConditional
+OK XCompleteGuarded
+OK XDFAPrefix
+'FixedOctal.Mass.Agrees.linear_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK XLinearHard
+OK XExceptionTime
+OK XReverse
+'FixedOctal.Multi.fixed_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.one_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortMultiGame
+'FixedOctal.Board.unified' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortUnified
+OK XDFAChunk
+OK XDFAControl
+OK XDFASuffix
+'FixedOctal.Multi.unified' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OK ShortMultiUnified
+OK XDFASelected
+OK XDPReverse
+OK XSplitFree
+OK Verify
+OK MultiAudit
+'FixedOctal.Board.fixed_EXPTIME_guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Board.exact_coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Board.unified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Board.selected_mutual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Universal.checked_count_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Universal.checked_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Decode.valid_description' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Universal.checked_positive_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Universal.checked_diagonal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Board.compiledPort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.interval_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.split_free_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Universal.checked_positive_malformed' depends on axioms: [propext, Quot.sound]
+'FixedOctal.Universal.checked_diagonal_malformed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.cylinder_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Mass.linear_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Mass.Agrees.linear_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Board.one_fixed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Board.three_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Board.entire_affine_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.FiniteRead.regular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.exact_finite_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.FixedCode.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'FixedOctal.Multi.Machine.commit_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.Machine.pushed_white' depends on axioms: [propext, Quot.sound]
+'FixedOctal.Multi.Machine.commit_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.Machine.start_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.Machine.micro' depends on axioms: [propext]
+'FixedOctal.Multi.Machine.outward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.Machine.inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.Machine.full_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.slow_succ' depends on axioms: [propext, Quot.sound]
+'FixedOctal.Multi.slow_mono' depends on axioms: [propext, Quot.sound]
+'FixedOctal.Multi.Machine.column_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.Machine.init_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.Machine.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.Machine.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.Machine.single_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.Machine.single_life' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.reflect_init' depends on axioms: [propext, Quot.sound]
+'FixedOctal.Multi.reflect_move' depends on axioms: [propext, Quot.sound]
+'FixedOctal.Multi.reflect_iter' depends on axioms: [propext, Quot.sound]
+'FixedOctal.Multi.one_life' depends on axioms: [propext, Quot.sound]
+'FixedOctal.Multi.from_standard' depends on axioms: [propext, Quot.sound]
+'FixedOctal.Multi.overhead' depends on axioms: [propext, Quot.sound]
+'FixedOctal.Multi.ceiling' depends on axioms: [propext, Quot.sound]
+'FixedOctal.Multi.e_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.exp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.progression_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.sharp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.transfer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.fixed_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.one_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.count_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.timed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedOctal.Multi.unified' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS 256 Lean sources; 59 axiom reports.

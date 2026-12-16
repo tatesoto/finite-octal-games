@@ -1,0 +1,39 @@
+import Verify
+import ShortMultiUnified
+
+#print axioms FixedOctal.Multi.Machine.commit_column
+#print axioms FixedOctal.Multi.Machine.pushed_white
+#print axioms FixedOctal.Multi.Machine.commit_contains
+#print axioms FixedOctal.Multi.Machine.start_contains
+#print axioms FixedOctal.Multi.Machine.micro
+#print axioms FixedOctal.Multi.Machine.outward
+#print axioms FixedOctal.Multi.Machine.inward
+#print axioms FixedOctal.Multi.Machine.full_step
+#print axioms FixedOctal.Multi.slow_succ
+#print axioms FixedOctal.Multi.slow_mono
+#print axioms FixedOctal.Multi.Machine.column_input
+#print axioms FixedOctal.Multi.Machine.init_tape
+#print axioms FixedOctal.Multi.Machine.setup
+#print axioms FixedOctal.Multi.Machine.simulate
+#print axioms FixedOctal.Multi.Machine.single_report
+#print axioms FixedOctal.Multi.Machine.single_life
+#print axioms FixedOctal.Multi.reflect_init
+#print axioms FixedOctal.Multi.reflect_move
+#print axioms FixedOctal.Multi.reflect_iter
+#print axioms FixedOctal.Multi.one_life
+#print axioms FixedOctal.Multi.from_standard
+#print axioms FixedOctal.Multi.overhead
+#print axioms FixedOctal.Multi.ceiling
+#print axioms FixedOctal.Multi.e_iff
+#print axioms FixedOctal.Multi.exp_iff
+#print axioms FixedOctal.Multi.progression_slow
+#print axioms FixedOctal.Multi.sharp_iff
+#print axioms FixedOctal.Multi.transfer_lower
+#print axioms FixedOctal.Multi.fixed_game
+#print axioms FixedOctal.Multi.one_prefix
+#print axioms FixedOctal.Multi.converse
+#print axioms FixedOctal.Multi.affine
+#print axioms FixedOctal.Multi.linear
+#print axioms FixedOctal.Multi.count_at
+#print axioms FixedOctal.Multi.timed
+#print axioms FixedOctal.Multi.unified

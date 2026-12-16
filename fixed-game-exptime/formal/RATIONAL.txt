@@ -1,0 +1,3 @@
+'FixedOctal.Multi.rational' depends on axioms: [propext]
+
+SHA256  c478e3d573efea822b365df2a7cd461785379fc974f50008a023e8513caef472  rational/Power.lean

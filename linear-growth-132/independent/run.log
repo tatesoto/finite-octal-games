@@ -1,0 +1,20 @@
+k= 1 n<= 3000 max= 57 first change= 202
+k= 2 n<= 3000 max= 29 first change= 418
+k= 3 n<= 3000 max= 21 first change= 634
+k= 4 n<= 3000 max= 17 first change= 850
+k= 5 n<= 3420 max= 17 first change=1066
+k= 6 n<= 4068 max= 17 first change=1282
+k= 7 n<= 4716 max= 17 first change=1498
+k= 8 n<= 5364 max= 17 first change=1714
+k= 9 n<= 6012 max= 17 first change=1930
+k=10 n<= 6660 max= 17 first change=2146
+k=11 n<= 7308 max= 17 first change=2362
+k=12 n<= 7956 max= 17 first change=2578
+k=16 n<=10548 max= 17 first change=3442
+k=21 n<=13788 max= 17 first change=4522
+k=29 n<=18972 max= 17 first change=6250
+Independent mex count 100812 plus 800 no-split heaps PASS
+Moving two-heap probes and exact least periods: 63 cases PASS
+Minimum distinguishing totals with 2 or any number of heaps: 36 pairs PASS
+Fixed parameter Mersenne witness, divisibility, powers, square and product: PASS
+Common-parameter rectangles: 388800 mark evaluations PASS

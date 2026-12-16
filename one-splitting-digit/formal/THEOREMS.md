@@ -1,0 +1,53 @@
+# Theorems, assumptions and verification boundaries
+
+## Main entry point
+
+**MovingUniversalLine.lean**, namespace **Moving.AddressBook**. The underlying game and machine declarations use **StopOctal**; the other namespaces below are relative to **Moving** unless specified otherwise. No other Lean project is needed.
+
+1. **universal_board** fixes a universal source Q, its finite machine M, a finite-control stream interpreter d, one topology K and one numbering A before choosing the numerical scales. For every β > 1000 + 200 n₀, n₀ = A.n, it gives a clean finite octal prefix U. For every lower bound B there is k₀ such that every k ≥ k₀ yields a line L using this same prefix and s(e) = 2^k(2e+1) − β > B. The final position is r(e) = d₀ + C s(e), where d₀ is the positive constant called **move**. The subtraction is exact. **Issued** includes the numerical separation, the actual finite masks, the maximum before adding the split, the least period of the reference and the equality fixing the prefix. No board or machine hypothesis precedes these existentials.
+2. On those lines the conclusion includes **MarkCheck**, **Checks**, **Assembly.Specification**, **Physical L (Registry.outcomes Q)**, **Implements L** and **Feed.Conclusions Q L**. These are *conjuncts*, not additional premises. In particular the architecture is chosen independently of the input index.
+3. **universal_line** drops engineering details and retains one such line, its two-output semantics, joint classifications, base and terminal-digit conclusions. **joint_normal** expresses the qualitative result using recursively defined one-heap losses instead of a zero-test abbreviation. The purely arithmetic condition on the three predicates is **Admissible**.
+4. To inspect the per-input simulation independently of any prescribed predicates, apply **Physical.events** to the Physical conjunct at any index. For any particular two-channel effective plan, use **Implements** and **code_affine** instead.
+
+## What these statements mean
+
+### Games and inputs
+
+* **Octal.lean**: a heap of size n allows a whole removal, positive one-heap remainder or two positive remainders according to the digit bits. Equal halves are legal. Amounts start at 1. **game_spec** proves the mex equation, with no arbitrary initial history. **NormalPlay.single** proves that recursively defined one-heap loss means Grundy value zero.
+* Inputs are finite binary words. **rankBits** and **unrank** identify them effectively and bijectively with the natural numbers; the x in the affine maps is the rank, not the bit length of a word. **Affine** always has strictly positive slope. The program/input pairing is **code a x = 2^a(2x+1)−1**.
+* **Line**, **Clean**, **slot**, **Line.split**, **Line.affine**, **Line.physical**, **Subprogression**, **physicalFamily**: the base prefix has no splitting digit, zeros fill the gap, only the final digit can split, and the final position varies on a fixed arithmetic progression. The affine maps for subprogressions need not have slope one. The construction concerns predicates across inputs, not factor complexity or definability of a single infinite word.
+* **StopOctal.Transducer.SigmaOne**, **SigmaTwo**: existential and existential-universal quantification over total one-head Boolean matrices. **ReducesTo** uses computable many-one maps. **necessary** (MovingUpper.lean) gives the restrictions for any computably emitted family of finite games. The upper bounds are not confined to a selected line.
+
+### Profiles and constants
+
+* **Registry.Classifies** (MovingOneTable.lean) has three parts. The qualitative predicates are EP of the Grundy sequence, boundedness of the Grundy sequence, EP of the loss sequence, in that order. They are realizable jointly iff the first is Σ⁰₁, the other two are Σ⁰₂ and the first implies both others. The necessity direction holds for every computable family in the stated machine model.
+* The second part is the quantitative equivalence for **Line.Exact** and **Prescribable**. A is c.e.; u and v are each given by total nondecreasing effective approximations starting at zero; they each agree on A with the output of a partial effective procedure defined throughout A. **PartialOn** uses an effective stage flag with an effective integer output. No requirements are made on that procedure off A. **Readout** uses the supremum of the actual Grundy values and the exact discrepancy count from the specified affine cutoff. **Count** represents a natural number or infinity by its lower cut.
+* The third part witnesses simultaneous Σ⁰₁-, Σ⁰₂-, Σ⁰₂-completeness on one affine subprogression, including non-complement and lower-level exclusions as stated in **StopOctal.Transducer.OneComplete** and **TwoComplete**. **Degrees.OftenLate** concerns the least onset on inputs with eventual periodicity. Every effective candidate bound is violated arbitrarily far in the input ranking, for the two sequences separately.
+* **Events** (MovingEvents.lean) states, for the fixed simulator, that EP of g is equivalent to halting, height is 49 + 4u and EP of loss is equivalent to finiteness of v. If g is EP the least period is CF(F+1). If loss is EP its least period is C. **Height.exact** gives the attained maximum when u is finite. If u is infinite, every 4q and 4q+1 for q ≥ 4 occurs. The reference is periodic from zero and its least period is C. Beyond T the v differences are all loss-to-win changes. **Sparse** is the integer inequality 16^(k−1) ≤ N+1 whenever a window of length N ≥ 1 contains at least k ≥ 1 such differences.
+* Parameters: M = 256, F = 8M(s+β), W = 50F, T = Z + (W−19s)C, seed count 9. See **Parameters**, **settings**, **Feed.prepare** and **ParametersOK**. F and T are affine in the progression index. The length of the finite prefix is not claimed small.
+* **Assembly.OnsetDegrees**, **Single.Witness**: each nontrivial c.e. degree is realized by a threshold question for the loss onset. The witnessing games all have maximum 49, non-EP Grundy sequence, least loss period C, and at most one discrepancy from the cutoff. The non-domination conclusion has the non-c.e.-complement hypothesis displayed in OnsetDegrees.
+* **Assembly.SlowLine** permits a given computable nondecreasing unbounded rate on a suitably chosen affine subprogression. The actual estimates are g(n) ≤ 49 + h(n) and at most max(1,h(N)) tail discrepancies in each N-window. It is not one fixed subprogression uniformly for all rates.
+* **Assembly.RowCounts** gives an explicit bijection from the different two-heap losing rows to a set of size 30+2u for finite u, and to the natural numbers for infinite u. **Assembly.Base** proves the prefix maximum is 5 and digits 4, 5, 6, 7 at the terminal position yield the same entire Grundy word.
+
+## Proof path
+
+**Physical board.** MovingNumbers, MovingMask, MovingBaseMask, MovingPads, MovingFixedLinks, MovingVariableLinks, MovingPrefix and MovingPress give the exact masks and addresses. MovingAddr through MovingDemands and MovingDemandPalette prove colour consistency uniformly in the number of gates. **Addr.contact_iff** classifies every marked high/high contact, and **Addr.Lead.unique** identifies directed long moves. The reference word uses the two samples on the first X column; **reference_least** recovers C.
+
+**Low moves.** The values of **AddressBook.render** are compressed colours, not the final unbounded values. The first pages, the Q tower, unmarked columns and early marked positions are checked in MovingStrokeStart, MovingStrokeTower, MovingStrokeFree and MovingStrokeRestricted. The remaining ordinary marked positions are handled as follows:
+
+1. MovingTide, MovingStrokeBar, MovingStrokeBars and MovingRibbonPatterns describe every page, including the two seeds of a repeated pair and any harmless repeats. **fired_window** reduces the local low test to necessary triggers and an exclusion check.
+2. MovingRays, MovingLights, MovingLaunchPad, MovingSparkSource and MovingSparkPulse give actual legal witnesses. **witnesses** in MovingStartWitness.lean proves existence for every required position.
+3. MovingCheckSource and MovingCheckPulse inspect all allowable pairs and both operand orders. **check_contact** excludes false low activations, including the wrong parity from the virtual tower type and the mismatched terminal band.
+4. MovingMarkedMex.lean derives **filtered**, **mark_windows**, **Plate.mark_check** and **Plate.complete_checks**. Together with **mixed_check**, **Demand.supply_actual**, **Plate.odd_direct** and **split_direct**, **Issued.mex** supplies the full bounded-colour ledger.
+
+**From the ledger to actual values.** **Bands.Shell.paint**, **Bands.Rails.resolve**, **Stencil.cap** and **Palette.implementation** propagate values and reconstruct the terminal ranks. **Switch.realization**, **Switch.board**, **Terminal.labels**, **Lift.both_periods**, **Implementation.data**, **Inputs.toSpec**, **Specification.certificate** and **Certificate.implementation** give the gate semantics, periods, height, timing and readout. The equality of the actual values to the capped drawing is *not* assumed at the terminals.
+
+**Source and simulation.** **Lookup.table** and **Preserves.universal** construct a common source rather than postulate a special enumeration. **Feed.interpreter** implements the three mutually exclusive events (two outputs and halt) on one tape, with a common strictly increasing time change. **Lattice.Device.machine**, **Reader.decode**, **Reader.before_stop** and **Uniform.weave** supply the logical computation and the same finite NOR topology at every calibrated scale. Initialization, clock coincidence, storage and physical period transfer are proved separately. Some supporting modules contain alternate arithmetic decoders or abstract interfaces; they are not extra hypotheses of the final theorem.
+
+## Reference and limits
+
+Source SHA-256 for the simultaneous and quantitative realization statements:
+
+* English: 1b6f2114d0bb31cab1726ac2a294d26fc5394c2bc08f412ec3ab1bcd63f82e55
+
+This is an existence proof for the specific finite-machine formalism and finite words in Lean. It is not an executable generator of the astronomical digit string, an efficient extraction bound or an assertion for an arbitrary externally chosen program numbering. Full truth tables are permitted. The rewrite-game application, its additional arithmetic sample assertions and an independently packaged U-column readout are not claimed here. Earlier general facts about other circuit designs retain their stated hypotheses. No external priority, independent peer review or exact verification of every line of the manuscript follows from kernel acceptance.

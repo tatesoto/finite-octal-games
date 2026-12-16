@@ -1,0 +1,289 @@
+Octal code SHA-256 (without LF): b5c09b9ebdfad43c373ce077c377e71255652e220c69bc8c1651710eef7f4895
+Second code SHA-256 (without LF): 2186111c5bc390384bec3fa0ed51c76d0d3e4690bedb6ee7be639c492159c93c
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+OK TapeStep.lean
+OK Octal.lean
+OK FiniteNames.lean
+OK Clocks.lean
+OK GeomCarry.lean
+OK SparseLevels.lean
+OK MarkedMachine.lean
+OK PartialCode.lean
+OK NormalPlay.lean
+OK GuySmith.lean
+OK Prefix286.lean
+OK FibonacciGap.lean
+OK One17Base.lean
+OK Prefix466.lean
+OK ClockCut.lean
+OK BinaryTable.lean
+OK GeomSpace.lean
+OK MacroSteps.lean
+OK PartialLoad.lean
+OK HeapDFA.lean
+OK Outcome.lean
+OK FibonacciCount.lean
+OK Tables286.lean
+OK One17Split.lean
+OK Literal466.lean
+OK ClockGrid.lean
+OK GeomProject.lean
+OK Tables466.lean
+OK SingleHead.lean
+OK PartialRun.lean
+OK Gates.lean
+OK DyadicCounts.lean
+OK GoldenGap.lean
+OK Startup.lean
+OK Core286.lean
+OK ClockBoard.lean
+OK GeomSidon.lean
+OK ShiftRules466.lean
+OK StackCPU.lean
+OK ShiftIndex.lean
+OK One17Rows.lean
+OK Cover.lean
+OK Coverage286.lean
+OK TapeGrid.lean
+OK GeomModulo.lean
+OK ShiftData466.lean
+OK StackSimulation.lean
+OK ShiftControls466.lean
+OK One17Shape.lean
+OK StartupGame.lean
+OK ShortBG.lean
+OK Theorem286.lean
+OK GeomFill.lean
+OK One17Supply.lean
+OK RegisterNames.lean
+OK ShiftLow466.lean
+OK Neighbors.lean
+OK GeomContacts.lean
+OK One17Fill.lean
+OK StackBlocks.lean
+OK ShiftCoverage466.lean
+OK Consequences286.lean
+OK Local.lean
+OK StackMemory.lean
+OK ShiftTheorem466.lean
+OK PairConsequences.lean
+OK ShiftRules.lean
+OK One17Miss.lean
+OK Pulses.lean
+OK EffectiveBits.lean
+OK PairCounts.lean
+OK ShiftLoss466.lean
+OK One17Sound.lean
+OK Guard.lean
+OK EffectiveFold.lean
+OK Peaks.lean
+OK ShiftData286.lean
+OK ShiftConsequences466.lean
+OK One17Outcome.lean
+OK Spectrum.lean
+OK EffectivePair.lean
+OK One17Labels.lean
+OK ShiftCounts466.lean
+OK One17Period.lean
+OK Digits.lean
+OK EffectiveNat.lean
+OK ShiftLow286.lean
+OK One17Rules.lean
+OK ShiftPeaks466.lean
+OK FiniteWord.lean
+OK EffectiveChain.lean
+OK EffectiveSearch.lean
+OK One17Sites.lean
+OK DataCode.lean
+OK ZipperStep.lean
+OK ShiftCoverage286.lean
+OK TransducerSpec.lean
+OK One17Pattern.lean
+OK One17Wires.lean
+OK ZipperCompose.lean
+OK ShiftTheorem286.lean
+OK TransducerRegister.lean
+OK One17Static.lean
+OK One17Pair.lean
+OK Observed.lean
+OK TransducerHead.lean
+OK ShiftConsequences.lean
+OK One17Activation.lean
+OK DataFold.lean
+OK RawTransfer.lean
+OK SourceLookup.lean
+OK TransducerSearch.lean
+OK One17Incoming.lean
+OK DataList.lean
+OK ShiftCounts286.lean
+OK SourceState.lean
+OK One17Gates.lean
+OK EmitReady.lean
+OK TransducerTotal.lean
+OK One17Terminals.lean
+OK ShiftPeaks.lean
+OK One17Run.lean
+OK TransducerHierarchy.lean
+OK RawArithmetic.lean
+OK One17Law.lean
+OK PaperStatements.lean
+OK TransducerClass.lean
+OK RawRules.lean
+OK One17Sets.lean
+OK RawOptions.lean
+OK One17Wiring.lean
+OK RawGame.lean
+OK One17Programs.lean
+OK Quantifier.lean
+OK FixedFollower.lean
+OK One17Physical.lean
+OK Ticker.lean
+OK OutcomeUpper.lean
+OK FixedSide.lean
+OK One17Padding.lean
+OK Shadow.lean
+OK One17Generic.lean
+OK One17LinkedDigit.lean
+OK Silence.lean
+OK One17Selection.lean
+OK PackedPulse.lean
+OK GeomNet.lean
+OK Dynamic.lean
+OK GeomSignals.lean
+OK GeomMask.lean
+OK Variable.lean
+OK UnaryController.lean
+OK GeomPrefix.lean
+OK MarkedUnary.lean
+OK MarkedEmit.lean
+OK GeomGap.lean
+OK MarkedPrescribe.lean
+OK MarkedBoard.lean
+OK MarkedGeometric.lean
+OK GeomSignalEP.lean
+OK Ports.lean
+OK MarkedOff.lean
+OK MarkedPatterns.lean
+OK Rails.lean
+OK PortWords.lean
+OK MarkedDense.lean
+OK PortCompile.lean
+OK PortClock.lean
+OK PortGrid.lean
+OK PortUniform.lean
+OK Series.lean
+OK SeriesMachine.lean
+OK SeriesComplete.lean
+OK SeriesGrammar.lean
+OK SeriesLanguage.lean
+OK SeriesStrict.lean
+OK SeriesTrace.lean
+OK SeriesWords.lean
+OK SeriesMaximal.lean
+OK Profile.lean
+'Small286.validDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.code_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.finite_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.exact_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.not_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.nonperiodic_outcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StopOctal.NormalPlay.position_mex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StopOctal.NormalPlay.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.bit0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.bit1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.bit2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.printed_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.physical_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.defects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.physical_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.running_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.nonperiodic_grundy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctalGap.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctalGap.count_list' depends on axioms: [propext, Quot.sound]
+'OctalGap.fibonacci_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctalGap.integer_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctalGap.ordinary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctalGap.golden_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeapDFA.every_two' depends on axioms: [propext, Quot.sound]
+'HeapDFA.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeapDFA.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small466.printed_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small466.code_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairConsequences.first_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.sg_exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.sg_log_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.pn_exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.pn_log_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.exact_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.nonperiodic_outcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.shifted_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.displacement' depends on axioms: [propext, Quot.sound]
+'Shift286.no_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.consequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicCounts.variable_logs' depends on axioms: [propext, Quot.sound]
+'Shift286.sg_exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.sg_log_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.pn_exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.pn_log_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.running_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.peak_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.exact_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.Controls.shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.Controls.max_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.Controls.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.Controls.single_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.Controls.one_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.Controls.both_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.exact_outcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.controls_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.single_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.with_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.singles_automaton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.displacement' depends on axioms: [propext, Quot.sound]
+'Shift466.no_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.consequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.sg_exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.sg_log_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.running_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.peak_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.physical_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.physical_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.physical_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.physical_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small466.validDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small466.finite_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small466.bit0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small466.bit1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small466.bit2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small286.peak_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StopOctal.Profile.ep_bounded' depends on axioms: [propext, Quot.sound]
+'StopOctal.Profile.ep_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StopOctal.Profile.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StopOctal.Profile.subtraction' depends on axioms: [propext, Quot.sound]
+'StopOctal.Profile.row_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StopOctal.Profile.row286' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StopOctal.Profile.row286_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StopOctal.Profile.row466' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StopOctal.Profile.row466_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StopOctal.Profile.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StopOctal.Profile.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.finite_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.indicator_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.indicator_nonperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift286.fixed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.finite_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.indicator_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.indicator_nonperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift466.fixed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFollower.Side.spec' depends on axioms: [propext, Quot.sound]
+'FixedFollower.Side.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFollower.Side.family286' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedFollower.Side.family466' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseLevels.excludes_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseLevels.level_criterion' depends on axioms: [propext, Quot.sound]
+'SparseLevels.detectable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 180 Lean sources; 105 axiom reports use only standard Lean axioms.

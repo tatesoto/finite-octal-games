@@ -1,0 +1,40 @@
+n: 15
+HH: 31878
+specified contacts: 211
+other same-parity low HH: 8667
+harmless N contacts: 21
+harmless high-to-K contacts: 14
+HL: 63504
+HL exclusions: 15217
+guaranteed high partners: 59
+terminal partners: 16
+cover values: 622
+distinct wire forms: 814
+marks: 252
+even assignments: 16815
+J size: 11662
+J SHA256 f21f4b27221892d98d38b3cc035ab919408086fd7b9c1d96470d3e4d06a9712e
+timing boundary cases: 8046
+Boolean table inputs and outputs: 2048
+parity-latch frames: 26130
+n: 15 marks: 252 paired: 71 even assignments: 16815 J: 11662
+SHA256 of comma-separated, sorted J: f21f4b27221892d98d38b3cc035ab919408086fd7b9c1d96470d3e4d06a9712e
+HH 31878
+HH assigned 211
+HH low exclusions 8667
+HH harmless 21
+HH harmless high to K 14
+HL ordered 63504
+HL exclusions 15217
+HL guaranteed pair 59
+HL marked ordinary 34
+HL interterminal 16
+Table cover 622
+Forward fixed covers 1881
+Distinct wires 814
+Q tower exact parity pieces: 17
+Nine column shapes, compressed parity pieces: 180
+Master, relay activation and X1 period checks passed.
+Affine arithmetic, reset endpoints, latency and byte model tests passed.
+Affine guard: one startup interval, packing 9, baseline 49
+Four-column dynamic mex checks: 25825 events; all passed.

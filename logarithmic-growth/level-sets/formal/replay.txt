@@ -1,0 +1,21 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+OK Octal.lean
+OK NormalPlay.lean
+OK SparseLevels.lean
+'SparseLevels.excludes_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseLevels.level_criterion' depends on axioms: [propext, Quot.sound]
+'SparseLevels.detectable' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK TwoSignals.lean
+'TwoSignals.sparse_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSignals.window' depends on axioms: [propext, Quot.sound]
+'TwoSignals.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSignals.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSignals.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSignals.active_detected' depends on axioms: [propext, Quot.sound]
+'TwoSignals.two_detectable_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSignals.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSignals.two_fixed_heaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK ProbeCounts.lean
+'TwoSignals.compare_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSignals.two_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 5 Lean sources; 14 reports use only standard axioms.

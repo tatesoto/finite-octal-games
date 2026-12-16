@@ -1,0 +1,18 @@
+digits=350 weight=18
+Literal code PASS
+Ordinary and split-free games, 0..6200 by direct mex: PASS, maxima 112 5
+Initial shape, affine tails and clipping: PASS
+All same-band high pairs: 324 PASS
+target  -86 : own U=-    S=-    ; previous U=12   S=013  ; older S=0123 ; mex=0
+target  -84 : own U=-    S=-    ; previous U=12   S=013  ; older S=0123 ; mex=0
+target  -44 : own U=0    S=-    ; previous U=0    S=0123 ; older S=0123 ; mex=1
+target  -42 : own U=0    S=-    ; previous U=0    S=0123 ; older S=0123 ; mex=1
+target  -30 : own U=1    S=-    ; previous U=1    S=0123 ; older S=0123 ; mex=0
+target  -28 : own U=1    S=-    ; previous U=1    S=0123 ; older S=0123 ; mex=0
+target  -16 : own U=0    S=-    ; previous U=-    S=0123 ; older S=0123 ; mex=1
+target  -14 : own U=0    S=-    ; previous U=-    S=0123 ; older S=0123 ; mex=1
+target  110 : own U=-    S=13   ; previous U=2    S=0123 ; older S=0123 ; mex=0
+target  112 : own U=-    S=13   ; previous U=2    S=0123 ; older S=0123 ; mex=0
+target  124 : own U=0    S=13   ; previous U=-    S=0123 ; older S=0123 ; mex=2
+target  126 : own U=0    S=13   ; previous U=-    S=0123 ; older S=0123 ; mex=2
+Least period and onset witnesses PASS. Pair (348,180) PASS.

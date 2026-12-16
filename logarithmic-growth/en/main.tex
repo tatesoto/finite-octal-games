@@ -1,0 +1,600 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,pdfauthor={Yuya Yokouchi},
+ pdftitle={Logarithmic growth and nonperiodic outcomes in finite octal games},
+ pdfkeywords={octal games, Sprague-Grundy sequences, periodicity, impartial games}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\xor}{\mathbin{\oplus}}
+\DeclareMathOperator{\mex}{mex}
+\newcommand{\D}{\Delta}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\gameA}{\ensuremath{\mathcal G_{286}}}
+\newcommand{\gameB}{\ensuremath{\mathcal G_{466}}}
+\allowdisplaybreaks[1]
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{6pt plus 2pt}
+\setlist[enumerate]{leftmargin=2.2em,label=\textup{(\roman*)},itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{1.2em}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.80}
+\raggedbottom
+
+\title{Logarithmic growth and nonperiodic outcomes\\in finite octal games}
+\author{Yuya Yokouchi}
+\date{\small The author is checking the results. This manuscript has not been peer reviewed.\\[3pt]\footnotesize\textcopyright\ 2026 Yuya Yokouchi\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How often must a nim-sequence depart from a periodic sequence if they disagree infinitely often? For every finite octal game under normal play without a pass, we prove that the first \(N\) terms then contain at least \(\log_\varphi N-O(1)\) discrepancies, where \(\varphi\) is the golden ratio. Two explicit families with two splitting digits attain the logarithmic order. In both families the largest nim-value through heap size \(N\) is \(4\log_2 N+O(1)\).
+The two families differ in how these exceptions affect play. Adding a heap to a fixed finite impartial position of nim-value \(z\) gives outcomes that fail to be ultimately periodic exactly for \(z\in\{0,1\}\) in the first family and \(z\in\{2,3\}\) in the second. In the second family, removing both splitting rules preserves every one-heap outcome and reduces the maximum nim-value to five. Removing either rule alone changes a winner.
+\end{abstract}
+
+\noindent\textbf{Keywords:} octal games, nim-sequences, ultimate periodicity. \quad
+\textbf{MSC 2020:} 91A46.
+
+\section{Introduction}\label{sec:intro}
+In the game \gameB, a player may split a heap after removing \(199\) or \(203\) tokens. With both rules in force, a heap of size \(862\) loses. Delete either rule and the same heap wins. Delete both and it loses again. In fact, deleting both rules preserves the winner at \emph{every} heap size, although it brings an unbounded sequence of nim-values down to a maximum of five.
+
+Guy~\cite[Problem~2]{guy} asked whether the nim-sequence of every finite octal game is ultimately periodic. See also Nowakowski~\cite[Problem~A2(2)]{now}. Horrocks and Nowakowski~\cite[p.~2]{hn} asked whether the sequence is at least bounded. Our two examples give negative answers to both questions. How closely, then, can an unbounded nim-sequence follow a periodic one? Up to size \(N\), \gameA\ and \gameB\ depart from periodic sequences at only \(6\log_2 N+O(1)\) and \(7\log_2 N+O(1)\) indices. Proposition~\ref{prop:gap} shows that even a bounded nim-sequence needs at least logarithmically many discrepancies if they persist indefinitely.
+
+The codes of \gameA\ and \gameB\ have \(286\) and \(466\) digits after the point. This puts them well beyond the three-digit codes \(0.xyz\) tabulated by Flammenkamp~\cite{fl}. Gangolli and Plambeck~\cite{gp} proved periodicity for several short codes. For the general theory of octal games see~\cite{ww,siegel}.
+
+The Guy--Smith theorem~\cite{gs} gives a finite test for a proposed period and onset. Austin ruled out \(g(n+P)=g(n)+s\) for all sufficiently large \(n\) with fixed \(P,s>0\) (see~\cite[p.~2]{hn} and~\cite[Theorem~3.75]{lom}). Such growth can occur with a pass~\cite{hn}; hexadecimal games admit both arithmetic periodicity~\cite{hex} and the ruler regularity of Grossman and Nowakowski~\cite{gn}. In the latter, powers of two govern the exceptional indices. In our examples a whole group of exceptions recurs at twice the scale, with its internal spacings unchanged. Here play is normal, without a pass, and a move leaves at most two heaps in place of the chosen heap.
+
+Several concurrent preprints concern Guy's question. Eggimann and Grigoruk~\cite[Theorem~3.1]{eg} report a nonperiodic nim-sequence bounded by \(810\). Their formula~\cite[(5.2)]{eg} leaves the multiples of \(512\) as the only losing heaps beyond \(15360\). Long~\cite[Theorem~1.1 and p.~9]{long} proves undecidability of ultimate periodicity in a bounded family with a common one-heap outcome sequence, in which adjoining a fixed heap of value \(810\) distinguishes periodic from nonperiodic instances.
+
+Gu~\cite[Theorem~1.2]{gu} constructs an unbounded example with linear growth on \(37\) arithmetic progressions. In that example the outcome of adding a heap to any fixed position is ultimately periodic. Both Gu's construction and ours use cancellation of the high bits in a nim-sum. Here the exceptional heap sizes lie, after a finite prefix, at fixed offsets from a geometric progression. This gives logarithmic growth and an exact description of the fixed positions for which the outcomes are not ultimately periodic.
+
+\subsection{Notation and main results}\label{sec:main}
+Let \(D_j\) be the finite set of positive integers \(h\) for which one may remove \(h\) counters from a heap and leave exactly \(j\) nonempty heaps, \(0\le j\le2\). For \(j=2\) all positive decompositions are legal, including equal parts. In the code \(0.d_1d_2\cdots\) the digit \(d_h\) is \(\sum_{j=0}^2 2^j[h\in D_j]\), with brackets denoting indicators. We use normal play: the player with no move loses.
+
+Write \(g(n)\) for the nim-value of a heap of size \(n\), and \(p(n)=[g(n)=0]\) for its loss indicator. With \(\xor\) denoting bitwise exclusive or and \(\mex\) the least missing nonnegative integer, the Sprague--Grundy recurrence is \(g(0)=0\) and, for \(n>0\),
+\begin{equation}\label{eq:rule}
+\begin{aligned}
+g(n)=\mex\big(&\{0:n\in D_0\}\cup\{g(n-h):h\in D_1,\ h<n\}\\
+ &{}\cup\{g(a)\xor g(b):a,b\ge1,\ n-a-b\in D_2\}\big).
+\end{aligned}
+\end{equation}
+A sequence \(u\) is \emph{ultimately periodic} if there are \(P\ge1\) and \(T\ge0\) such that \(u(n+P)=u(n)\) for all \(n\ge T\). The least possible \(T\) is its \emph{onset}.
+
+Define \(\gameA\) by
+\begin{equation}\label{eq:rulesA}
+\begin{aligned}
+D_0&=\{1,8,9,10,11,12,16,28,32,42,128,132,276,282,286\},\\
+D_1&=\{1,11,13,20,21,60\},\qquad D_2=\{107,115\}.
+\end{aligned}
+\end{equation}
+Define \(\gameB\) by
+\begin{equation}\label{eq:rulesB}
+\begin{aligned}
+D_0&=\{1,2,3,6,7,10,16,24,26,34,38,42,68,194,198,202,460,462,466\},\\
+D_1&=\{1,7,13,32,33,45,96\},\qquad D_2=\{199,203\}.
+\end{aligned}
+\end{equation}
+The subscripts denote the positions of the last nonzero digits. The codes have \(21\) and \(26\) nonzero digits, respectively (Appendix~\ref{app:digits}).
+
+\begin{theorem}\label{thm:main}
+In each of \(\gameA\) and \(\gameB\), \(\max_{0\le n\le N}g(n)=4\log_2 N+O(1)\).
+\begin{enumerate}
+\item In \(\gameA\), \(p\) is not ultimately periodic. It differs from a sequence of period \(40\) at \(3\log_2 N+O(1)\) indices up to \(N\).
+\item In \(\gameB\), \(p\) has least eventual period \(64\) and onset \(467\). Setting \(D_2=\varnothing\) leaves \(p\) unchanged and gives \(\max g=5\). For either singleton restriction of \(D_2\), the losing heap of size \(862\) becomes winning.
+\item For a fixed finite impartial position of nim-value \(z\), the outcome sequence of its sum with a heap is not ultimately periodic if and only if \(z\in\{0,1\}\) for \(\gameA\), or \(z\in\{2,3\}\) for \(\gameB\).
+\end{enumerate}
+\end{theorem}
+
+Each code extends to an infinite family with an explicit nim-sequence (Theorem~\ref{thm:formula}). A pair of heaps whose nim-values agree above the two lowest bits has nim-sum less than four. Their sizes add in the split recurrence, so a finite set of exceptional offsets can recur at double the preceding scale. In the two families the numbers of discrepancies from periodic sequences are \(6\log_2 N+O(1)\) and \(7\log_2 N+O(1)\), respectively. Proposition~\ref{prop:gap} gives a lower bound of the same order for every finite octal game with infinitely many discrepancies.
+
+\subsection{Periodicity and boundedness}\label{sec:profiles}
+Ultimate periodicity of \(g\) implies both boundedness of \(g\) and ultimate periodicity of \(p\). Table~\ref{tab:profiles} records all five combinations consistent with these implications. The two unbounded rows follow from Theorem~\ref{thm:main}; the bounded, nonperiodic rows use the separate construction of~\cite[Theorem~1]{one}.
+\begin{table}[htb]
+\centering\small
+\caption{Periodicity of \(g\) and \(p\). EP denotes ultimate periodicity.}
+\label{tab:profiles}
+\begin{tabular}{@{}cccll@{}}
+\toprule
+\(g\) EP & \(g\) bounded & \(p\) EP & Game & Source\\\midrule
+Yes & Yes & Yes & \(0.3\) & \(g(n)=n\bmod 2\)\\
+No & Yes & Yes & \(H_0\) & \cite[Theorem~1]{one}\\
+No & Yes & No & \(H_2\) & \cite[Theorem~1]{one}\\
+No & No & Yes & \gameB & Theorem~\ref{thm:main}(ii)\\
+No & No & No & \gameA & Theorem~\ref{thm:main}(i)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Apply~\cite[Theorem~1]{one} with the empty set for periodicity of the nim-sequence, the even indices for boundedness, and the indices \(x\bmod4<2\) for periodicity of the outcomes. The theorem supplies a fixed split-free prefix \(U_*\) and an affine function \(r\) giving the position of the splitting digit, with \(r(x)>|U_*|\). Thus \(H_x=0.U_*\,0^{r(x)-|U_*|-1}4\). Taking \(x=0,2\) gives the two bounded nonperiodic rows. The proofs of Theorems~\ref{thm:main} and~\ref{thm:formula} do not use these rows.
+
+\section{Two families of nim-sequences}\label{sec:games}
+For \(\gameA\) let \(\sigma\in40\Z_{\ge0}\); for \(\gameB\) let \(\sigma\in64\Z_{\ge0}\). Translate both elements of \(D_2\) and the three largest elements of \(D_0\) by \(\sigma\), leaving all other permissions unchanged. We retain the notation \(D_j,g,p\) for the resulting game and its sequences. The codes in~\eqref{eq:rulesA} and~\eqref{eq:rulesB} correspond to \(\sigma=0\).
+
+Put \(d=\min D_2\), \(\D=D_2-d\) and \(m=n+d\). In these coordinates a split is a representation \(m=x+y+\delta\) with \(x,y\ge d+1\) and \(\delta\in\D\). For \(s\in\Z\), write \(s-d=Rq+r\), \(1\le r\le R\), and define the periodic sequence
+\begin{equation}\label{eq:base}
+ B(s)=\big([r\text{ odd}]+2[r\in E]\big)\xor 2(q\bmod2).
+\end{equation}
+The parameters are as follows. The sets \(A,U_0,U_1\) are given in the \(m\)-coordinate; the last two rows specify \(t\mapsto f_t\).
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+&\(\gameA\)&\(\gameB\)\\\midrule
+\(d-\sigma,\D\)&\(107,\{0,8\}\)&\(199,\{0,4\}\)\\
+\(R,\ C-2\sigma\)&\(20,\ 400\)&\(32,\ 672\)\\
+\(E\)&\(10,16\)&\(16,24,26\)\\
+\(A-\sigma\)&\(115,119\)&\(201,205,209\)\\
+\(U_0-\sigma\)&\(135,139,149,175,179\)&\(233,237,241,267,297,301,305\)\\
+\(U_1-\sigma\)&\(235,239\)&\(393,397,401\)\\
+\(V\)&\(-17,-12,-11,-8,-7,-4\)&\(-13,-12,-11,-8,-7,-4,0\)\\
+\(f_t,\ t\in V\)&\(0,0,1,0,1,1\)&\(0,1,0,0,1,1,2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus \(B(s)\equiv s-d\pmod2\) and \(B(s+R)=B(s)\xor2\). Write \(U=U_0\cup U_1\), \(\lambda(u)=i\) for \(u\in U_i\), and
+\[
+   X_1=U,\qquad C_k=2^{k-2}C,\qquad X_k=C_k+V\quad(k\ge2).
+\]
+\begin{theorem}\label{thm:formula}
+For each admissible \(\sigma\) in either family and all \(n\ge1\), with \(m=n+d\),
+\begin{equation}\label{eq:formula}
+ g(n)=
+ \begin{cases}
+  2&m\in A,\\
+  4+\lambda(m)&m\in U,\\
+  4k+f_t&m=C_k+t,\quad k\ge2,\ t\in V,\\
+  B(m)&\text{otherwise}.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:formula}}\label{sec:proof}
+Let \(I_j=\{4j,4j+1,4j+2,4j+3\}\). Each \(X_j\) in the formula carries values in \(I_j\); all other values lie in \(I_0\). Since
+\begin{equation}\label{eq:blocks}
+ x\in I_i,\ y\in I_j\quad\Longrightarrow\quad x\xor y\in I_{i\xor j},
+\end{equation}
+a split yields a value in \(I_0\) precisely when both parts have nim-values in the same block. Let \(S(n)\) denote the set of option values in~\eqref{eq:rule}.
+
+\subsection{Options of value less than four}
+We induct on \(n\). Put \(L=132+\sigma\) in the first family and \(L=225+\sigma\) in the second. For \(n\le L\), Appendix~\ref{app:prefix} proves~\eqref{eq:formula} with \(D_2\) suppressed. Each part of a split has size at most \(L-d-1\), namely \(24\) or \(25\), less than the first heap of value at least four (\(28\) or \(34\)). Both parts therefore have values in \(I_0\) of the parity of their sizes. Their nim-sum is therefore below four, so it cannot equal a prescribed value outside \(I_0\). For a prescribed value in \(I_0\), formula~\eqref{eq:formula} gives the parity of \(n\), whereas the nim-sum has the opposite parity since every \(h\in D_2\) is odd. Thus no split supplies the split-free mex.
+
+Suppose \(n>L\) and~\eqref{eq:formula} holds for smaller heaps. We first establish
+\begin{equation}\label{eq:low}
+  S(n)\cap I_0=
+  \begin{cases}
+    I_0 & m\in\bigcup_{k\ge2}X_k,\\
+   I_0\setminus\{B(m)\} & \text{otherwise}.
+  \end{cases}
+\end{equation}
+No move leaving one heap can reach \(A\). An odd removal changes the parity of the background value; the even removals \(R,3R\) both change \(B(m)\) to \(B(m)\xor2\). Thus no such move supplies \(B(m)\). At least one of \(m-R,m-3R\) has its background value. Indeed, the only possible targets in \(X_1\) have heap sizes \(128,132\) or \(194,198,202\), respectively. For \(k\ge2\), \(X_k\) has diameter \(13\), and consecutive sets \(X_j\) are at distance at least \(144\) or \(258\), respectively. The two targets, at distance \(2R\), cannot both lie in the exceptional sets.
+
+For each lag \(\ell\) in the following table and both \(h\in D_2\), the split \((n-\ell,\ell-h)\) is legal. The pairs of nim-values are listed in increasing order of \(h\).
+\[
+\begin{array}{c|cc|cc}
+&\ell_1-\sigma&\ell_2-\sigma&(g(\ell_1-h))_{h\in D_2}&(g(\ell_2-h))_{h\in D_2}\\\hline
+\gameA&117&119&(2,0)&(2,0)\\
+\gameB&215&225&(2,0)&(2,0)
+\end{array}
+\]
+Neither \(U\) nor \(V\) contains a pair at distance \(\ell_2-\ell_1\), which is \(2\) or \(10\). Hence for at least one \(\ell\) the value of \(n-\ell\) lies in \(I_0\). The two splits at that lag supply both elements of \(I_0\) of parity opposite to \(n\).
+
+It remains to characterize the occurrence of \(B(m)\) in \(S(n)\). A split with both values in \(I_0\) has the wrong parity. By~\eqref{eq:blocks}, the remaining possibilities are a whole-heap removal and a split with both coordinates in the same \(X_j\). For whole-heap removals and \(X_1\) the offsets \(m-C\) giving \(B(m)\) are
+\begin{equation}\label{eq:first}
+\begin{array}{c|c|l}
+&\text{whole heap}&\text{pairs from }U\\\hline
+\gameA&-17,-11,-7&-12,-8,-4\\
+\gameB&-13,-11,-7&-12,-8,-4,0
+\end{array}
+\end{equation}
+Indeed, \(U\) consists of odd integers, so \(B(u+v+\delta)\) is odd. Only pairs with values \(4,5\) contribute. The sums \(u+v+\delta-2\sigma\) giving a match are \(149+\{239,243,247\}\) and \(267+\{393,397,401,405\}\), respectively.
+
+For \(j\ge2\), write \(s=i+i'+\delta\) with \(i,i'\in V\). The split from coordinate \(C_{j+1}+s\) has value \(z=f_i\xor f_{i'}\). Since \(2R\mid C_{j+1}\), it matches the background precisely when \(B(s)=z\). The distinct sums satisfying the necessary parity condition and the matching sums are as follows.
+\begin{center}\small
+\begin{tabular}{@{}crll@{}}
+\toprule
+&\(z\)&\(s\equiv1-z\pmod 2\)&\(B(s)=z\)\\
+\midrule
+\(\gameA\)&0&\(-29,-25,-21,-17,-15,-11,-7,-3\)&\(-17,-11,-7\)\\
+&1&\(-28,-24,-20,-16,-12,-8,-4\)&\(-12,-8,-4\)\\\midrule
+\(\gameB\)&0&\(-21,-19,-17,-15,-11,-7\)&\(\varnothing\)\\
+&1&\(-20,-18,-16,-14,-12,-8\)&\(\varnothing\)\\
+&2&\(-13,-11,-9,-7\)&\(-13,-11,-7\)\\
+&3&\(-12,-8,-4,0\)&\(-12,-8,-4,0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The union in each row of~\eqref{eq:first} and the union of the last column for each game are both \(V\). This proves~\eqref{eq:low}, hence~\eqref{eq:formula} outside the sets \(X_k\).
+
+\subsection{Options at the exceptional positions}
+Fix \(m=C_k+t\), \(k\ge2\), \(t\in V\). We prove that
+\begin{align}
+ \bigcup_{0\le j<k}I_j&\subseteq S(n),\label{eq:earlier}\\
+ S(n)\cap I_k&=4k+L_t,\qquad L_t=\{f_{t-h}:h\in D_1,\ t-h\in V\}.\label{eq:local}
+\end{align}
+For~\eqref{eq:earlier} it remains to realize \(I_j\) with \(1\le j<k\). The following identities pair one point of \(X_j\) with a point taking its background value:
+\begin{align}
+ \{\lambda(u)\xor B(y):u\in U,\ \delta\in\D,\ y=C+t-u-\delta\notin U\}&=I_0,\label{eq:aux}\\
+ \{f_i\xor B(y):i\in V,\ \delta\in\D,\ y=t-i-\delta\notin V\}&=I_0.\label{eq:old}
+\end{align}
+Table~\ref{tab:cover} gives a witness for each element of \(I_0\). An entry \(x\) denotes \(u=\sigma+x\) in~\eqref{eq:aux} or \(i=x\) in~\eqref{eq:old}, with \(\delta=0\) for an unmarked entry and \(\delta=\max\D\) for a starred entry.
+
+\begin{table}[htb]
+\centering\small
+\caption{Representatives for~\eqref{eq:aux} and~\eqref{eq:old}, and the sets \(L_t\) in~\eqref{eq:local}.}
+\label{tab:cover}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}crrrrrrrrrc@{}}
+\toprule
+&&\multicolumn{4}{c}{\(u-\sigma\) \eqref{eq:aux}}&\multicolumn{4}{c}{\(i\) \eqref{eq:old}}&\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+&\(t\)&0&1&2&3&0&1&2&3&\(L_t\)\\\midrule
+\(\gameA\)&$-17$&$235$&$135^*$&$235^*$&$135$&$-12$&$-17$&$-12^*$&$-4$&$\varnothing$\\
+&$-12$&$135^*$&$235$&$135$&$235^*$&$-17$&$-12$&$-17^*$&$-7^*$&$\varnothing$\\
+&$-11$&$235$&$135^*$&$235^*$&$135$&$-12$&$-17$&$-8$&$-4^*$&$\{0\}$\\
+&$-8$&$135$&$239$&$135^*$&$235$&$-17^*$&$-12$&$-17$&$-11$&$\varnothing$\\
+&$-7$&$235$&$139^*$&$239^*$&$135$&$-12$&$-17^*$&$-12^*$&$-17$&$\{0\}$\\
+&$-4$&$139$&$235$&$135$&$239$&$-17^*$&$-12^*$&$-17$&$-12$&$\{0\}$\\\midrule
+\(\gameB\)&$-13$&$393$&$237$&$397$&$233$&$-8^*$&$-12$&$-8$&$-11$&$\varnothing$\\
+&$-12$&$237$&$401^*$&$233$&$397$&$-13$&$-7^*$&$-13^*$&$-7$&$\{0\}$\\
+&$-11$&$393$&$241$&$401$&$233$&$0^*$&$-12$&$-8$&$-13$&$\{1\}$\\
+&$-8$&$241$&$393$&$233$&$401$&$-13^*$&$-7$&$-13$&$-7^*$&$\varnothing$\\
+&$-7$&$393$&$267$&$401^*$&$233$&$-8$&$-12^*$&$-8^*$&$-13$&$\{0\}$\\
+&$-4$&$241^*$&$393$&$233$&$401^*$&$-13$&$-7^*$&$-11$&$-8$&$\{0\}$\\
+&$0$&$233$&$397$&$237$&$393$&$-13$&$-8$&$-4$&$-7$&$\{0,1\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For \(j=1\) the actual coordinates are \(u\) and \(y+C_k-C\). When \(k=2\), \(y-\sigma\) belongs to \([136,261]\) or \([254,439]\), respectively. These bounds give \(\max A<y<\min X_2\). The additional exclusion \(y\notin U\) is part of the witness condition in~\eqref{eq:aux}. When \(k\ge3\), the translated interval lies strictly between \(X_{k-1}\) and \(X_k\).
+
+For \(2\le j<k\) the coordinates are \(C_j+i\) and \(C_k-C_j+y\), with \(|y|\le21\). If \(j=k-1\), then \(C_k-C_j=C_j\) but \(y\notin V\). If \(j<k-1\), the difference \(C_k-C_j\) lies between \(C_{k-1}\) and \(C_k\) at distance at least \(C\) from both. Thus in every case the second coordinate is legal and has its background value.
+
+Each translation of \(y\) is by a multiple of \(R\), fixed for a given \(j,k\). It changes the four labels by a common nim-sum with \(0\) or \(2\), a permutation of \(I_0\). Restoring the high bits of the first coordinate's value gives every element of \(I_j\). This proves~\eqref{eq:earlier}.
+
+For~\eqref{eq:local}, a split cannot use \(X_k\): its other coordinate would be at most \(13<d+1\). Nor can it use two distinct earlier sets. For \(k=2\) there is only one such set; for \(k\ge3\), putting \(c=C_{k-1}\), the sum of two such coordinates including \(\delta\) is at most
+\[
+ c+\max\{\max U,c/2\}+8<2c-17\le m .
+\]
+The strict inequality holds at \(c=C\) and persists as \(c\) increases. Equation~\eqref{eq:blocks} now excludes all splits from \(I_k\), and the one-heap moves within \(X_k\) give precisely \(4k+L_t\). The last column of Table~\ref{tab:cover} gives \(\mex L_t=f_t\). Together with~\eqref{eq:earlier} this yields \(g(n)=4k+f_t\), completing the induction.\hfill\(\square\)
+
+\section{Outcomes and restrictions on splitting}\label{sec:outcomes}
+Put \(b(n)=B(n+d)\). For fixed \(\sigma\) there are \(\log_2 N+O(1)\) complete sets \(X_k\) through heap size \(N\), and at most one incomplete set. Theorem~\ref{thm:formula} therefore gives
+\[
+ \max_{0\le n\le N}g(n)=4\log_2N+O(1),\qquad
+ \#\{1\le n\le N:g(n)\ne b(n)\}=|V|\log_2N+O(1).
+\]
+By~\eqref{eq:formula}, every discrepancy at a positive heap size has \(g(n)\ge2\). Thus a discrepancy can remove a zero of \(b\), but cannot create one. It changes the outcome exactly when \(b(n)=0\) (Figure~\ref{fig:contrast}).
+
+In the first family \(40\mid C_k\) for every \(k\ge2\). The deleted zeros at positive heap sizes are \(8,12,42,128,132\) and
+\begin{equation}\label{eq:zerosA}
+ C_k-d+t,\qquad k\ge2,\quad t\in\{-17,-11,-7\}.
+\end{equation}
+This set is infinite and has density zero, so it cannot be ultimately periodic. As the symmetric difference of two ultimately periodic sets is ultimately periodic, \(p\) is not ultimately periodic.
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.25cm,y=.332cm,>=Stealth,font=\scriptsize]
+\foreach \off/\lab/\vals in {
+0/{\(\gameA\)}/{-17/0/12,-12/1/12,-11/0/13,-8/1/12,-7/0/13,-4/1/13},
+32/{\(\gameB\)}/{-13/2/12,-12/3/13,-11/2/12,-8/3/12,-7/2/13,-4/3/13,0/3/14}}{
+ \begin{scope}[shift={(\off,0)}]
+ \foreach \y/\v in {0/0,1/1,2/2,3/3,5/12,6/13,7/14}{
+    \draw[black!17] (-18.5,\y) -- (9,\y);
+    \node[left,inner sep=2pt] at (-18.5,\y) {\(\v\)};
+ }
+ \draw[->] (-18.5,-.02) -- (9.5,0) node[right,inner sep=1pt] {\(t\)};
+ \draw (-18.5,0) -- (-18.5,3.72) -- (-18.15,3.92) -- (-18.85,4.08) -- (-18.5,4.28) -- (-18.5,7.33);
+ \foreach \x in {-15,-10,-5,0,5}{
+    \draw (\x,-.09) -- (\x,-.30) node[below,inner sep=1pt] {\(\x\)};
+ }
+ \foreach \x/\low/\high in \vals {
+    \draw[black!65,densely dotted] (\x,\low) -- (\x,{\high-7});
+    \draw[fill=white] (\x,\low) circle (1.65pt);
+    \fill (\x,{\high-7}) circle (1.65pt);
+ }
+ \node[fill=white,inner sep=1pt] at (-5,8.15) {\lab};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The values \(B(C_3+t)\) (open) and \(12+f_t\) (solid) on \(X_3\). The first family loses three background zeros; the second loses none.}
+\label{fig:contrast}
+\end{figure}
+
+In the second family \(C_2\equiv32\pmod{64}\), whereas \(64\mid C_k\) for \(k\ge3\). The background values at offsets \(-13,-11,-7\) change from \(0\) to \(2\), and those at the other offsets from \(1\) to \(3\). With \(T=\sigma+\{460,462,466\}\), the full set of deleted zeros at positive sizes is
+\begin{equation}\label{eq:zerosB}
+ \{2,6,10,68,194,198,202\}\cup T .
+\end{equation}
+The zero indicator of \(b\) has least period \(64\), since every proper divisor of \(64\) divides \(32\), but \(b(32)=0\) and \(b(64)=2\). Any eventual period of \(p\) is a period of this indicator by translation into the tail by a multiple of \(64\). The last deleted zero at \(466+\sigma\) forces the onset \(467+\sigma\).
+
+\subsection{Sums with a fixed position}
+Adding a heap of size \(n\) to a fixed finite impartial position of nim-value \(z\) gives a losing position exactly when \(g(n)=z\). For \(z\ge4\), the value \(z\) can occur only on the finite set \(X_{\lfloor z/4\rfloor}\) in the \(m\)-coordinate. For \(z<4\), the indicator of \(g(n)=z\) agrees, apart from a finite prefix, with that of \(b(n)=z\) except where an exceptional set deletes an occurrence of \(z\). For \(k\ge3\), the lists of \(B(C_k+t)\) in increasing order of \(t\in V\) are
+\[
+ (0,1,0,1,0,1)\quad\text{and}\quad(2,3,2,3,2,3,3),
+\]
+respectively. Each value in the corresponding list is deleted on an infinite set of density zero. Thus precisely these values give nonperiodic tails.
+
+More generally, if a nim-sequence differs from a periodic sequence at infinitely many indices of density zero, some fixed summand must yield a nonperiodic outcome sequence. Otherwise the sets \(\{n:g(n)=z\}\) would be ultimately periodic for each of the finitely many background values \(z\). Intersecting each with the corresponding background level set and taking their union would make the agreement set ultimately periodic, a contradiction. For an unbounded sequence, Appendix~\ref{app:levels} shows that at least two distinct values of the fixed summand give nonperiodic outcomes.
+
+\subsection{Restrictions of the second family}
+For infinite subtraction sets, Lomi\v{c}~\cite[Theorem~4.4(a)]{lom} obtained periodic outcomes with a nonperiodic nim-sequence; see also Liang~\cite{liang}. In the second family two finite codes give identical outcomes at every heap size.
+Let \(\bar g\) be the nim-sequence with both splitting rules suppressed. Appendix~\ref{app:prefix} gives
+\[
+ \bar g(n)=\begin{cases}
+ g(n)&n\le L,\\
+ 4&n\in T,\\
+ b(n)&\text{otherwise}.
+ \end{cases}
+\]
+Thus \(\bar g\) has maximum \(5\) and the same zero set as \(g\). The two games are distinguished by adjoining a fixed heap of size \(6\): for \(k\ge3\) and \(n=C_k-d-13\), one has \(\bar g(n)=\bar g(6)=2\) but \(g(n)=4k\ne2=g(6)\).
+
+For the unshifted game one can also certify the split-free tail by computing through size \(626\). The 96 entries starting at \(467\) agree with those starting at \(531\). No whole removal is possible beyond \(466\), and the largest one-heap removal is \(96\), so the equality propagates by induction. With just one splitting amount retained, direct calculation gives the first difference from the common outcome sequence of the full and split-free games at \(706\) for \(199\) and \(862\) for \(203\).
+
+For \(h\in\{199+\sigma,203+\sigma\}\), let \(g_h\) denote the nim-sequence with \(D_2\) restricted to \(\{h\}\). We prove that \(g_h(h+262)=5\). Put \(y=h+262\).
+
+Below \(y\), \(g_h\) coincides with \(\bar g\) except possibly at the points of \(T\), where both values are at least four. Indeed, the sequences agree through \(L\). Thereafter, for \(n<y\), a split has child sum \(n-h<262\); hence every child of value at least four has coordinate in \(U\). No pair in \(U\) can supply \(b(n)\) below the first matching child sum \(68+194=262\) in~\eqref{eq:first}. A pair of values in \(I_0\) has the wrong parity, and a mixed pair has nim-sum at least four. Inductively the options leaving one heap therefore supply the same elements of \(I_0\) as before. At \(T\) the whole-heap removal completes \(I_0\); elsewhere the mex is \(b(n)\).
+
+At \(y\), removals \(13,45\) give \(0,2\) in some order and removal \(32\) gives \(3\). Two splits give the remaining values below five,
+\[
+ g_h(68)\xor g_h(194)=4\xor5=1,\qquad
+ g_h(38)\xor g_h(224)=4\xor0=4 .
+\]
+A split of value \(5\) would require exactly one child of value at least four. A child of value \(4\) has even size, so its partner cannot have value \(1\). The children of value \(5\) have sizes \(194,198,202\), whose partners \(68,64,60\) have values \(4,2,2\). The only one-heap target of value at least four is \(460+\sigma\) when \(h=199+\sigma\). It has an option \((38,223)\) of value \(4\xor1=5\), so its own value is not \(5\). This proves \(g_h(y)=5\).
+
+Finally, the heap of size \(862+2\sigma\) has coordinate strictly between \(X_2\) and \(X_3\) and background value zero. Both singleton restrictions admit a split into two heaps of value \(5\), since
+\[
+ 862+2\sigma=(199+\sigma)+202+(461+\sigma)
+             =(203+\sigma)+194+(465+\sigma).
+\]
+This proves Theorem~\ref{thm:main} upon taking \(\sigma=0\).
+
+\begin{corollary}\label{cor:shift}
+Theorem~\ref{thm:main} holds for every fixed admissible \(\sigma\) with \(467\) and \(862\) replaced by \(467+\sigma\) and \(862+2\sigma\), respectively. Within either family no two distinct shifts give nim-sequences with tails equal up to translation.
+\end{corollary}
+\begin{proof}
+For \(k\ge2\), the first heap with value in \(I_k\) has size \(C_k+\min V-d\). Increasing \(\sigma\) by \(\tau>0\) increases this size by \((2^{k-1}-1)\tau\). For large \(k\) these first occurrences lie in the tails under comparison, but their differences are not constant.
+\end{proof}
+
+\section{Periodic approximation and sums of heaps}\label{sec:consequences}
+\subsection{A lower bound on discrepancies}
+The logarithmic order of the discrepancy counts in Section~\ref{sec:outcomes} is optimal. The following statement also allows a split without removal (\(0\in D_2\)).
+\begin{proposition}\label{prop:gap}
+Let \(g\) be the nim-sequence of any finite octal game and \(v\colon\Z\to\Z_{\ge0}\) a sequence of period \(P\). If \(M(N)=\#\{1\le n\le N:g(n)\ne v(n)\}\) is unbounded, then
+\[
+ M(N)\ge\log_\varphi N-O(1),\qquad \varphi=(1+\sqrt5)/2 .
+\]
+\end{proposition}
+\begin{proof}
+List the discrepancies as \(e_1<e_2<\cdots\), and put \(K=\max(\{0\}\cup D_0\cup D_1\cup D_2)\). For each residue \(r\bmod P\), define
+\[
+ S_r=\{v(r-h):h\in D_1\}\cup
+ \{g(a)\xor v(r-h-a):h\in D_2,\ a\ge1\}.
+\]
+Each representation of a value in \(S_r\) has a fixed lag \(\ell=h\) or \(h+a\). It supplies that option at every \(n\equiv r\pmod P\) with \(n>\ell\) unless \(n-\ell\) is a discrepancy.
+
+If \(v(r)\in S_r\), each such \(n\) forces a discrepancy at \(n\) or \(n-\ell\), so \(M(N)=\Omega(N)\). If some \(0\le x<v(r)\) is absent from \(S_r\), any matching \(n>K\) of residue \(r\) needs an option of value \(x\). All nonempty heaps in that option must be discrepancies, since a matching part would put \(x\) in \(S_r\). Counting the possible sizes \(n\) gives
+\[
+ N/P-O(1)\le(1+|D_1|)M(N)+|D_2|M(N)^2 .
+\]
+If \(v(2s+h)=0\) for some \(s\in\Z\) and \(h\in D_2\), equal splits force discrepancies on an arithmetic progression. Each case gives a stronger bound than required.
+
+Otherwise choose one representation in \(S_r\) for each \(0\le x<v(r)\) in every residue. Let \(L>K\) exceed the finitely many chosen lags. For \(e_i>L\), if \(g(e_i)<v(e_i)\), the chosen representation of \(g(e_i)\) fails, forcing a discrepancy among the preceding \(L\) terms. If \(g(e_i)>v(e_i)\), an option of value \(v(e_i)\) uses a discrepancy within \(K\) or splits into two distinct earlier discrepancies. Consequently
+\[
+ e_i\le\max\{e_{i-1}+L,\ e_{i-1}+e_{i-2}+K\}.
+\]
+For large \(i\) the second term dominates. Hence \(e_i+K\le(e_{i-1}+K)+(e_{i-2}+K)\), so \(e_i=O(\varphi^i)\). Now \(N<e_{M(N)+1}\) gives the claim.
+\end{proof}
+
+\subsection{Nim-dimension and regularity}
+Both families have infinite Nim-dimension in the sense of dos Santos and Silva~\cite[p.~2]{ds}. Indeed, every nonnegative integer \(z\) is the value of a sum of at most two heaps. A heap of value greater than \(z\) has an option of value \(z\) by the mex rule, and this option consists of at most two heaps. In contrast, no individual heap in either family has value \(6\).
+
+Waldmann's results on rewrite games~\cite{wald} identify ultimate periodicity of the nim-sequence with regularity of the language of losing positions for octal games; see Duch\^ene et al.~\cite[Theorems~3 and~18]{dmpr}. In the serial unary encoding of Liang~\cite[pp.~10, 14--15, 23, Problem~3.1]{dfa}, regularity on just two heaps already suffices; cf.~Long~\cite[Corollary~6.3]{long}. Encode positive heaps \(n_1,\ldots,n_r\) by \(xo^{n_1}x\cdots o^{n_r}x\), omitting the initial player label for impartial play.
+
+Suppose a deterministic finite automaton decides the outcome on two-heap words. If \(xo^nx\) and \(xo^mx\) reach the same state, appending \(o^nx\) yields the same outcome for \((n,n)\) and \((m,n)\), whence \(g(m)=g(n)\). The states after \(xo^n\), and hence after \(xo^nx\), are ultimately periodic in \(n\). Conversely, an ultimately periodic \(g\) can be evaluated on each block in finite state; its finite range allows the nim-sum to be accumulated in finite state as well. Thus neither family admits an outcome automaton even on two heaps, although the second admits one on a single heap.
+
+\appendix
+\section{The split-free nim-sequences}\label{app:prefix}
+We verify the split-free values through \(L\) in the first family and at all heap sizes in the second by induction on \(n=Rq+r\), \(1\le r\le R\). We use \(q\) and \(r\) as row and column indices, respectively.
+
+\heading{Initial row} For \(q=0\) each odd site has value \(1\). In the first family a move to zero is given by taking the whole heap at \(1,9,11\), removing \(11\) at \(13,17\) and removing \(1\) elsewhere. In the second, take the heap at \(1,3,7\), remove \(7\) at \(11,25,27\), \(13\) at \(17\) and \(1\) elsewhere. At even sites, removal \(1\) supplies \(1\), so the value is \(2\) exactly at the whole-heap removals and zero otherwise.
+
+\heading{Even columns, \(q>0\)} Removals \(1,R+1\) supply \(1,3\) in some order, and all odd removals give odd values. The remaining options are in the same column one or three rows earlier, or are whole-heap removals, when legal. Each column therefore alternates between \(0,2\) unless a later whole-heap removal intervenes. The exceptional columns through row \(6\) are
+\[
+\begin{array}{c|c|c|rrrrrrr}
+r\ (\gameA)&r\ (\gameB)&q\text{ with }n\in D_0&q=0&1&2&3&4&5&6\\\hline
+ 2&4&2&0&2&4&2&0&2&0\\
+ 8,12&2,6,10&0,1,6&2&4&0&4&0&2&5
+\end{array}
+\]
+Beyond row \(6\) these columns resume the background values: in rows \(7,9\) the value \(5\) at row \(6\) leaves the other even removal available. In the second family the remaining whole-heap removals \(T\) are in columns \(12,14,18\) of row \(14+\sigma/32\), which is even. Both preceding even values are \(2\), so each such site has mex \(4\) instead of \(0\). In later rows at least one even removal reaches the background.
+
+\heading{Odd columns, \(q>0\)} Removal \(R\) gives the other element of \(\{1,3\}\), as does \(3R\) when legal. Odd removals cannot supply either \(1\) or \(3\). In the first family, removals \(1,21\) supply \(0,2\) except at the following sizes in the required range, where the indicated pairs suffice:
+\[
+\begin{array}{c|ccc|l}
+ n&21&43&53&29,33,49,63,69,73,89,93,129,133,149,153\\\hline
+\text{removals}&1,11&21,13&1,13&11,13
+\end{array}
+\]
+In the second family the pairs are \(1,7\) at \(33\), \(7,33\) at \(35,39\), \(13,33\) at \(43\), and \(1,33\) at \(37,41,45\). For odd \(n>45\), each of \((1,33)\) and \((13,45)\) supplies \(0,2\) if both targets are on the background. Simultaneous failure would require two elements of \(((A\cup U)-d)\cup T\) at distance \(12,20\) or \(44\), excluded by the lists in Section~\ref{sec:games} and the separation of \(T\).
+
+\section{Octal codes}\label{app:digits}
+The complete codes for~\eqref{eq:rulesA} and~\eqref{eq:rulesB} are given below. Spaces and line breaks separate blocks of digits and have no mathematical significance.
+\begin{samepage}
+\heading{\gameA\ (\(286\) digits)}
+{\small
+\begin{verbatim}
+0.3000000111 3120010002 2000000100 0100000000 0100000000 0000000002
+  0000000000 0000000000 0000000000 0000000000 0000004000 0000400000
+  0000000100 0100000000 0000000000 0000000000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000000000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000010000 010001
+\end{verbatim}
+}
+\end{samepage}
+\begin{samepage}
+\heading{\gameB\ (\(466\) digits)}
+{\small
+\begin{verbatim}
+0.3110013001 0020010000 0001010000 0221000100 0100200000 0000000000
+  0000000100 0000000000 0000000000 0000020000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000000000 0000000000 0000000000
+  0000000000 0001000140 0140000000 0000000000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000000000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000000000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000000000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000000001 010001
+\end{verbatim}
+}
+\end{samepage}
+
+\section{Two nonperiodic level sets}\label{app:levels}
+Let \(g\) be the nim-sequence of a finite octal game under normal play without a pass, with positive removals. For a fixed heap of size \(m\), the sum with a heap of size \(n\) is losing exactly when \(g(n)=g(m)\). Put
+\[
+ \mathcal E=\{z\in\Z_{\ge0} : ([g(n)=z])_{n\ge0}\text{ is not ultimately periodic}\}.
+\]
+Unboundedness alone does not force \(\mathcal E\ne\varnothing\), as Gu's construction shows~\cite{gu}.
+
+\begin{theorem}
+Suppose \(g\) is unbounded and agrees with a fixed periodic sequence \(b\) on arbitrarily long intervals. There are two distinct values \(a,c\) of \(b\) such that \(g\) is unbounded on each of \(b^{-1}(a)\) and \(b^{-1}(c)\). Both \(a,c\) belong to \(\mathcal E\) and occur as nim-values of positive heaps.
+\end{theorem}
+
+\begin{proof}
+Let \(P\) be a period of \(b\). For a power of two \(Q\), take the first \(n\) with \(g(n)>Q\). Since \(Q>0\), taking the whole heap cannot give \(Q\). By the mex rule some option has value \(Q\). If this option is a split, its two values are at most \(Q\) and have nim-sum \(Q\); they must be \(Q\) and \(0\), since two values less than \(Q\) have nim-sum less than \(Q\). In either case there is a child heap \(x<n\) with \(g(x)=Q\) such that for every \(t\ge0\) the heap \(n+t\) has an option of value \(g(x+t)\). In a split the other heap is left unchanged.
+
+Let \(t\) be the first multiple of \(P\) in a matching interval of length \(n+P+1\). Then \(x+t\) and \(n+t\) both lie in this interval. A position cannot have the value of one of its options, so
+\[
+ b(x)=g(x+t)\ne g(n+t)=b(n).
+\]
+One ordered pair of distinct background values recurs for arbitrarily large \(Q\), proving the unboundedness assertion.
+
+For either such value \(z\), the indicators of \(g(n)=z\) and \(b(n)=z\) differ infinitely often. Matching intervals of arbitrary length exist beyond any prescribed index, since deleting a fixed initial segment shortens them by at most its length. If the former were ultimately periodic, a matching interval covering a common period beyond the onset would force the indicators to agree thereafter. Each \(z\) occurs on positive heaps since every sufficiently long matching interval contains all phases of \(b\).
+\end{proof}
+
+\noindent\textit{Density and sharpness.}
+Suppose \(g\) is unbounded and its discrepancies from the \(P\)-periodic sequence \(b\) have density zero. Arbitrarily long matching intervals exist, since otherwise every block of some fixed length would contain a discrepancy. As the indicators of \(g(m)\in \mathcal E\) and \(b(m)\in \mathcal E\) differ only at discrepancies, the theorem yields
+\[
+ \lim_{N\to\infty}\frac{\#\{1\le m\le N:g(m)\in \mathcal E\}}{N}
+ = \frac{\#\{1\le r\le P:b(r)\in \mathcal E\}}{P}\ge\frac{2}{P}.
+\]
+The bound \(|\mathcal E|\ge2\) is sharp. For the two families of Theorem~\ref{thm:formula}, \(\mathcal E=\{0,1\}\) and \(\{2,3\}\), respectively. Shifting by half a period toggles the second lowest bit of the background, so exactly half of its positions have values in \(\mathcal E\). Apart from a finite prefix, each exceptional group removes six or seven such positions, respectively. Since the group centers double, the two counts up to \(N\) are \(N/2-6\log_2 N+O(1)\) and \(N/2-7\log_2 N+O(1)\).
+
+
+\section*{Formal verification}
+The Lean 4.36.0 formalization covers the formulas for every admissible shift, the split restrictions, the noncoincidence of tails up to translation and the automaton criterion. The files \texttt{FixedFollower.lean} and \texttt{FixedSide.lean} prove the fixed-summand assertions of Theorem~\ref{thm:main}(iii) for heap lists and general finite impartial positions, respectively. The file \texttt{SparseLevels.lean} proves the density-zero discrepancy result in Section~4.1. The formalization also proves integer bounds implying the logarithmic estimates, including Proposition~\ref{prop:gap}. The formal proof of the five combinations in Table~\ref{tab:profiles} uses alternative witnesses for the two rows represented by \(H_0,H_2\). In \texttt{StopOctal.Profile.adjacent} the splitting amount is \(77225\), the maximum value is \(529\), and a final digit \(2\) follows a fixed prefix and \(tP_*\) zeros for a fixed \(P_*>0\). For arbitrarily large \(t\), the parameters \(t,t+1\) realize rows three and two, respectively. A separate Lean project proves the two-level theorem in Appendix~\ref{app:levels} and integer bounds for the counts.
+
+
+
+\begingroup\small
+\paragraph{Use of generative AI.}
+The author used ChatGPT 6.3 Astra to develop the constructions and proofs, draft the manuscript, write verification code, check the calculations and critically review the arguments. The author takes responsibility for the results and their presentation.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\raggedright
+\bibitem{ww}
+E.~R. Berlekamp, J.~H. Conway and R.~K. Guy,
+\emph{Winning Ways for Your Mathematical Plays}, vol.~1, 2nd ed., A K Peters, 2001.
+
+\bibitem{ds}
+C.~P. dos Santos and J.~N. Silva,
+\href{https://emis.de/ft/4753}{Konane has infinite Nim-dimension},
+\emph{Integers} \textbf{8} (2008), G02.
+
+\bibitem{dmpr}
+E.~Duch\^ene, V.~Marsault, A.~Parreau and M.~Rigo,
+\href{https://doi.org/10.23638/DMTCS-22-4-5}{Taking-and-merging games as rewrite games},
+\emph{Discrete Math. Theor. Comput. Sci.} \textbf{22} (2020), no.~4, paper~5.
+
+\bibitem{eg}
+C.~Eggimann and L.~Grigoruk, A counterexample to Guy's periodicity conjecture for octal games,
+\href{https://hexagonmath.org/2612.02164v1}{Hexagon:2612.02164v1} (2026).
+
+\bibitem{fl}
+A. Flammenkamp, \href{https://wwwhomes.uni-bielefeld.de/achim/octal.html}{Octal games}, computational tables.
+
+\bibitem{gp}
+A. Gangolli and T. Plambeck, A note on periodicity in some octal games,
+\emph{Internat. J. Game Theory} \textbf{18} (1989), 311--320.
+
+\bibitem{gn}
+J.~P. Grossman and R.~J. Nowakowski,
+\href{https://doi.org/10.1017/9780511820809.010}{A ruler regularity in hexadecimal games},
+in \emph{Games of No Chance 4}, MSRI Publications \textbf{63} (2015), 115--128.
+
+\bibitem{gu}
+Qiyuan (Alex) Gu, A finite octal game whose nim-sequence is not ultimately periodic,
+\href{https://doi.org/10.5281/zenodo.25230944}{Zenodo:25230944} (2026).
+
+\bibitem{guy}
+R.~K. Guy,
+\href{https://library.slmath.org/books/Book29/files/unsolved.pdf}{Unsolved
+problems in combinatorial games},
+in \emph{Games of No Chance}, MSRI Publications \textbf{29} (1996),
+475--491.
+
+\bibitem{gs}
+R.~K. Guy and C.~A.~B. Smith,
+\href{https://doi.org/10.1017/S0305004100031509}{The \(G\)-values of various games},
+\emph{Proc. Cambridge Philos. Soc.} \textbf{52} (1956), 514--526.
+
+\bibitem{hn}
+D.~G. Horrocks and R.~J. Nowakowski,
+\href{https://math.colgate.edu/~integers/dg1/dg1.pdf}{Regularity in the
+\(\mathcal G\)-sequences of octal games with a pass},
+\emph{Integers} \textbf{3} (2003), G01.
+
+\bibitem{hex}
+S. Howse and R.~J. Nowakowski,
+\href{https://doi.org/10.1016/j.tcs.2003.08.013}{Periodicity and arithmetic-periodicity in hexadecimal games},
+\emph{Theoret. Comput. Sci.} \textbf{313} (2004), 463--472.
+
+\bibitem{dfa}
+K. Liang, A finite automaton approach to combinatorial games,
+\href{https://arxiv.org/abs/2608.13273v2}{arXiv:2608.13273v2} (2026).
+
+\bibitem{liang}
+K. Liang, Infinite subtraction games with periodic outcomes and aperiodic
+SG values, \href{https://arxiv.org/abs/2608.17654v2}{arXiv:2608.17654v2}
+(2026).
+
+\bibitem{lom}
+\v{S}. Lomi\v{c},
+\href{https://www.itspy.cz/wp-content/uploads/2019/10/49_prace.pdf}{\emph{Taking
+and Breaking Games}}, master's thesis, Czech Technical University in Prague,
+2019.
+
+\bibitem{long}
+C.~D. Long, Undecidability of eventual periodicity for finite octal games,
+\href{https://hexagonmath.org/2612.02207v1}{Hexagon:2612.02207v1} (2026).
+
+\bibitem{now}
+R.~J. Nowakowski,
+\href{https://library.slmath.org/books/Book71/files/GONC6-04.pdf}{Unsolved
+problems in combinatorial games},
+in \emph{Games of No Chance 6}, MSRI Publications \textbf{71} (2025),
+55--98.
+
+\bibitem{siegel}
+A.~N. Siegel, \emph{Combinatorial Game Theory}, Graduate Studies in Mathematics
+\textbf{146}, AMS, 2013.
+
+\bibitem{wald}
+J.~Waldmann,
+\href{https://doi.org/10.1007/3-540-45610-4_11}{Rewrite games},
+in \emph{Rewriting Techniques and Applications}, Lecture Notes in Computer Science
+\textbf{2378}, Springer, 2002, 144--158.
+
+\bibitem{one}
+Y. Yokouchi,
+\emph{Periodicity and boundedness in finite octal games with one splitting digit},
+2026, \texttt{one-splitting-digit/en/main.tex} in this collection.
+
+\end{thebibliography}
+\endgroup
+\end{document}

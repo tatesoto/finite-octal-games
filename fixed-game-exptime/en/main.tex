@@ -1,0 +1,747 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,enumitem,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[unicode,hidelinks,
+  pdfauthor={Yuya Yokouchi},pdftitle={EXPTIME-complete winner prediction in a fixed octal game with one splitting digit}
+]{hyperref}
+\setlength{\emergencystretch}{1.7em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=*}
+\setcounter{tocdepth}{1}
+\clubpenalty=7500
+\widowpenalty=7500
+\renewcommand{\topfraction}{.90}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.80}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\mex}{\operatorname{mex}}
+\newcommand{\ttt}[1]{\texttt{#1}}
+\newcommand{\Eclass}{\mathsf{E}}
+\newcommand{\EXP}{\mathsf{EXPTIME}}
+\newcommand{\Bin}{\operatorname{bin}}
+\newcommand{\Time}{\operatorname{DTIME}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\nor}{\operatorname{NOR}}
+\newcommand{\mathpos}{\mathbb{N}_{>0}}
+\newcommand{\dom}{\mathcal D}
+\newcommand{\ctrl}{\ell_0}
+\newcommand{\mass}{\mathcal H}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\title{EXPTIME-complete winner prediction\\ in a fixed octal game with one splitting digit}
+\author{Yuya Yokouchi}
+\date{\small The author is checking the results. This manuscript has not been peer reviewed.\\[3pt]\footnotesize\textcopyright\ 2026 Yuya Yokouchi\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a fixed finite octal game without splitting, a finite automaton can read a heap size in binary and determine the winner. Allowing a split at just one removal amount suffices to make winner prediction EXPTIME-complete. For every $\epsilon>0$ we construct such a game with maximum Grundy value~$14$ in which forbidding the split changes the winner at only $O(N^\epsilon)$ sizes in every interval of length~$N$.
+We characterize the information these exceptional sizes can carry. A binary language~$L$ can be encoded exactly as the set of exceptions of some fixed game if and only if membership in~$L$ is decidable in time $2^{O(m)}$ on inputs of length~$m$. The encoding substitutes two distinct blocks of equal length for $0$ and $1$, then adds a fixed prefix beginning with~$1$ and a fixed suffix.
+A separate diagonal argument gives a fixed arithmetic progression of input lengths on which every deterministic solver needs exponential time on some input of each sufficiently large length.
+\end{abstract}
+\noindent\textbf{Keywords:} octal games, winner prediction, EXPTIME, block coding. \quad \textbf{MSC 2020:} 91A46.
+
+\section{Winner prediction with fixed rules}\label{sec:intro}
+
+The input is one integer, the size~$h$ of a heap. Once the rules are fixed, we can tabulate the Grundy values from~$0$ through~$h$ in time polynomial in~$h+1$. For an $n$-bit heap size this table already has exponentially many entries. Can we decide who wins without doing an exponential amount of work?
+
+Consider a game in which forbidding the only split changes the winner at very few sizes. We can read the binary digits of~$h$ to determine the split-free outcome in linear time. It remains to decide whether~$h$ is an exception. Theorem~\ref{thm:code} shows how to make these exceptions exactly the encodings of the words in a prescribed language. At every other size the split-free answer is correct. We choose a language for which winner prediction is EXPTIME-complete and prove an exponential time lower bound. The fraction of exceptions in an interval tends to zero with its length, uniformly in its starting point.
+
+\subsection{Rules and computational model}
+
+A finite octal game~\cite{GS} has code $0.d_1d_2\cdots$, with only finitely many nonzero digits. Write $D_i$ for the set of positive $r$ for which bit $2^i$ of $d_r$ is set, $i=0,1,2$. A move removes $r$ tokens from one heap, leaving exactly $i$ nonempty heaps if $r\in D_i$. Every positive split is legal, including equal parts. A pure $4$ permits only splitting at its removal amount. The last player to move wins. With $\oplus$ denoting bitwise exclusive or and $\mex$ the least missing nonnegative integer, the one-heap Sprague--Grundy (SG) values satisfy $g(0)=0$ and, for $h>0$,
+\begin{equation}\label{eq:mex}
+\begin{aligned}
+g(h)=\mex\big(&\{0:h\in D_0\}\cup\{g(h-r):r\in D_1,\ r<h\}\\
+            &{}\cup\{g(x)\oplus g(y):x,y\ge1,\ h-x-y\in D_2\}\big).
+\end{aligned}
+\end{equation}
+Put $\ell(h)=[g(h)=0]$, so that $1$ indicates a loss. The winner language consists of the canonical binary representations $\Bin(h)$ for which $\ell(h)=0$. The loss language uses $\ell(h)=1$. We use most significant bit first and $\Bin(0)=0$; reject noncanonical inputs in either language.
+
+Time is measured on deterministic multitape Turing machines. For input length $n$ let
+\[
+  \Eclass=\bigcup_{b\ge1}\Time(2^{bn}),\qquad
+  \EXP=\bigcup_{b\ge1}\Time(2^{n^b}).
+\]
+Unless specified, reductions are deterministic logspace many-one reductions.
+
+\subsection{Main results}
+
+\begin{theorem}[Fixed rules]\label{thm:main}
+For every $\epsilon>0$ there is a fixed finite octal game with one splitting digit, a pure $4$, and $\max_h g(h)=14$, for which both the winner and loss languages are $\EXP$-complete. Its outcome differs from that of a fixed split-free game at $O(N^\epsilon)$ positions in every length-$N$ interval.
+
+There is a fixed arithmetic progression of input lengths such that every deterministic algorithm for either problem requires time $2^{\Omega(n)}$ on some input of each sufficiently large length $n$ in that progression. The same lower bound holds for computing $g(h)$.
+\end{theorem}
+
+One is the minimum number of splitting digits for this conclusion. Without splitting, beyond the largest removal amount, $g$ obeys a bounded-window recurrence over a finite alphabet. An eventual cycle follows, and a fixed finite automaton can evaluate the outcome in binary by tracking the residue and the finite initial segment.
+
+\begin{theorem}[Exact coding]\label{thm:code}
+There is a fixed finite prefix $U$ having only one splitting digit, a pure $4$, and a fixed affine function $\tau$ with positive slope such that every game
+\[
+                   0.U\,0^{\tau(w)-|U|-1}\,2,\qquad w\ge32,
+\]
+has maximum SG value $14$. Replacing the $4$, the final $2$, or both by zero gives the same ultimately periodic loss indicator $\ctrl$, for every $w$, starting at heap size zero.
+
+For every binary language $L\in\Eclass$ there are arbitrarily large $c$ and associated choices of $w$ such that, with fixed end strings $u,v$ where $u$ begins with $1$, and a substitution $\varphi$ of distinct $6c$-bit words for the two bits,
+\begin{equation}\label{eq:exact}
+            \ell(h)=\ctrl(h)-[\Bin(h)\in u\,\varphi(L)\,v]\qquad (h\ge0).
+\end{equation}
+At the heap encoded by $u\varphi(x)v$ we have $g(h)=4[x\in L]$. At most $8N^{1/(6c)}$ changes occur on any interval of $N$ consecutive heap sizes. Conversely, let $u,v$ be fixed binary words with $u$ beginning with $1$, and let $\varphi$ map the two bits to distinct words of the same positive length. If the loss indicator of a fixed finite octal game differs from that of its split-free game exactly on $u\varphi(L)v$, then $L\in\Eclass$.
+\end{theorem}
+
+The position of the last digit $2$ is fixed once $L$ and the coding are chosen. For instance, the heap with binary expansion $u\varphi(0)\varphi(1)v$ has value $4$ if $01\in L$ and $0$ otherwise. At every heap outside the coding range, the outcome agrees with $\ctrl$ by~\eqref{eq:exact}.
+
+\subsection{Related work and proof outline}
+
+For a heap of size $h$, writing down the position takes only $\lfloor\log_2 h\rfloor+1$ bits when $h>0$. Fraenkel~\cite{Fraenkel} discusses how such succinct descriptions affect the complexity of games. Demaine and Hearn~\cite{DH} survey algorithms and hardness results for combinatorial games.
+
+Stockmeyer and Chandra~\cite{SC} established exponential lower bounds for combinatorial games. For the general theory of impartial games see~\cite{WW}. In subtraction games the distinction between fixing the rules and varying them matters. Larsson and W\"astlund~\cite{LW} study undecidability when comparing rulesets.
+
+Je\.z and Okhotin~\cite[Theorems 2.3 and 3.1]{JO} give representations of regular positional languages and exhibit an $\EXP$-complete least solution of equations on sets of natural numbers with union, intersection and addition. Gurvich and Vyalyi~\cite[Theorem 1]{GV} prove $\EXP$-completeness and a $2^{\Omega(n)}$ time lower bound for a fixed multidimensional subtraction game. Our task is to enforce the precise set of changes in~\eqref{eq:exact} by a single ordinary octal recurrence, despite all the unwanted legal splits.
+
+The construction shares the address system, tower, pads and background columns of~\cite{YY}. There the splitting amount carries the input, and the simulation controls a tail of the sequence. Here the split is fixed. A single extra one-heap removal selects a threshold, and Lemma~\ref{lem:port} must account for every heap, including those before the first simulated step. The maximum value is 14. Appendix~\ref{sec:board} gives the corresponding move lists and proof.
+
+Section~\ref{sec:interface} separates the arithmetic computation from the octal moves. We pack three binary coordinates into one integer and simulate all input tapes in parallel in Sections~\ref{sec:packed}--\ref{sec:machine}. Section~\ref{sec:select} selects exactly one observation per word and turns the heap address into a literal concatenation. Section~\ref{sec:hard} proves hardness and the separate time bound. Appendix~\ref{sec:board} proves the octal implementation, including the comparison game.
+
+
+\section{A circuit read by an octal game}\label{sec:interface}
+
+Represent a set of positive integers by its characteristic function. A circuit consists of Boolean gates, the singleton $\{1\}$, one threshold input $[w,\infty)$ for integer $w\ge32$, and addition gates computing
+\[
+                         X+Y=\{x+y:x\in X,\ y\in Y\}.
+\]
+Intervals denote integer points. A feedback cycle must pass through an addition gate. Since its operands are positive, each addition at index $t$ reads only smaller indices. The remaining same-index dependencies are acyclic, so the equations have a unique meaning by induction. In particular $X+X$ uses every pair, not just equal summands.
+
+\begin{lemma}[One threshold, one output]\label{lem:port}
+Fix such a circuit with output set $S$. There are fixed constants $a,C,Z,\kappa>0$, with $4\mid K=aC$, and a family as in the first paragraph of Theorem~\ref{thm:code} with $\tau(w)=a(w-1)C+\kappa$ and
+\begin{equation}\label{eq:port}
+           \ell(h)=\ctrl(h)-[\,\exists t\in S:\ t\ge w,\quad h=Z+K(t-1)\,].
+\end{equation}
+Every $Z+K(t-1)$ for $t\ge1$ is losing in the comparison game. At these sites $g$ is exactly $4$ if the bracketed condition holds, and $0$ otherwise.
+\end{lemma}
+
+We describe the scaling here; the construction and verification by legal octal moves are in Appendix~\ref{sec:board}. Its gates work on $\dom=[a,\infty)$ with a fixed threshold $[a+1,\infty)$ and the programmable threshold $[aw,\infty)$. Here $a=10\,000(n_0+5)$, with an odd $n_0\ge11$ fixed from the circuit shape. The complement of the fixed threshold gives $\{a\}$ in this domain. Thus
+\[
+                       P_a=\{a\}\cup(P_a+\{a\})
+\]
+gives the positive multiples of $a$. Encode $X$ by $aX=\{ax:x\in X\}$, taking complements relative to $P_a$. Addition commutes with this scaling. Use $[aw,\infty)\cap P_a$ for the threshold; read the variable input once, then copy the bit. The designated gate is
+\[
+                      V=aS\cap[aw,\infty).
+\]
+The final intersection ensures $V$ is empty if the threshold wire is removed, whatever effect this has on $S$. Since the physical site at index $a+k$ is $Z+kC$, the logical index $t$ is read at $Z+a(t-1)C$.
+
+The threshold also gives the singleton
+\[
+               \{w\}=[w,\infty)\setminus([w,\infty)+\{1\}).
+\]
+Hence any $\{pw+q\}$ with \emph{fixed} nonnegative integer coefficients, not both zero, is available using finitely many additions. We will use no other variable constants. All numerical parameters of the physical layout are fixed before the block length is chosen.
+
+
+\section{Packing three coordinates into one integer}\label{sec:packed}
+
+Set $B=64$. For $j=\sum_t b_t2^t$, $b_t\in\{0,1\}$, put $f(j)=\sum_t b_t B^t$. Our grid is
+\begin{equation}\label{eq:grid}
+    \Gamma=\{G(i,j,r)=1+f(i)+4f(j)+16f(r):i,j,r\in\NN\}.
+\end{equation}
+Each base-$64$ digit of $G-1$ stores the bits of $i,j,r$ in positions $0,2,4$, respectively. Positions $1,3,5$ are zero. For $i,j,r<2^k$ we have $G\le1+21(B^k-1)/63$, so an exponential computation can be addressed with linearly many bits. We need to generate this grid and perform a binary carry along any axis using only the circuit operations.
+
+\subsection{Powers and packed bits}
+
+From any available positive singleton $\{d\}$ generate $Z_d=\{dB^j:j\ge0\}$ by the following six-phase equations. Subscripts on $D,T,Q,H,F$ are taken modulo $6$ and are local to this construction:
+\begin{equation}\label{eq:powers}
+\begin{aligned}
+ T_i&=D_{i-1}+D_{i-1},&
+ Q_i&=T_i\cup\begin{cases}\{d\}&i=0,\\ \varnothing&i\ne0,\end{cases}\\
+ H_i&=(F_{i-1}+T_{i-1})\cup
+       \begin{cases}\{d\}+T_0&i=1,\\ \varnothing&i\ne1,\end{cases}&
+ D_i&=Q_i\setminus H_i,\quad F_i=Q_i\setminus D_i .
+\end{aligned}
+\end{equation}
+
+Indeed $D_i=\{d2^j:j\equiv i\bmod6,\ j\ge0\}$ and $F_i$ consists of sums of two distinct members of $D_{i-1}$. To verify these proposed sets, divide by $d$. Equal pairs give all required powers except the seed. The term $F_{i-1}+T_{i-1}$ sums four powers with exponents congruent modulo $6$ and not all equal. After factoring out the smallest power, the base-$64$ expansion has at least two occupied digits with coefficients at most three. This cannot be a power of two. The exceptional term $1+T_0$ is odd and larger than one. Conversely, an unequal pair with both exponents positive is twice a member of $F_{i-1}\subseteq T_{i-1}$; if the smaller exponent is zero, the other summand is in $T_0$. This proves the equations by uniqueness and gives $D_0=Z_d$.
+
+The set $C_d=\{df(j):j\ge1\}$ is generated by
+\[
+ C_d=\big(Z_d\cup(C_d+Z_d)\big)
+        \setminus\big(Z_{2d}\cup(C_d+Z_{2d})\big).
+\]
+After dividing by $d$, adding a power sets a new bit or creates a digit $2$. The subtracted terms detect exactly the latter among the candidates and cannot meet a valid word. The singleton-power terms avoid any need for an empty summand. Adding $\{1\}$ to a sum of any nonempty subfamily of $C_1,C_4,C_{16}$, and including $\{1\}$ for the empty subfamily, now gives $\Gamma$.
+
+\subsection{Carrying by one sumset}
+
+Put $R_d=C_d\setminus(C_d+Z_{63d})$. This selects exactly $d\sum_{j<k}B^j$, $k\ge1$. In fact subtracting $B^{j+1}-B^j$ from a packed word stays valid precisely at an adjacent low zero and high one. No other interpretation is possible: signed digit differences have magnitude at most two. Thus the following set is available:
+\[
+ \Delta_d=\{d\}\cup(\{d\}+R_{62d})
+     =\left\{d\left(B^k-\sum_{j<k}B^j\right):k\ge0\right\}.
+\]
+
+\begin{lemma}[Carry]\label{lem:carry}
+For any $X\subseteq\Gamma$, the set $(X+\Delta_d)\cap\Gamma$ increments exactly the coordinate of weight $d\in\{1,4,16\}$ by one.
+\end{lemma}
+\begin{proof}
+Compare two grid points differing by a proposed increment. After cancelling $1$, collect signed coefficients of $B^j$. Each is $\alpha+4\gamma+16\eta$ with $\alpha,\gamma,\eta\in[-2,2]$, of magnitude at most $42<64$. Successive reduction modulo $64$ and division force all coefficients to vanish. Next reduction modulo $4$ and division twice give $\alpha=\gamma=\eta=0$. Thus in the chosen coordinate the bits below position $k$ were all ones and bit $k$ was zero. Exactly those bits flip, as in the unique binary carry. Conversely every such carry works.
+\end{proof}
+
+Write $\sigma_i,\sigma_j,\sigma_r$ for the three increments. Thus a bit at a site can read the corresponding predecessor bit. A missing predecessor reads zero, and its absence is detected using $\sigma_i(\Gamma)$ and its analogues. All same-site Boolean operations are restricted to $\Gamma$. For $b=1,2$ the following recurrence gives $i\le br$ by induction on $r$; complementation gives $i>r$ for $b=1$:
+\[
+     W_b=\{G(0,j,r): j,r\ge0\}\cup
+                \bigcup_{q=0}^{b}\sigma_i^q(\sigma_r(W_b)).
+\]
+
+
+\section{Simulating all input tapes at once}\label{sec:machine}
+
+In the plane with third coordinate $r$, initialize a read-only tape carrying the binary digits of $r$, from the least significant bit onwards. That tape is not supplied externally. On its right boundary $(i,j)=(2k,0)$ define
+\[
+ a_{0,r}=1,\qquad a_{k+1,r}=a_{k,r}\land\neg b_{k,r},\qquad
+ b_{k,r}=
+ \begin{cases}
+ 0 & r=0,\\
+ b_{k,r-1}\oplus a_{k,r} & r>0.
+ \end{cases}
+\]
+Here $a_{k,r}$ is the incoming carry when incrementing $r-1$. A carry propagates if it arrives and the resulting bit is zero. Thus induction first on $r$ and then on $k$ gives $b_{k,r}$ equal to bit $k$ of $r$. The plane $r=0$ simply uses zero at every bit. The even positions of the $i$ axis are marked by toggling along it. Each step of length two uses two predecessor translations.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=0.86cm,>=Stealth,every node/.style={font=\small}]
+\foreach \i in {0,...,4}{
+  \pgfmathtruncatemacro{\limj}{4-\i}
+  \foreach \j in {0,...,\limj}{
+   \pgfmathtruncatemacro{\diags}{\i+\j}
+   \ifnum\diags<4
+   \draw[->,shorten >=3pt,shorten <=3pt] ({\i-\j},{-\diags}) -- ({\i-\j+1},{-\diags-1});
+   \draw[->,shorten >=3pt,shorten <=3pt] ({\i-\j},{-\diags}) -- ({\i-\j-1},{-\diags-1});
+   \fi
+   \ifodd\diags
+    \draw ({\i-\j-0.06},{-\diags-0.09}) rectangle ({\i-\j+0.06},{-\diags+0.09});
+   \else
+    \fill ({\i-\j},{-\diags}) circle (2.1pt);
+   \fi
+  }}
+\foreach \t in {0,1,2}{
+ \node[left] at (-4.22,{-2*\t}) {$t=\t$};
+ \node[right] at ({2*\t+0.1},{-2*\t}) {$b_{\t,r}$};
+}
+\node at (1.3,-0.48) {$\sigma_i$};
+\node at (-1.3,-0.48) {$\sigma_j$};
+\end{tikzpicture}
+\caption{One plane of the packed grid. Dots carry individual tape cells, squares carry ordered pairs of adjacent cells. The rightmost dot in row $t$ receives bit $t$ of $r$.}\label{fig:grid}
+\end{figure}
+
+On diagonal $i+j=2t$ store the cell at position $x=(i-j)/2$ after $t$ steps of a deterministic one-tape machine. The work tape starts blank with the head at the origin. Keep a permanent origin marker. The read-only track is blank at negative positions and has the bits of $r$ at positions $x\ge0$, extended with zeros. On the intervening odd diagonals store ordered pairs of adjacent cells. Thus, two predecessor pairs determine the three old cells needed for a radius-one update (Figure~\ref{fig:grid}). A missing cell is read as blank and headless. A presence bit distinguishes it from a present blank. Only the origin lacks both in-plane predecessors.
+
+When a nonnegative cell $x=k$ first appears, at $(2k,0)$, initialize its read-only bit using $b_{k,r}$. Retain that bit thereafter. This agrees with a tape present from the beginning. Indeed a head entering a new cell is sent by the old neighbor using the old scanned symbol and state; no symbol outside the current light cone has yet been inspected. This includes the initial bit at $k=0$ before the first transition.
+
+The cell alphabet is finite. Hence after predecessor reads all operations are acyclic Boolean functions, implementable by a fixed circuit. We will choose a single interpreter. On acceptance it returns to the origin and stays there forever in a designated accepting state. The simulations on malformed inputs need not terminate; the next section prevents any of them from being observed.
+
+
+\section{One observation for each input word}\label{sec:select}
+
+\subsection{Selecting a stride after fixing the circuit}
+
+For $c\ge3$ choose the threshold
+\begin{equation}\label{eq:threshold}
+ w=\frac{B^{c-1}-1}{63},\qquad P=63w+1=B^{c-1},\qquad {\Lambda}=64P=B^c.
+\end{equation}
+The circuit sees only $[w,\infty)$. We must select every $c$th power of $B$ without a chain of $c$ different gates. Consider the auxiliary grid
+\[
+                 \{B^i+4B^j:i,j\ge0\}=Z_1+Z_4 .
+\]
+Adding $Z_{63}$ and intersecting with this grid increments $i$; $Z_{252}$ increments $j$. The signed-digit argument of Lemma~\ref{lem:carry} applies, with a single occupied bit in each coordinate. Here the diagonal $i=j$ is $Z_5$, and the line $i=j+c$ is $Z_{{\Lambda}+4}$.
+
+Write $\mathcal G=Z_1+Z_4$, $\Delta=Z_5$ and $\Theta=Z_{\Lambda+4}$. For each $s\in\{0,c-1\}$ start at $(s,s)$ and let $X,Y$ be the sets of addresses at which the next step increments $i,j$, respectively. The arrival sets $I,J$ and the two directions satisfy
+\begin{equation}\label{eq:walk}
+\begin{aligned}
+ I&=(X+Z_{63})\cap\mathcal G,& J&=(Y+Z_{252})\cap\mathcal G,\\
+ X&=\{5B^s\}\cup(I\setminus\Theta)\cup(J\cap\Delta),&
+ Y&=(I\cap\Theta)\cup(J\setminus\Delta).
+\end{aligned}
+\end{equation}
+The seed is $\{5\}$ or $\{5P\}$. At each address the sums use only smaller addresses, so one evaluates $I,J$ before $X,Y$. The unique horizontal successor increases $i-j$ by one until it reaches $c$. The vertical steps then decrease it by one until it reaches zero. Thus one round takes $(s,s)$ to $(s+c,s+c)$. Induction in address order excludes any other points and gives
+\[
+ S_s=X\cap\Delta=\{5B^{s+kc}:k\ge0\}.
+\]
+For $D>5$ with $64\nmid(D-5)$ we can now select
+\begin{equation}\label{eq:stride}
+        M_s(D)=(S_s+Z_{D-5})\cap Z_D=\{DB^{s+kc}:k\ge0\}.
+\end{equation}
+In fact, if $5B^i+(D-5)B^j=DB^k$ with $i\ne j$, divisibility forces $k\le\min(i,j)$, making the left side strictly larger. Equal exponents work. Below, $D$ is $16$ or $16({\Lambda}-1)$. Both $D$ and $D-5$ are positive affine functions or constants of the allowed form. In particular no product such as $P{\Lambda}$ is provided to the circuit.
+
+\subsection{Excluding malformed records}
+
+With all complements expressed as differences, define
+\begin{equation}\label{eq:filter}
+\begin{aligned}
+ U_*={}&\big(Z_{16}\setminus(M_0(16)\cup M_{c-1}(16))\big)
+                \cup\{16,16{\Lambda}\}\\
+       &{}\cup M_{c-1}\big(16({\Lambda}-1)\big),\\
+ R_*={}&C_{16}\setminus\big(U_*\cup(C_{16}+U_*)\big).
+\end{aligned}
+\end{equation}
+For $16f(r)\in R_*$, the bits of $r$ are grouped into blocks of $c$ from the least significant end. Only offsets $0$ and $c-1$ in a block may contain a one; positions $0$ and $c$ must be zero. Moreover a one at the end of a noninitial block forces a one at the preceding block end. Indeed, the last term of $U_*$ tests subtraction of $16(B^{j+c}-B^j)$ at $j\equiv c-1\bmod c$. The result is another packed word exactly when the upper bit is one and the lower one zero, by uniqueness of the signed digits. The single powers test all other forbidden positions. Including $U_*$ separately allows an empty remainder.
+
+Let $\mathcal A$ be the machine's accepting head support. The answer set delivered to Lemma~\ref{lem:port} is
+\begin{equation}\label{eq:observation}
+ S=\mathcal A\cap\{G(i,j,r):r<i\le2r\}
+                 \cap\big(\{1\}+(S_0\setminus\{5,5{\Lambda}\})+R_*\big).
+\end{equation}
+The last two conditions alone select precisely one candidate for each binary word. The uniqueness of coordinates forces $i=j=t=2^{ck}$ with $k\ge2$, since $5B^{ck}=f(t)+4f(t)$. The comparison forces $2^{ck-1}\le r<2^{ck}$. Thus $r$ has exactly $ck$ bits. Its most significant bit is a block end, so \emph{every} one of its $k$ block ends is set.
+
+Write $m=k-2$. In low-to-high order the blocks have first bits $z_0,z_1,\ldots,z_{m+1}$ and last bits one; all interior bits vanish. The first two are sentinels, $z_0=z_1=0$. Choose $z_{m+1}\cdots z_2=x$ in the ordinary left-to-right order. This is a bijection between words $x$, including the empty word, and candidate pairs $(r,t)$. Every candidate address exceeds $w$.
+
+\subsection{A fixed interpreter}
+
+The first sentinel has its only one at position $c-1$. The interpreter counts the cells up to and including that bit, copies the count $c$ to its work track, and divides the copy by two until it is odd. The number of divisions is the program index $e=\nu_2(c)$. It checks the last bit of each block of length $c$, stopping at the first missing marker. After the two sentinels it collects the first bits of the complete blocks. These arrive in the order $z_2,\ldots,z_{m+1}$, so reversing them gives $x$. If the first marker after the sentinels is absent, $x$ is empty.
+
+Use a fixed effective enumeration of deterministic machines. On one work tape the interpreter stores each simulated tape in a delimited segment with a marked head. It scans the segments to read the symbols, then updates the symbols and markers, shifting a suffix if a segment must grow. The occupied length increases by at most a constant per simulated step for fixed $e$. On acceptance the interpreter returns to the marked origin and stays there in the accepting state. For a fixed decider $e$ running in time $O(2^{d_e(m+1)})$, parsing, simulation, and return to the origin on acceptance take at most
+\[
+                    A_e\big(c(m+3)+2^{d_e(m+1)}\big)^{b_e}
+\]
+steps for fixed $A_e,b_e$. The binary logarithm of this bound is at most $O_e(1)+b_e\log_2 c+O_e(m+1)$, strictly below $c(m+2)$ for all $m\ge0$ once $c$ is sufficiently large. Arbitrarily large $c$ satisfy $\nu_2(c)=e$. Hence the observation at $t=2^{c(m+2)}$ reports acceptance exactly. No test of a malformed tape is needed in this argument.
+
+\subsection{From the grid to literal binary blocks}
+
+All gates and the interpreter have now been fixed, so $K$ and $Z$ do not depend on $c$. Choose $c$ for the desired decider large enough also that ${\Lambda}=2^{6c}>\max(Z,65K/4)$. Write $K'=K/4$ in this section. For a candidate of length $m$ the logical index is
+\[
+           n=1+5{\Lambda}^{m+2}+16\sum_{j=0}^{m+1}(z_j+P){\Lambda}^j .
+\]
+Since $16KP=K'{\Lambda}$ and $z_0=z_1=0$, the physical heap size is
+\begin{equation}\label{eq:concat}
+ Z+K(n-1)=Z+K'{\Lambda}+\sum_{j=2}^{m+1}(1+64z_j)K'{\Lambda}^j+21K'{\Lambda}^{m+2}.
+\end{equation}
+These are genuine base-${\Lambda}$ digits: no carry occurs. With $[y]_{6c}$ denoting a zero-padded $6c$-bit word, define
+\[
+ \begin{aligned}
+ u&=\Bin(21K'), &\varphi(0)&=[K']_{6c},\\
+ v&=[K']_{6c}[Z]_{6c}, &\varphi(1)&=[65K']_{6c}.
+ \end{aligned}
+\]
+Reading~\eqref{eq:concat} from high to low gives precisely $u\varphi(x)v$, including $uv$ for empty $x$. Lemma~\ref{lem:port} proves~\eqref{eq:exact} with no finite-prefix qualification.
+
+For an interval of length $N\ge1$, put $q=\lceil\log_{\Lambda} N\rceil$. It meets at most two aligned blocks of $\Lambda^q$ integers. In a block with a nonzero prefix above the low $q$ digits there are at most $2^q$ choices for those digits. In the block with zero prefix, summing over the possible leading positions gives at most $\sum_{i<q}2^i<2^q$. Thus the total is at most $2\cdot2^q\le4N^{1/(6c)}$, which suffices for the stated bound.
+
+For the converse, on input $x$ form $u\varphi(x)v$. Its initial $1$ makes it the canonical representation of a positive heap size $h$, even for the empty input. Since the block map is injective, $x\in L$ exactly when the two games disagree at $h$. For each fixed game there are $O(h+1)$ options at heap $h$, so each mex needs $O(\log(h+2))$ bits. On a multitape machine keep two copies of the table of earlier values. For each split amount, scan one copy forwards and the other backwards to enumerate the pairs in~\eqref{eq:mex}. For a general fixed game one can record the option values on a third tape and scan it once per candidate mex up to the number of options. This takes polynomial time in $h+1$. For the games of Theorem~\ref{thm:main}, all values are at most $14$, so the finite control can keep a mask for options $0$ through $14$. Including head resets and binary counters, tabulation then takes $O((h+1)^2\log(h+2))$ time. A fixed block encoding uses $O(m+1)$ bits for $m$ input bits. Thus the tested language is in $\Eclass$, completing the proof of Theorem~\ref{thm:code} subject to Lemma~\ref{lem:port}.
+
+
+\section{Hardness and a separate deterministic lower bound}\label{sec:hard}
+
+Completeness alone does not establish the length-by-length lower bound in Theorem~\ref{thm:main}. We use different prefixes of one language to obtain the two assertions. Fix an integer $b\ge1$. Define $\mass_b$ by the following cases, using self-delimiting machine descriptions and length-delimited tuples. Reject malformed words.
+\begin{enumerate}
+\item Accept $00z$ and reject $01z$ for all $z$.
+\item Accept $10\langle M,x,1^t\rangle$ exactly when deterministic machine $M$ accepts $x$ within $2^t$ steps.
+\item Accept $11\langle M\rangle z$ exactly when $M$ does \emph{not} accept this entire word within $2^{bm}$ steps, where $m$ is its length.
+\end{enumerate}
+
+Simulation and timing cost polynomial in the simulated bound plus input length. Thus $\mass_b\in\Eclass$. For a language in $\EXP$ take a fixed decider with time bound $2^{p(|x|)}$ for an integer polynomial $p$ with positive coefficients. The second case gives a logspace reduction by writing $p(|x|)$ unary symbols. If the language is in $\Eclass$, the clock and the entire output have linear length.
+
+Apply Theorem~\ref{thm:code} to $\mass_b$ and fix \emph{one} sufficiently large $c$ with $1/(6c)<\epsilon$. Put $F(x)=u\varphi(x)v$. The winner on $F(x)$ is exactly $\mass_b(x)$, so the winner language is $\EXP$-hard and belongs to $\Eclass$ by direct tabulation. For the loss language, reduce the complement of the original language instead. Every reduction output is canonical. Thus both languages are also complete for $\Eclass$ under linear-output-length logspace reductions.
+
+\begin{proof}[Proof of the time bound]
+Let $A$ be any deterministic solver for the fixed game. Form a machine $M_A$ deciding $\mass_b(x)$ by writing $F(x)$ and running $A$. For loss prediction invert the answer; for exact SG use the test $g=4$. By preparing a tape for $A$ and then running its transitions directly, the time is
+\[
+                         O_A(m+1+T_A(F(x))).
+\]
+At every sufficiently large $m$ take the length-$m$ word beginning with $11\langle M_A\rangle$ and padded by zeros. If $M_A$ terminated within $2^{bm}$ steps on this word it would contradict the third case, whichever answer it gave. Hence $T_A(F(x))=\Omega_A(2^{bm})$. The input lengths for $A$ are exactly
+\[
+                         n=6c(m+2)+|u|,
+\]
+an arithmetic progression independent of the solver. This proves Theorem~\ref{thm:main}. The hard word at a given length can depend on $A$; the claim is not about every word or every length.
+\end{proof}
+
+\subsection{Consequences of an exact exception set}
+
+For any nontrivial $L$ in Theorem~\ref{thm:code}, the winner language is logspace many-one equivalent to $L$. For the reverse reduction, send a noncanonical binary input to a fixed word outside $L$. On canonical inputs, recognize the regular pattern $u\{\varphi(0),\varphi(1)\}^*v$ and decode it if present. Else the answer follows from the ultimately periodic control, so return a fixed yes or no word. The control is regular on binary inputs, using the residue and the finite initial segment.
+
+More generally, the winner language is regular exactly when $L$ is, by closure under block coding, inverse coding, and Boolean operations. In contrast, $\ell$ as a sequence indexed by integers is ultimately periodic exactly when $L$ is finite. Otherwise its difference from $\ctrl$ is infinite of density zero, impossible for an ultimately periodic difference. Thus every infinite $L$ in Theorem~\ref{thm:code} gives a counterexample to Guy's periodicity conjecture~\cite{Guy}, already at the level of one-heap outcomes. Eggimann and Grigoruk~\cite{EG} and Long~\cite{LongEP} report nonperiodic nim-sequences with periodic outcome tails. Here the exceptional heaps encode the language itself.
+
+For $\mass_b$, write $E(H)$ for the number of changed sites up to heap $H$. Then $E(H)=\Theta(H^{1/(6c)})$: the upper bound is already proved, and if $H$ has $q$ base-${\Lambda}$ digits then all candidates with at most $q-1$ digits have occurred. At length $m=q-4\ge2$, at least $2^{m-2}$ words are accepted by the prefix $00$. Thus the time bound along the hard inputs of heap sizes $H$ is $\Omega_A(E(H)^b)$. The exponent $b$ is chosen \emph{before} fixing the game. This is not a superpolynomial bound in $E(H)$ for a single game.
+
+
+\appendix
+\section{Realizing the circuit with ordinary octal moves}\label{sec:board}
+
+We prove Lemma~\ref{lem:port} from~\eqref{eq:mex}. All address names below are local to the appendix, except $a,C,Z,\kappa$ and $\tau$ of the interface. In particular $d$ is now the unique splitting removal and $Q$ is a fixed address. The radix $\Lambda$ and the factor $K^{\prime}$ in the block encoding play no role in the address calculations. We first specify the proposed values and the moves. Sections~\ref{sec:separation}--\ref{sec:finite} check two conditions at each marked site. No option may have the proposed value, and every smaller value must occur. Sections~\ref{sec:low} and~\ref{sec:gates} use these conditions in the induction on heap size.
+
+We build a low periodic background and place high values in separate residue classes. Two high children have low XOR when they agree except possibly at the last two bits. Their addresses add, so these contacts can implement addition gates. Odd one-heap steps provide the Boolean operations.
+
+\subsection{Address data}\label{sec:address}
+
+Call $0,1,2,3$ low values. A high value belongs to a band $[4j,4j+3]$, $j\ge1$. Choose an odd $n_0\ge11$ and put $a=10\,000(n_0+5)$. Of the indices $0,\ldots,n_0-1$ reserve $1$ as master. The remaining ordinary indices alternate between primary ($0,3,5,\ldots$) and auxiliary ($2,4,6,\ldots$). Let $p=n_0-2$ be the last primary. Two reserve indices $n_0,n_0+1$ are kept inactive at the output. Unless restricted, $i$ ranges over all $n_0+2$ indices.
+
+Use the following $\lambda=13+2(n_0+2)$ primitive symbols in this order:
+\[
+ d,Q,M,A,D,P,H,G,J_0,I,r_a,r_b,r_c,\quad
+ X_0,\ldots,X_{n_0+1},\quad Y_0,\ldots,Y_{n_0+1}.
+\]
+Set
+\[
+          R=2\cdot100^{\lambda+5},\qquad C=2\cdot100^{\lambda+8}R,\qquad m=C/R-1.
+\]
+A primitive at one-based ordinal $s$ with nominal time $t$, phase $u$ and parity $\pi$ denotes
+\begin{equation}\label{eq:address}
+              tC/100+C/100^{s+5}+uR/10\,000+2\cdot100^s+\pi .
+\end{equation}
+The odd primitives are $d,M,A,D,P,H,G$ and every $Y_i$. All others are even. In particular $m$ is odd and $d$ lies close to $0.1C$. The fixed data are
+\begin{center}\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}c*{13}{r}@{}}\toprule
+ & $d$ & $Q$ & $M$ & $A$ & $D$ & $P$ & $H$ & $G$ & $J_0$ & $I$ & $r_a$ & $r_b$ & $r_c$\\\midrule
+$t$ & 10&500&1010&2037&2023&2037&2023&2023&1500&1500&2500&2500&2500\\
+$u$ & 15000&17120&5217&7554&9674&2228&7120&7337&7337&5109&0&16902&19891\\\bottomrule
+\end{tabular}
+\end{center}
+
+Use $t(Y_1)=4000$, $t(X_1)=8000$. At ordinary indices $t(Y_i)=20\,000+10\,000i$ and $t(X_i)=t(Y_i)+3000$. The master and ordinary phases are $u(X_i)=2880$, $u(Y_i)=2663$. For reserves $i=n_0+j$, $j=0,1$, set $e_j=10\,000(n_0+4)+2j$ and
+\[
+ t(X_i)=e_j-4066,\quad t(Y_i)=e_j-4079,\quad
+ u(X_i)=2663,\quad u(Y_i)=2880 .
+\]
+A mark is a formal integer linear combination of primitives, also used for its address. In addition to the primitives other than $d$, take $L_b=b-M-d$ for $b\in\{A,D,P,H,G\}$, and $p_F=F-Q-d$ for $F=M$, any $L_b$, or any $Y_i$. Also take
+\begin{align*}
+ T_i&=X_i+D+d,& U_i&=Y_i+D+d,& Z&=X_p+A+d,\\
+ K_{ij}&=T_i+T_j+d,& B_{ij}&=K_{ij}+r_a+d,\\
+ E_j&=T_{n_0+j}+D+d,& O_j&=U_{n_0+j}+A+d.
+\end{align*}
+The middle row uses \emph{every} primary or master $i$ and auxiliary $j$, including unused sums. The last row uses $j=0,1$. The dormant $E,O$ marks allow a stronger isolation test without requiring any output on those columns.
+
+
+\subsection{Candidate values and the code}\label{sec:code}
+
+A pair at $z$ has high \emph{mains} $z+kC$ for $k\ge0$ and high \emph{twins} $z-2R+kC$ for $k\ge1$. The centers $z-R+kC$ for $k\ge1$ have changed low values. A pulse uses a subset of mains only, with no center change. The tower $N$ has formal address $Q$. Table~\ref{tab:sites} gives all high candidates. The reserve $T,U$ pulses never occur.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}lll@{}}\toprule
+Mark & High sites & High values\\\midrule
+$Q$ & once & $5$\\
+$N$ & $Q-iR$, odd $3\le i\le2m+1$ & $4$\\
+$p_M,p_{L_b}$ & once & $4$\\
+$p_{Y_i}$ & $p_{Y_i},p_{Y_i}+(m-1)R$ & $4$\\
+$M,L_b$ & once & $5,4$\\
+$J_0,I,H,G$ & once & $8$\\
+$D,A$ & once & $9,11$\\
+$P,r_a,r_b,r_c$ & once & $12,12,12,13$\\
+$X_i,Y_i$ & pair & $8$ or $11$\\
+$U_1$ & pair & $8$\\
+$U_i$ ($i\ne1$) & pulse & $8$\\
+$T_i$ & pulse & $8$ for primary or master, $11$ otherwise\\
+$K_{ij},B_{ij}$ & pulse & $14,8$\\
+$Z$ & pulse & $4$\\
+$E_j,O_j$ & never & $16+j$ in the test only\\
+\bottomrule
+\end{tabular}
+\caption{Candidate high sites. Lists of values are in mark order; a single listed value applies to every mark in the row.}\label{tab:sites}
+\end{table}
+
+Write $h=qR+r$ with $1\le r\le R$, and put $\col(h)=r$. For a set $J$ of even columns specified in Section~\ref{sec:witness}, define on all integers
+\begin{equation}\label{eq:bg}
+                 b(h)=(h\bmod2)+2\big((q\bmod2)\oplus[r\in J]\big).
+\end{equation}
+Thus $b(h+R)=b(h)\oplus2$. Require $2\notin J$, $4\in J$. At each base mark except $N$ require $b$ to be the physical parity, with the exceptions
+\[
+             b(T_i)=b(B_{ij})=b(E_j)=2,\qquad b(K_{ij})=b(O_j)=3 .
+\]
+In particular $b(Z)=0$ and the tower sites have nominal value $2$. Use $b$ at all low sites except pair centers, which have the parity of their bases, and $Q-iR>0$ with $i>m+1$, whose low sites use $b\oplus2$.
+
+\paragraph{Whole removals.}
+The set $D_0$ is the union of the following lists:
+\begin{itemize}
+\item the odd $1,\ldots,R-1$ and the even positions in $J\mathbin{\triangle}\{\col(Q)\}$;
+\item $Q$ and $Q-iR$ for odd $m+2\le i\le2m+1$;
+\item $p_M$, $p_{L_b}$, $p_{Y_i},p_{Y_i}+(m-1)R,p_{Y_i}+mR$;
+\item $J_0,I,r_a,r_b,r_c$ and $X_i,X_i+(m-1)R$.
+\end{itemize}
+
+\paragraph{One-heap removals.}
+In $D_1$ take all odd distances $1,\ldots,2R-1$, the even distances $R,mR$, and the following odd wires. A wire $S\to V$ of delay $h\ge0$ means the removal $V+hC-S$.
+\begin{enumerate}
+\item For $X_1$, only $X_1-U_1-C+2R$.
+\item For each nonmaster $Y_i$, the distance $Y_i-2R-T_1$.
+\item For each nonmaster $X_i$, one zero-delay wire $U_j\to X_i$ with $j$ ordinary.
+\item For each nonmaster $Y_i$, the prescribed inputs from $T_j$ ($j$ primary or master) and from $B_{jh}$, with delays from Section~\ref{sec:gates}.
+\end{enumerate}
+No other one-heap removals are used. The two dormant reserve wires in the arithmetic test are omitted. All installed wires exceed $d$ by Section~\ref{sec:gates}. Every whole removal is at most $R$ or larger than $2C$, hence none equals $d$. With $D_2=\{d\}$ the unique splitting digit is a pure $4$.
+
+
+\subsection{Separating the marked columns}\label{sec:separation}
+
+Write $x_i$ for the formal vector of a mark as well as its address, and use the sum of absolute coefficients as its norm. Every mark has norm at most $9$. The marks are distinct formally except for $N,Q$. For a nonzero expression of norm at most $38$, the contribution of $2\cdot100^s+\pi_s$ in~\eqref{eq:address} is nonzero and has absolute value greater than $4$ and less than $R/10\,000-4$: the highest occupied power dominates all lower ones and the parity corrections total at most $38$. All other terms are multiples of $R/10\,000$. Hence two expressions of norm at most $19$ agree modulo $R$ exactly when formally equal. Nonzero expressions of this size avoid columns $1,2,4$.
+
+Distinct marks other than $N,Q$ have circular distance greater than $100R$ modulo $C$. In their difference the time term is a multiple of $C/100$. The sum of the second terms in~\eqref{eq:address} is nonzero by the first occupied power, with magnitude at least $C/100^{\lambda+5}$ and less than $C/1000$. The remaining terms total less than $40R$ in magnitude. Each base mark differs by less than $C/10\,000$ from its nominal time times $C/100$. Thus short odd steps cannot connect two highs: twins and second pads cost only $2R$ modulo $C$, and all highs early enough to approach the displaced tower are even.
+
+\subsection{Excluding unintended options}\label{sec:exclusions}
+
+We give finite tests on the formal data. Section~\ref{sec:finite} explains why the enumeration at $n_0=11$ certifies the identities for arbitrary circuit size. Let $\pi_i=x_i\bmod2$. All high occurrences are translated by multiples of $2R$, except that tower $N$ uses an odd multiple of $R$. Put $\eta_N=2$ and $\eta_i=0$ otherwise.
+
+\paragraph{Two high children.}
+Only two values in the same band can have low XOR. Table~\ref{tab:contacts} gives \emph{all} identities $x_i+x_j+d=x_k$ up to order. They have both children in the same band. For each unordered pair with repetition in one band and each permitted XOR $s$, ignore opposite-parity values and the listed activations. Otherwise the sum hits no mark, and we require
+\begin{equation}\label{eq:hh}
+                   b(x_i+x_j+d)=s\oplus2\oplus\eta_i\oplus\eta_j .
+\end{equation}
+The terms $\eta_i$ and $\eta_j$ in~\eqref{eq:hh} account for the displacements of the two children from their base addresses. By~\eqref{eq:bg}, $b(h+R)=b(h)\oplus2$. Moving a child by $kR$ therefore changes the background at the parent by XOR with $2$ exactly when $k$ is odd. Only a tower child has odd $k$. Two such shifts cancel, and a shift by $C$ has no effect since $2R\mid C$. Thus the background at the actual parent is $s\oplus2$, which excludes the offered value $s$. No different-band identity can offer a high value at a high target.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}lll@{}}\toprule
+Children & Target & Activating low XOR\\\midrule
+$p_F,Q$ & $F$ & $1$\\
+$M,L_b$ & $b$ & $1$\\
+$X_i,D$ & $T_i$ & $2$\\
+$Y_i,D$ & $U_i$ & $1$\\
+$T_i,T_j$ & $K_{ij}$ & $3$\\
+$K_{ij},r_a$ & $B_{ij}$ & $2$\\
+$X_p,A$ & $Z$ & $0$\\
+$T_{n_0+j},D$ and $U_{n_0+j},A$ & $E_j,O_j$ & $2,3$ (dormant)\\
+$p_F,N$ & column $F$ & none\\
+\bottomrule
+\end{tabular}
+\caption{All marked sums. The $T_i,T_j$ row uses primary or master $i$ and auxiliary $j$. With the tower the XOR is $0$ at an odd target, hence harmless.}\label{tab:contacts}
+\end{table}
+
+\paragraph{One high child.}
+Take an ordered high target $i$ and high donor $j$ in the same band, excluding dormant targets $E,O$. To prohibit option $v_i=v_j\oplus s$ for each choice of labels, a low partner need be checked only if
+\[
+           s=v_i\oplus v_j,\qquad s\bmod2=\pi_i\oplus\pi_j\oplus1.
+\]
+For fixed single sites and tower targets skip donors too late to arrive, using the sufficient condition $t(i)<t(j)+10-200[j=N]$ and $t(N)=t(Q)$. The tower starts less than $2C$ before $Q$, and all perturbations are smaller than $C/10\,000$. This filter does not skip pads with two occurrences.
+
+For $(i,j)=(M,Q),(L_b,p_{L_b}),(U_i,D),(T_i,D)$, the partner is necessarily high at the relevant activations: it is $p_M,Q,Y_i,X_i$ respectively, at the matching occurrence. For all remaining cases require
+\begin{equation}\label{eq:hl}
+                 b(x_i-x_j-d)=s\oplus2\oplus\eta_i\oplus\eta_j .
+\end{equation}
+This partner expression is unmarked except for three types. For $(L_b,N)$ it is $p_{L_b}$ shifted by an odd multiple of $R$, an ordinary low. For $(T_i,X_i)$ and $(U_i,Y_i)$ it is on the column of $D$, ordinary wherever low. Thus neither a changed center nor the initial change on the $Q$ column can interfere. The possible $4$ at $Z$ is included as target and donor. Its activating pair $X_p,A$ is in a different band from $Z$.
+
+The pair and witness tests also include the nominal dormant values. For all ordered pairs of $E,O$ marks require $x_i-x_j-d$ to be unmarked, with value $1$ for equal parities and $2$ otherwise. These extra conditions do not force any such pulses to occur.
+
+\paragraph{Direct moves.}
+For every possible wire $S\to V$ of Section~\ref{sec:code}, check that only $(S,V)$ realizes the marked difference $x_V-x_S$. This includes the master and twin-suppression wires, whose offsets $\pm2R$ are irrelevant modulo $R$, and even the unused wires $E_0\to O_1$ and $O_0\to E_1$. Hence no odd wire joins two high sites outside its intended columns. The only remaining long direct steps, $R,mR$, preserve columns.
+
+
+\subsection{Witnesses for lower values and the choice of columns}\label{sec:witness}
+
+Each row of Table~\ref{tab:witness} lists donors for the labels from $4$ up to, but not including, the proposed high mex in increasing order. At $X,Y$ use $4,5,6,7,9,10$, leaving $8$ for the input. At $E,O$ use $4$ through $15$ only. For each requested label $s$ at target $i$ and listed donor $j$ with label $v_j$, the partner is positive at the base time and never in a marked column. Require
+\begin{equation}\label{eq:witness}
+                    b(x_i-x_j-d)=v_j\oplus s\oplus\eta_j .
+\end{equation}
+For $N$ use the actual donor $Q-3R$, for $X_1,U_1$ their first mains with labels $11,8$, and otherwise the corresponding fixed occurrences. All later high sites of a target differ by multiples of $2R$. At $Q$ the tower supplies $4$ by step $mR$. High sites of value $4$ need no high witness.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}ll@{}}\toprule
+Target & Donors in order of required value\\\midrule
+$A$ & $N,L_D,p_{L_A},Q,D,H,J_0$\\
+$D$ & $N,L_A,p_{L_D},Q,J_0$\\
+$P$ & $N,L_H,p_{L_P},Q,J_0,H,D,G$\\
+$J_0,I$ & $L_A,N,Q,p_M$\\
+$H$ & $N,L_A,p_{L_H},Q$\\
+$G$ & $N,L_A,p_{L_G},Q$\\
+$M$ & $p_{L_A}$\\
+$X_i$ & $L_A,N,Q,p_M,A,H$\\
+$T_i$ (primary, master) & $L_A,N,Q,p_M$\\
+$T_i$ (auxiliary, reserve) & $L_A,N,Q,p_M,H,A,X_1$\\
+$Y_i$ & $M,L_A,p_M,L_D,H,A$\\
+$U_i$ & $M,Q,N,L_P$\\
+$r_a,r_b$ & $Q,M,L_A,N,G,D,H,A$\\
+$r_c$ & $Q,M,L_A,N,G,D,H,A,P$\\
+$E_j$ & $L_A,N,Q,p_{L_D},H,J_0,U_1,A,P,r_b,r_c,r_a$\\
+$O_j$ & $M,Q,N,L_P,D,H,J_0,X_1,r_b,r_c,r_a,P$\\
+$K_{ij}$ & $M,Q,N,L_P,D,H,A,X_1,r_a,r_c$\\
+$B_{ij}$ & $L_A,N,Q,p_M$\\
+\bottomrule
+\end{tabular}
+\caption{Donors for~\eqref{eq:witness}. For instance at $K_{ij}$ the ten donors supply $4,\ldots,13$; all four low values are present, and $14$ is excluded.}\label{tab:witness}
+\end{table}
+
+To choose $J$, collect all requirements on $b$ in Sections~\ref{sec:code}--\ref{sec:witness}. For odd $z=\sum_s c_s x_s^{\mathrm{prim}}$ requiring value $v$, check $\sum_s c_s u_s\bmod20\,000$ lies strictly in $(0,10\,000)$ for $v=1$ or $(10\,000,20\,000)$ for $v=3$. Equation~\eqref{eq:address} then gives this value: the first two terms are multiples of $2R$ and the last corrections have magnitude below $R/10\,000$. For even $z=qR+r$ require
+\[
+                         [r\in J]=(q\bmod2)\oplus(v/2).
+\]
+Include $4$ and omit all unspecified columns. Check parity, consistency of all requests on equal formal expressions, and avoidance of $1,2,4$ by the tested columns. This gives actual digits by finite arithmetic.
+
+\subsection{The finite certificate for every circuit size}\label{sec:finite}
+
+Enumerate all pairs for~\eqref{eq:hh} and~\eqref{eq:hl}, using the full label lists in Table~\ref{tab:sites} before any inputs are chosen. Test every witness and every eligible wire against the full ordered difference table, then assign $J$. At $n_0=11$ the counts are:
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity & Count\\\midrule
+Marks & $154$\\
+High pairs, unordered with repetition & $11\,935$\\
+Activating identities & $115$\\
+Harmless tower contacts & $19$\\
+Other parity-matched low values & $3\,279$\\
+Ordered mixed tests before filtering & $23\,716$\\
+Mixed exclusions & $6\,175$\\
+Guaranteed high partners & $26$\\
+Extra dormant checks & $16$\\
+Listed witnesses & $811$\\
+Distinct wire forms & $555$\\
+Even assignments excluding columns 2 and 4 & $4\,733$\\
+$|J|$ & $4\,464$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}[Relabelling of the finite tests]
+For odd $n_0\ge11$, each of the following failures has a witness at $n_0=11$: an unlisted formal contact between marks, a marked partner in~\eqref{eq:witness}, conflicting prescriptions for a column, or an unintended equality of wire differences.
+\end{lemma}
+\begin{proof}
+Keep the master, both reserves and the distinguished primary $p$ fixed in their roles. Each mark uses at most one ordinary primary and one auxiliary index. Comparing two pair requirements or two wire differences uses at most four of each kind, so any failure can be injectively relabelled to the four nondistinguished primaries $0,3,5,7$ and the available auxiliaries $2,4,6,8,10$. An identity $x_i+x_j+d=x_k$ or a partner equality $x_i-x_j-d=x_k$ uses at most three marks. Relabelling preserves the roles and the index equalities in Tables~\ref{tab:contacts} and~\ref{tab:witness}, so an unlisted contact stays unlisted and a listed donor stays a donor. No matching needs to be preserved since all cross-pairs are installed. Larger sizes introduce no new coincidences by Section~\ref{sec:separation}. The odd signs depend only on the roles. For even columns the test compares required values on equal expressions, not the final columns, which are recomputed for each layout.
+
+Indeed, retain each repeated index as a single symbol and map distinct indices of the same role to distinct representatives. This preserves the coefficients of every primitive up to permutation, including cancellation in a sum or difference. An equality of columns therefore survives, as does any disagreement of the prescribed bits. The converse implication for numerical order is unnecessary.
+\end{proof}
+
+Timing inequalities hold uniformly. Every base address lies between $2C$ and $aC$. Only fixed donors can reach the initial fixed group, which precedes the first master pad near $34.9C$. The only repeating donors in~\eqref{eq:witness} are $X_1,U_1$, with targets beyond $200C$. Every $K$ involves an auxiliary beyond $200C$, even if the first input is the master. The site $Z$ follows all fixed donors. Ordinary $Y$ starts are spaced by at least $100C$ in nominal time and the corresponding $T$ comes less than $51C$ later. These bounds follow from the address data directly, independently of relabelling, and justify the timing filters and positivity checks.
+
+
+\subsection{The ordinary start and the low values}\label{sec:low}
+
+We now verify the proposed labels by strong induction on the actual heap size, with Boolean signals as defined in Section~\ref{sec:gates}. Every option uses strictly smaller positive children, or removes the whole heap. Each low site has its physical parity. Odd subtractions to low sites and splits into two lows offer opposite-parity values since $d$ is odd. A mixed split gives a high value. For two high children only the activations in Table~\ref{tab:contacts} can alter the proposed low behavior by~\eqref{eq:hh}.
+
+For $1\le h\le R$ an odd site has value $1$ by whole removal and absence of option $1$. Even sites have $0$ or $2$ according to the first-page removals, with $1$ supplied by an odd predecessor. In particular $g(2)=0$, $g(4)=2$. For $R<h\le2R$ each odd site sees $0$ and $2$ at these two sites, each even site sees $1$, and the step $R$ alternates the same-parity low. This starts $b$ with the single column flip at $Q$. For $h>2R$ the short odd steps always offer both opposite-parity lows: the preceding $2R$ positions contain both phases of the unmarked column $1$ or $2$ of that parity.
+
+\paragraph{The tower.}
+At $Q-iR>0$ the same-column predecessors have indices $i+1,i+m$ when present. Until the first tower removal the column has the flipped phase. The continuation is
+\[
+\begin{array}{c|cc}
+i & i\ \text{ odd }& i\ \text{ even }\\\hline
+i>2m+1&\multicolumn{2}{c}{b(Q-iR)\oplus2}\\
+m+2\le i\le2m+1&4&2\\
+2\le i\le m+1&4&0\\
+1&2&-\\
+0&-&5\\
+i<0&\multicolumn{2}{c}{b(Q-iR)}
+\end{array}
+\]
+In the first tower range an odd $i$ has a whole removal and sees $2$, while even $i$ sees $0$ through $mR$. At $m+1$ both predecessors are high. In the second range odd $i$ sees $0,2$ and even $i$ sees two highs. At $1$ both give $0$; at $0$ they give $2,4$ and there is a whole removal. At $-1$ the $mR$ step supplies $0$. Thereafter at least one predecessor supplies the other low of the same parity and neither offers the prescribed mex. No same-column high feeds a tower high, and at $Q$ the only such input is $4$. The exclusions in Section~\ref{sec:exclusions} prohibit $4$ on the tower highs and $5$ at $Q$.
+
+\paragraph{Isolated changes and pairs.}
+On any other column the usual predecessors alternate, as $1,m$ are odd. Supplying an extra option equal to the nominal low promotes the site to a high. This works on any subset of $z+C\NN$: the predecessor gap $(m-1)R=C-2R$ is not divisible by $C$. At a nonpromoted site at least one predecessor is ordinary, and at a promotion both are ordinary.
+
+Whole removals promote $p_{Y_i}$ and $p_{Y_i}+(m-1)R$. At their unique common successor $p_{Y_i}+mR$ both predecessors are high, but a whole removal restores option $0$, leaving the usual $2$. Other pads are isolated. A pad with $Q$ gives $4\oplus5=1$ and activates $M,L_b$ or seeds $Y_i$; with $N$ the option has the opposite parity. The pair $M,L_b$ activates $b\in\{A,D,P,H,G\}$. The other fixed sites arise by whole removals.
+
+For a pair base $z$ put $h_0=b(z)=z\bmod2$. Its first two high sites $z,z+(m-1)R$ have the extra option $h_0$ and predecessors supplying $h_0+2$. At $X$ the extra option comes from whole removal, at $Y$ from its pad, and at $U_1$ from $Y_1,D$ at every main and twin. Each later main reads a center at distance $R$, each later twin at $mR$. The other predecessor supplies $h_0+2$. At a center both predecessors are high and there is no extra $h_0$, so the value is $h_0$. A center feeds only the next main and twin. Two high predecessors meet only at a center since only a main and the following twin have gap $(m-1)R$.
+
+All promoted sites now see all four low values. Outside the tower, steps $R,mR$ never connect two highs since within one column highs differ by even multiples of $R$. Sections~\ref{sec:exclusions}--\ref{sec:witness} give the stated high labels, except that at $X,Y$ the options include $0,\ldots,7,9,10$ and exclude $8,11$ before wiring. The sole possible incoming high signal is $8$. Its absence gives mex $8$ and its presence gives $11$.
+
+
+\subsection{Gates, sumsets and the readout}\label{sec:gates}
+
+\paragraph{Eliminating twin signals.}
+At every high site of $Y_1$ the value is $8$. Hence $8\oplus9=1$ gives $U_1$ its paired shape. At $X_1+kC$ the master wire reads the twin $U_1+(k+1)C-2R$. At an $X_1$ twin it reads an ordinary site with offset $-4R$. Thus $X_1$ has main value $11$ and twin value $8$. This makes $T_1$ a pulse of value $8$ at every main, since $11\oplus9=2$ whereas $8\oplus9=1$ is harmless.
+
+For $i\ne1$ the wire $Y_i-2R-T_1$ forces every $Y_i$ twin to $11$; its first arrival before the base is harmless. On a main it reads a low site. The other inputs are main pulses only. Thus $Y_i$ is $8$ on a true NOR and $11$ otherwise. Its $U_i$ carries a pulse $8$ exactly on true, since $11\oplus9=2$ is the wrong parity. Each nonmaster $X_i$ is $11$ exactly when receiving its designated $U$ pulse, and $8$ at every twin. Hence $T_i$ copies the designated bit with value $8$ for a primary and $11$ for an auxiliary.
+
+\paragraph{Sum and loss.}
+The two pulses $T_i+kC,T_j+lC$ for a primary or master and an auxiliary have XOR $8\oplus11=3$. They activate $K_{ij}+(k+l)C$ of value $14$. Splitting with $r_a$ gives $14\oplus12=2$, activating $B_{ij}+(k+l)C$ of value $8$. There are no twin contributions. This accounts for all cross-pairs, used or not. The reserves are wired to keep their pulses off, so no $E,O$ is activated.
+
+At $Z+kC$ the pair $X_p+kC,A$ offers $11\oplus11=0$ when true and $8\oplus11=3$ when false. At a twin it offers only $3$. Thus $Z$ has an isolated pulse $4$ on true mains and is ordinary elsewhere. The mixed exclusions cover this $4$ as both donor and target.
+
+\paragraph{Allocation.}
+Represent $a+k\in\dom$ by displacement $kC$. Use NOR gates, including empty NOR, in topological order of the same-index dependencies. For a primary $i$ copy $U_i$ to $X_i$, giving the result on $T_i$. Supply Boolean inputs by zero-delay wires from earlier primary $T$ rows. The ordinary Boolean operations can be implemented by finite acyclic NOR circuits. For $[s,\infty)$ use the master $T_1$ with delay $s-a$ and invert the resulting NOR once to obtain the positive bit. The master has no earlier signal. In particular if that wire is absent, the threshold is false everywhere. The special twin-suppression wire remains present.
+
+Materialize both operands of a sum as primaries, using double negation if needed. Let primary $i$ carry the first. Allocate a later auxiliary $j$ whose $X_j$ reads the $U$ of the second operand. Send $B_{ij}$ to the desired $Y_h$ with delay $a$. The distance exceeds $d$ since $B_{ij}<aC$ and $Y_h>d$. Shifts $k,l$ reach shift $k+l+a$, precisely
+\[
+                         (a+k)+(a+l)=a+(k+l+a).
+\]
+Thus the readout is false before $2a$. An extra NOR recovers a positive sum bit if required. Sums do not impose a same-index ordering on their consumers.
+
+Pad the list so each auxiliary can follow its sources. Auxiliary and unused primary $Y$ rows take empty NOR, and unused ordinary $X$ rows copy their own $U$. Include an unused auxiliary to guarantee a $14$ at its $K$ with the master. Keep a false primary by giving its $Y$ the input $T_1$ at delay zero. Both reserve $X$ rows copy the $U$ of this false primary; both reserve $Y$ rows read $T_1$ at delay zero. Use the final primary for the output bit $V$ of Section~\ref{sec:interface}, copied by double negation.
+
+By the nominal gaps of Section~\ref{sec:finite} all zero-delay distances exceed $d$, including the within-pair gap $X_i-U_i$ near $9.67C$ on an ordinary pair. Both special distances exceed $d$ directly. The circuit shape fixes $n_0$ before numeric delays are inserted. All fixed distances are less than $3aC$, since only the delays $0,1,a$ are needed apart from the two special wires. The sole variable threshold input at $Y_{i_*}$ has distance
+\begin{equation}\label{eq:tau}
+              \tau(w)=a(w-1)C+\kappa,\qquad \kappa=Y_{i_*}-T_1>0 .
+\end{equation}
+Already $w\ge4$ gives $\tau(w)>3aC$ since $\kappa>0$. We use the uniform threshold range $w\ge32$ throughout. The choices in~\eqref{eq:threshold} satisfy it since $c\ge3$ gives $w\ge65$. Thus the last digit is $2$. Since $\lambda=2n_0+17$, the scale is $C=4\cdot100^{4n_0+47}$. Thus $|U|<3aC$ and $a(w-1)C<\tau(w)<awC$, with $a=10\,000(n_0+5)$. The parameter $w$ affects only the last removal. The circuit determines $n_0$ effectively once the interpreter and its Boolean transition table are specified. We give the size in terms of $n_0$ without enumerating that table.
+
+\subsection{The comparison game at every heap size}\label{sec:control}
+
+The nominal value is $2$ on $T,B$ and the two dormant even rows; on $U,K$ and the dormant odd rows it is odd. Changes there cannot affect the loss indicator. The paired $X,Y$ rows have positive highs and fixed centers. Only $Z$ can therefore change the outcome depending on the circuit. Omitting the last wire makes the threshold false and hence $V$ empty, so it defines the same $\ctrl$ for every choice of $w$. This proves~\eqref{eq:port}, since the site representing $at$ is $Z+a(t-1)C$.
+
+Now delete the split $d$ and retain the whole and one-heap moves, with or without the last wire. All odd sites take value $b$. On even columns keep the initial $Q$ change, tower, pads, even fixed whole-removal marks, and $X$ pairs with their centers. Use value $4$ on every retained high except $Q$, which has $5$. All other even sites use $b$.
+
+The proof for even low sites in Section~\ref{sec:low} is unchanged except that split activations disappear. Odd sites see the needed opposite-parity options beyond the initial pages and the usual alternating predecessor on the same column. An even predecessor is even-valued or high and cannot offer the proposed odd mex. Odd predecessors offer only $1$ or $3$ at even targets. The sole high-to-high contact via $R,mR$ at a high target gives $4$ at $Q$. Thus the retained highs have exactly the stated mex. All lost split activations other than $Z$ preserve positivity; that column now has no pulses. The result is precisely $\ctrl$ from the start.
+
+Eventually $\ctrl$ equals $[b(h)=0]$ except that $101$ becomes $010$ at $X_i-2R,X_i-R,X_i$ modulo $C$ for every $i$. Since $2R\mid C$, this proves ultimate periodicity and finishes Lemma~\ref{lem:port}. In fact the density is $1/4-(n_0+2)/C$: each even column has one loss per $2R$, and each disjoint triple removes one net loss per $C$.
+
+For completeness this periodic extension has least period $C$. Set $\Delta(h)=\ctrl(h)-\ctrl(h+2R)$ on the tail. A triple contributes $+1,-1,+1,-1$ at offsets $-4R,-3R,-R,0$. Thus $\Delta(h)=\Delta(h+3R)=1$ recovers exactly the residues $X_i-4R$ modulo $C$. Translation by a period must permute them. Three consecutive images satisfy $2X_j\equiv X_i+X_k\bmod C$, giving formal equality modulo $R$ by Section~\ref{sec:separation}. Independence forces $i=j=k$, so the translation is zero modulo $C$.
+
+
+\paragraph{Arithmetic checks.}
+The ancillary programs check the finite conditions of Section~\ref{sec:finite} using both formal expressions and numerical addresses. Separate tests cover finite examples of the grid, input selection and block coding.
+
+
+
+\paragraph{Use of generative AI.}
+The author used ChatGPT 6.3 Astra to develop the constructions and proofs, draft the manuscript, write verification code, check the calculations and critically review the arguments. The author takes responsibility for the results and their presentation.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{WW}
+E.~R. Berlekamp, J.~H. Conway and R.~K. Guy.
+\emph{Winning Ways for Your Mathematical Plays}, vol.~1, 2nd ed., A K Peters, 2001.
+\bibitem{DH}
+E.~D. Demaine and R.~A. Hearn.
+Playing games with algorithms: algorithmic combinatorial game theory.
+\href{https://arxiv.org/abs/cs/0106019}{arXiv:cs/0106019}, 2008.
+
+\bibitem{EG}
+C.~Eggimann and L.~Grigoruk.
+A counterexample to Guy's periodicity conjecture for octal games.
+Preprint, \href{https://hexagonmath.org/2612.02164v1}{Hexagon 2612.02164v1}, 2026.
+
+
+\bibitem{Fraenkel}
+A.~S. Fraenkel.
+\href{https://library2.msri.org/books/Book29/files/fraenkel.pdf}{Scenic trails ascending from sea-level Nim to alpine chess}.
+In \emph{Games of No Chance}, MSRI Publications \textbf{29} (1996).
+
+\bibitem{GV}
+V.~Gurvich and M.~Vyalyi.
+On computational hardness of multidimensional subtraction games.
+\emph{Algorithms} \textbf{14} (2021), article 71.
+\href{https://doi.org/10.3390/a14030071}{\mbox{doi:10.3390/a14030071}}.
+\bibitem{Guy}
+R.~K.~Guy.
+\href{https://library.slmath.org/books/Book29/files/unsolved.pdf}{Unsolved
+problems in combinatorial games}.
+In \emph{Games of No Chance}, MSRI Publications \textbf{29} (1996),
+475--491.
+
+\bibitem{GS}
+R.~K.~Guy and C.~A.~B.~Smith.
+The G-values of various games.
+\emph{Proc. Cambridge Philos. Soc.} \textbf{52} (1956), 514--526.
+\href{https://doi.org/10.1017/S0305004100031509}{\mbox{doi:10.1017/S0305004100031509}}.
+\bibitem{JO}
+A.~Je\.z and A.~Okhotin.
+Complexity of solutions of equations over sets of natural numbers.
+In \emph{STACS 2008}, LIPIcs \textbf{1}, pp.~373--384.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2008.1319}{\mbox{doi:10.4230/LIPIcs.STACS.2008.1319}}.
+\bibitem{LW}
+U.~Larsson and J.~W\"astlund.
+From heaps of matches to the limits of computability.
+\emph{Electron. J. Combin.} \textbf{20}(3) (2013), \#P41.
+\href{https://doi.org/10.37236/2244}{doi:10.37236/2244}.
+
+\bibitem{LongEP}
+C.~D.~Long. Undecidability of eventual periodicity for finite octal games.
+Preprint, \href{https://hexagonmath.org/2612.02207v1}{Hexagon 2612.02207v1}, 2026.
+
+\bibitem{SC}
+L.~J. Stockmeyer and A.~K. Chandra.
+\href{https://doi.org/10.1137/0208013}{Provably difficult combinatorial games}.
+\emph{SIAM J. Comput.} \textbf{8} (1979), 151--174.
+\bibitem{YY}
+Y. Yokouchi. Periodicity and boundedness in finite octal games with one splitting digit.
+2026, \texttt{one-splitting-digit/en/main.tex} in this collection.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,8 @@
+ordinary recurrence k=1: n=0..1048; first change=202; length=132, support=13, d=129: PASS
+ordinary recurrence k=2: n=0..1696; first change=418; length=345, support=13, d=345: PASS
+ordinary recurrence k=3: n=0..2344; first change=634; length=561, support=13, d=561: PASS
+ordinary recurrence k=7: n=0..4936; first change=1498; length=1425, support=13, d=1425: PASS
+quotient, two-heap divisibility, zero products and 70543 XOR tests: PASS
+quadratic cap b=2..500 and 131072 five-atom multiplication tests: PASS
+affine shift: 13440 local implications, synchronisation and sparse lift: PASS
+packed multiplication: 299592 triples on canonical digit witnesses: PASS

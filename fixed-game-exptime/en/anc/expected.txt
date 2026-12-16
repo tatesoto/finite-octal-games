@@ -1,0 +1,45 @@
+HH: 11935
+other same-parity low HH: 3279
+specified contacts: 115
+harmless N contacts: 19
+HL: 23716
+HL exclusions: 6175
+guaranteed high partners: 26
+terminal partners: 16
+cover values: 811
+distinct wire forms: 555
+marks: 154
+even assignments: 4733
+J size: 4464
+n 11 roles 154 assigned even residues 4733 J 4464
+SHA256 of comma-separated, sorted J: 238882f1ef1fef2573e12cf19e3667c184bd36f6a2cdd4391e3908eacd5d3888
+HH 11935
+HH low exclusion 3279
+HH activated 115
+HH harmless 19
+HL 23716
+HL exclusions 6175
+HL partner necessarily high 26
+HL partner plain if low 31
+terminal witnesses 16
+fixed covers 811
+independent cover options 1336
+wire residues 555
+Q tower exact parity pieces: 17
+Eight column shapes, compressed parity pieces: 160
+Startup anchors, split/wire separation and truth-table spot checks passed.
+Exposed probe: b(Z)=0, g(Z) is 0 or 4. P derivatives recover 13 roots with or without the exposed pulse train.
+six seeds: powers through 144 binary places and packed sets through 13 digits
+grid: 32768 sites; 688128 tested increments
+read-only input: 73728 boundary bits; 73 right-edge return traces
+two-direction walks: c=3,4,5,8,19,32; six complete strides from 0
+mask: 3 all 32768 tapes; 15 valid candidates
+mask: 4 all 65536 tapes; 7 valid candidates
+mask: 5 all 32768 tapes; 3 valid candidates
+mask: 6 all 4096 tapes; 1 valid candidates
+mask: 7 all 16384 tapes; 1 valid candidates
+mask: 8 all 65536 tapes; 1 valid candidates
+address substitution: n0 = 11 c = 105 words = 2047
+address substitution: n0 = 15 c = 123 words = 2047
+address substitution: n0 = 23 c = 158 words = 2047
+PASS finite regressions; see manuscript for the unbounded-parameter proof.

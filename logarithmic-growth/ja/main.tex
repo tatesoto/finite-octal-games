@@ -1,0 +1,608 @@
+% !TeX program = lualatex
+\documentclass[10pt,a4paper,nomag]{ltjsarticle}
+\usepackage[a4paper,hmargin=25mm,vmargin=24mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[unicode,hidelinks,pdfauthor={横内佑哉},
+ pdftitle={有限8進ゲームにおけるニム値の対数増大と勝敗列の非周期性},
+ pdfkeywords={8進ゲーム, ニム列, 最終周期性}]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\xor}{\mathbin{\oplus}}
+\DeclareMathOperator{\mex}{mex}
+\newcommand{\D}{\Delta}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\gameA}{\ensuremath{\mathcal G_{286}}}
+\newcommand{\gameB}{\ensuremath{\mathcal G_{466}}}
+\allowdisplaybreaks[1]
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{6pt plus 2pt}
+\setlist[enumerate]{leftmargin=2.2em,label=\textup{(\roman*)},itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{1\zw}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.80}
+\raggedbottom
+
+\title{有限8進ゲームにおけるニム値の対数増大と\\勝敗列の非周期性}
+\author{横内佑哉}
+\date{\small 著者確認中・未査読\\[3pt]\footnotesize\textcopyright\ 2026 横内佑哉\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+有限8進ゲームのニム列がある周期列と無限に多くの項で異なるとき，その違いはどこまでまばらになり得るか。パスを認めない正規プレイの下で，最初の \(N\) 項には少なくとも \(\log_\varphi N-O(1)\) 個の不一致があることを示す。ここで \(\varphi\) は黄金比である。不一致の個数が対数のオーダーとなるゲームの族を二つ構成し，下界のオーダーが最良であることを示す。分割を許す桁は各ゲームに二つしかない。いずれの族でも，大きさ \(N\) 以下の山のニム値の最大値は \(4\log_2 N+O(1)\) である。
+ニム値 \(z\) の有限不偏ゲームの局面を固定し，これに一山を加えたとき，勝敗列が最終周期的にならないのは，第一の族ではちょうど \(z\in\{0,1\}\)，第二の族ではちょうど \(z\in\{2,3\}\) のときである。第二の族で両方の分割規則を除くと，ニム値の最大値は \(5\) になり，一山の勝敗はどの大きさでも変わらない。どちらか一方だけを除くと，勝敗が逆転する山がある。
+\end{abstract}
+
+\noindent\textbf{キーワード}\quad 8進ゲーム，ニム列，最終周期性\qquad
+\textbf{MSC 2020}\quad 91A46
+
+\section{序論}\label{sec:intro}
+本稿で扱うゲーム \gameB では，石を \(199\) 個または \(203\) 個取ったときに残りを二山に分けられる。大きさ \(862\) の山は後手勝ちである。二つの分割規則のうち，どちらか一方を禁じると先手勝ちになり，両方を禁じると再び後手勝ちになる。実は，両方を禁じても一山の勝敗は\emph{すべての大きさで}元のままである。ニム値の最大値を比べると，分割を禁じたゲームでは \(5\) だが，元のゲームではニム値に上限がない。
+
+Guy~\cite[問題2]{guy} は，有限8進ゲームのニム列は常に最終周期的かと問うた（Nowakowski~\cite[問題A2(2)]{now} も参照）。Horrocks と Nowakowski~\cite[p.~2]{hn} は，少なくとも有界ではないかと問うた。本稿の二つの例はどちらの問いにも反例を与える。では，非有界なニム列はどれほど周期列に近づけるだろうか。二つの例では，大きさ \(N\) までに周期列と異なる箇所はそれぞれ \(6\log_2 N+O(1)\) 個，\(7\log_2 N+O(1)\) 個しかない。命題~\ref{prop:gap} で示すように，不一致が無限に続く限り，ニム列が有界でも少なくとも対数のオーダーの不一致が生じる。
+
+Flammenkamp~\cite{fl} は \(0.xyz\) の形の3桁のコードをすべて調べた。本稿の \gameA と \gameB は小数点以下がそれぞれ \(286\) 桁と \(466\) 桁で，この探索の範囲を外れる。短いコードのいくつかについては Gangolli と Plambeck~\cite{gp} がニム列の周期性を証明している。8進ゲームの一般論については文献~\cite{ww,siegel} を参照されたい。
+
+Guy--Smith の定理~\cite{gs} により，周期と開始点の候補が正しいかどうかは有限個の項から判定できる。Austin は，正整数 \(P,s\) を固定したとき，十分大きなすべての \(n\) で \(g(n+P)=g(n)+s\) となることはないと示した（\cite[p.~2]{hn}，\cite[定理3.75]{lom} 参照）。パスを許す変種ではこのような増大が起こり得る~\cite{hn}。16進ゲームでは，このような算術的周期性~\cite{hex} のほか，Grossman と Nowakowski~\cite{gn} のいう \emph{ruler regularity} も知られている。後者では2の冪が例外点の位置を決める。本稿の例では，例外点がひとまとまりになり，互いの間隔を保ったまま，その中心が2倍の位置に繰り返し現れる。本稿ではパスを認めない正規プレイを用い，一手で選んだ山から残せる山を高々二つとする。
+
+同時期の複数のプレプリントも Guy の問題を扱っている。Eggimann と Grigoruk~\cite[定理3.1]{eg} は，ニム値が高々 \(810\) でニム列が最終周期的でない例を報告している。その公式~\cite[式(5.2)]{eg} によれば，大きさが \(15360\) を超える山が負け局面となるのは，ちょうどその大きさが \(512\) の倍数のときである。Long~\cite[定理1.1，p.~9]{long} は，ニム列が有界で一山の勝敗列が共通の族において，ニム列の最終周期性が決定不能であることを示した。この族ではニム値 \(810\) の山を一つ固定して加えると，和の勝敗列の最終周期性によって元のニム列の最終周期性を区別できる。
+
+Gu~\cite[定理1.2]{gu} は，37本の等差数列上でニム値が線形に増大する例を構成した。この例では，どの局面を固定して一山を加えても，和の勝敗列は最終周期的である。Gu の構成と本稿の構成は，ニム和における上位ビットの相殺を利用する点で共通する。本稿の例では，初めの有限個を除けば，例外となる山の大きさは，一つの等比数列を有限通りに平行移動して得られる。このことから，ニム値の最大値が対数的に増大することが分かり，和の勝敗列が最終周期的でなくなる固定局面も完全に決定できる。
+
+\subsection{記法と主結果}\label{sec:main}
+一つの山から石を \(h\) 個取り，空でない山をちょうど \(j\) 個残す手が許されるような正整数 \(h\) の集合を \(D_j\) とする（\(0\le j\le2\)）。各 \(D_j\) は有限とし，二山を残す場合には，等分を含め，どのように分けてもよい。8進コード \(0.d_1d_2\cdots\) の第 \(h\) 桁は \(d_h=\sum_{j=0}^2 2^j[h\in D_j]\) で与えられる。ここで角括弧は，その中の条件が成り立つときに1，それ以外のときに0を表す。合法手のない側を負けとする正規プレイを用いる。
+
+大きさ \(n\) の山のニム値を \(g(n)\) とし，先手の負けを示す指示関数（一山の勝敗）を \(p(n)=[g(n)=0]\) で表す。ビットごとの排他的論理和（ニム和）を \(\xor\)，集合に含まれない最小の非負整数を \(\mex\) と書く。Sprague--Grundy の漸化式より，\(g(0)=0\) であり，\(n>0\) のとき
+\begin{equation}\label{eq:rule}
+\begin{aligned}
+g(n)=\mex\big(&\{0:n\in D_0\}\cup\{g(n-h):h\in D_1,\ h<n\}\\
+ &{}\cup\{g(a)\xor g(b):a,b\ge1,\ n-a-b\in D_2\}\big)
+\end{aligned}
+\end{equation}
+である。
+列 \(u\) に対して整数 \(P\ge1\)，\(T\ge0\) が存在し，すべての \(n\ge T\) で \(u(n+P)=u(n)\) が成り立つとき，\(u\) は\emph{最終周期的}であるという。このような \(T\) の最小値を周期の\emph{開始点}と呼ぶ。
+
+次の規則で \(\gameA\) を定める。
+\begin{equation}\label{eq:rulesA}
+\begin{aligned}
+D_0&=\{1,8,9,10,11,12,16,28,32,42,128,132,276,282,286\},\\
+D_1&=\{1,11,13,20,21,60\},\qquad D_2=\{107,115\}.
+\end{aligned}
+\end{equation}
+また，次の規則で \(\gameB\) を定める。
+\begin{equation}\label{eq:rulesB}
+\begin{aligned}
+D_0&=\{1,2,3,6,7,10,16,24,26,34,38,42,68,194,198,202,460,462,466\},\\
+D_1&=\{1,7,13,32,33,45,96\},\qquad D_2=\{199,203\}.
+\end{aligned}
+\end{equation}
+添字は最後の非零桁の位置を表す。非零桁はそれぞれ21個と26個である（\ref{app:digits}）。
+
+\begin{theorem}\label{thm:main}
+\(\gameA,\gameB\) はともに \(\max_{0\le n\le N}g(n)=4\log_2 N+O(1)\) を満たす。
+\begin{enumerate}
+\item \(\gameA\) の勝敗列 \(p\) は最終周期的でない。ある周期40の列と \(p\) とが異なる位置は，\(N\) 以下に \(3\log_2 N+O(1)\) 個ある。
+\item \(\gameB\) の勝敗列 \(p\) は開始点467から最小周期64で繰り返す。\(D_2=\varnothing\) としても \(p\) は変わらず，このとき \(\max g=5\) となる。一方，\(D_2\) をいずれか一元のみに制限すると，どちらの場合にも負け局面であった大きさ \(862\) の山は勝ち局面に変わる。
+\item 有限不偏ゲームの局面を一つ固定し，そのニム値を \(z\) とする。この局面に一山を加えたときの勝敗列が最終周期的でないための必要十分条件は，\(\gameA\) では \(z\in\{0,1\}\)，\(\gameB\) では \(z\in\{2,3\}\) である。
+\end{enumerate}
+\end{theorem}
+
+各コードを無限族に拡張し，そのニム列を明示する（定理~\ref{thm:formula}）。二山のニム値が下位2ビットを除いて一致すれば，ニム和は4未満となる。一方，分割を表す漸化式では，二山の大きさは和の形で現れる。このため，例外点は互いの間隔を保ったまま，中心の位置が倍になるごとに繰り返し現れ得る。各族のニム列を後に定める周期列と比較し，両列の異なる位置を不一致点と呼ぶ。\(N\) 以下の不一致点は，第一の族では \(6\log_2 N+O(1)\) 個，第二の族では \(7\log_2 N+O(1)\) 個である。命題~\ref{prop:gap} では，一般の有限8進ゲームについて，不一致点が無限にあればその個数は少なくとも対数のオーダーで増えることを示す。
+
+\subsection{最終周期性と有界性}\label{sec:profiles}
+\(g\) が最終周期的ならば，\(g\) は有界で，\(p\) も最終周期的である。表~\ref{tab:profiles} に，この二つの含意と矛盾しない五通りの組合せをすべて挙げ，それぞれの例を示す。\(g\) が非有界な二例は定理~\ref{thm:main} から得られる。\(g\) が有界で最終周期的でない二例には別稿~\cite[定理1]{one} の構成を用いる。
+\begin{table}[htb]
+\centering\small
+\caption{ニム列 \(g\) と勝敗列 \(p\) の最終周期性および \(g\) の有界性。}
+\label{tab:profiles}
+\begin{tabular}{@{}cccll@{}}
+\toprule
+\(g\) が最終周期的 & \(g\) が有界 & \(p\) が最終周期的 & ゲーム & 根拠\\\midrule
+はい & はい & はい & \(0.3\) & \(g(n)=n\bmod 2\)\\
+いいえ & はい & はい & \(H_0\) & \cite[定理1]{one}\\
+いいえ & はい & いいえ & \(H_2\) & \cite[定理1]{one}\\
+いいえ & いいえ & はい & \gameB & 定理~\ref{thm:main}(ii)\\
+いいえ & いいえ & いいえ & \gameA & 定理~\ref{thm:main}(i)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+別稿~\cite[定理1]{one} を適用するにあたり，ニム列が最終周期的となる添字の集合を空集合，有界となる添字の集合を偶数全体，勝敗列が最終周期的となる添字の集合を \(x\bmod4<2\) を満たす \(x\) 全体と指定する。同定理により，分割を許す桁を含まない共通の接頭辞 \(U_*\) と，分割を許す桁の位置を与えるアフィン関数 \(r\) が得られ，\(r(x)>|U_*|\) である。したがってコードは \(H_x=0.U_*\,0^{r(x)-|U_*|-1}4\) と書ける。\(x=0,2\) とすれば表の第2，3行の例を得る。定理~\ref{thm:main} と定理~\ref{thm:formula} の証明ではこれらの例を用いない。
+
+\section{二つの無限族のニム列}\label{sec:games}
+\(\gameA\) では \(\sigma\in40\Z_{\ge0}\)，\(\gameB\) では \(\sigma\in64\Z_{\ge0}\) とする。\(D_2\) の両方の元と \(D_0\) の大きい方から3個の元に \(\sigma\) を加え，ほかは変えない。得られるゲームに対しても記号 \(D_j,g,p\) を用いる。式~\eqref{eq:rulesA}，\eqref{eq:rulesB} は \(\sigma=0\) に対応する。
+
+\(d=\min D_2\)，\(\D=D_2-d\) とおき，山の大きさ \(n\) の代わりに座標 \(m=n+d\) を用いる。すると分割は \(m=x+y+\delta\)，\(x,y\ge d+1\)，\(\delta\in\D\) という表示に対応する。\(s\in\Z\) に対して \(s-d=Rq+r\)，\(1\le r\le R\) と書き，ニム列の背景となる周期列 \(B\) を次式で定める。
+\begin{equation}\label{eq:base}
+ B(s)=\big([r\text{ は奇数}]+2[r\in E]\big)\xor 2(q\bmod2).
+\end{equation}
+パラメータを以下のように取る。集合 \(A,U_0,U_1\) は座標 \(m\) で表し，末尾の2行は \(t\mapsto f_t\) の対応を表す。
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+&\(\gameA\)&\(\gameB\)\\\midrule
+\(d-\sigma,\D\)&\(107,\{0,8\}\)&\(199,\{0,4\}\)\\
+\(R,\ C-2\sigma\)&\(20,\ 400\)&\(32,\ 672\)\\
+\(E\)&\(10,16\)&\(16,24,26\)\\
+\(A-\sigma\)&\(115,119\)&\(201,205,209\)\\
+\(U_0-\sigma\)&\(135,139,149,175,179\)&\(233,237,241,267,297,301,305\)\\
+\(U_1-\sigma\)&\(235,239\)&\(393,397,401\)\\
+\(V\)&\(-17,-12,-11,-8,-7,-4\)&\(-13,-12,-11,-8,-7,-4,0\)\\
+\(f_t,\ t\in V\)&\(0,0,1,0,1,1\)&\(0,1,0,0,1,1,2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+このとき \(B(s)\equiv s-d\pmod2\)，\(B(s+R)=B(s)\xor2\) が成り立つ。\(U=U_0\cup U_1\) とし，\(u\in U_i\) に対して \(\lambda(u)=i\) と定める。さらに
+\[
+   X_1=U,\qquad C_k=2^{k-2}C,\qquad X_k=C_k+V\quad(k\ge2)
+\]
+とおく。
+\begin{theorem}\label{thm:formula}
+いずれの族でも，\(\sigma\) を上の条件を満たす任意の値とする。すべての \(n\ge1\) に対し，\(m=n+d\) とおけば
+\begin{equation}\label{eq:formula}
+ g(n)=
+ \begin{cases}
+  2&m\in A,\\
+  4+\lambda(m)&m\in U,\\
+  4k+f_t&m=C_k+t,\quad k\ge2,\ t\in V,\\
+  B(m)&\text{それ以外}
+ \end{cases}
+\end{equation}
+が成り立つ。
+\end{theorem}
+
+\section{定理~\ref{thm:formula} の証明}\label{sec:proof}
+\(I_j=\{4j,4j+1,4j+2,4j+3\}\) とおく。式~\eqref{eq:formula} の右辺は \(X_j\) 上で \(I_j\) に，どの \(X_j\) にも属さない点では \(I_0\) に入る。
+\begin{equation}\label{eq:blocks}
+ x\in I_i,\ y\in I_j\quad\Longrightarrow\quad x\xor y\in I_{i\xor j}
+\end{equation}
+より，分割後の二山のニム和が \(I_0\) に入ることと，両者のニム値が同じブロック \(I_j\) に属することとは同値である。大きさ \(n\) の山から一手で移れる局面のニム値の集合，すなわち式~\eqref{eq:rule} で \(\mex\) をとる集合を \(S(n)\) とする。
+
+\subsection{一手で得られる4未満の値}
+\(n\) に関する帰納法で示す。第一の族では \(L=132+\sigma\)，第二の族では \(L=225+\sigma\) とする。まず \(n\le L\) の場合を考える。分割を禁じた場合に式~\eqref{eq:formula} が成り立つことは\ref{app:prefix} で示す。分割後の各山の大きさは高々 \(L-d-1\)，すなわち順に24，25である。これは，ニム値が初めて4以上となる山の大きさ（順に28，34）より小さい。したがって各山のニム値は \(I_0\) に属し，その山の大きさと偶奇が一致する。
+
+この二山のニム和は4未満なので，式~\eqref{eq:formula} の右辺が \(I_0\) に属さなければ，その値とは一致しない。右辺が \(I_0\) に属する場合には，その値は \(n\) と偶奇が一致するが，\(D_2\) の元はすべて奇数なので，ニム和は \(n\) と偶奇が異なる。よって，分割を許しても \(\mex\) は変わらない。
+
+\(n>L\) とし，より小さい山で式~\eqref{eq:formula} が成り立つと仮定する。まず次を示す。
+\begin{equation}\label{eq:low}
+  S(n)\cap I_0=
+  \begin{cases}
+    I_0 & m\in\bigcup_{k\ge2}X_k,\\
+   I_0\setminus\{B(m)\} & \text{それ以外}.
+  \end{cases}
+\end{equation}
+一山を残す手では \(A\) に到達できない。奇数個の石を取ると背景値の偶奇が変わり，偶数個，すなわち \(R\) 個または \(3R\) 個を取ると背景値は \(B(m)\xor2\) となる。したがって一山を残す手では \(B(m)\) は得られない。一方，\(m-R,m-3R\) の少なくとも一方ではニム値が背景値に一致する。実際，これらの手で到達し得る \(X_1\) の山の大きさは，第一の族では \(128,132\)，第二の族では \(194,198,202\) に限られる。\(k\ge2\) では \(X_k\) の直径は13であり，隣り合う集合 \(X_j\) の間の距離はそれぞれ少なくとも144，258である。よって，距離 \(2R\) だけ離れた二つの遷移先がともに例外集合に属することはない。
+
+下表の各 \(\ell\) と各 \(h\in D_2\) に対し \((n-\ell,\ell-h)\) への分割は合法である。表中の値の対は \(h\) の昇順に並べた。
+\[
+\begin{array}{c|cc|cc}
+&\ell_1-\sigma&\ell_2-\sigma&(g(\ell_1-h))_{h\in D_2}&(g(\ell_2-h))_{h\in D_2}\\\hline
+\gameA&117&119&(2,0)&(2,0)\\
+\gameB&215&225&(2,0)&(2,0)
+\end{array}
+\]
+\(\ell_2-\ell_1\) は順に2，10であり，\(U,V\) のいずれにもこの差をもつ二点はない。したがって少なくとも一方の \(\ell\) について \(g(n-\ell)\in I_0\) である。この \(\ell\) を用いた二通りの分割で，\(I_0\) のうち \(n\) と偶奇の異なる二つの値がともに得られる。
+
+残るのは \(B(m)\in S(n)\) の判定である。二山の値がともに \(I_0\) に入る分割では偶奇が合わない。したがって式~\eqref{eq:blocks} により，候補は全除去か，同じ \(X_j\) に属する二点への分割に限られる。全除去と \(X_1\) 内の二点について \(B(m)\) を与える \(m-C\) は次の通りである。
+\begin{equation}\label{eq:first}
+\begin{array}{c|c|l}
+&\text{全除去}&U\text{ 内の二点}\\\hline
+\gameA&-17,-11,-7&-12,-8,-4\\
+\gameB&-13,-11,-7&-12,-8,-4,0
+\end{array}
+\end{equation}
+実際，\(U\) の元はすべて奇数なので \(B(u+v+\delta)\) は奇数であり，値4と5の組だけが寄与する。一致する組について \(u+v+\delta-2\sigma\) を列挙すると，それぞれ \(149+\{239,243,247\}\)，\(267+\{393,397,401,405\}\) となる。
+
+\(j\ge2\) では \(i,i'\in V\) に対し \(s=i+i'+\delta\) とおく。座標 \(C_{j+1}+s\) からの分割で得られる値は \(z=f_i\xor f_{i'}\) である。\(2R\mid C_{j+1}\) より，背景値との一致条件は \(B(s)=z\) となる。必要な偶奇条件を満たす和と，そのうち背景値と一致するものを示す。
+\begin{center}\small
+\begin{tabular}{@{}crll@{}}
+\toprule
+&\(z\)&\(s\equiv1-z\pmod 2\)&\(B(s)=z\)\\
+\midrule
+\(\gameA\)&0&\(-29,-25,-21,-17,-15,-11,-7,-3\)&\(-17,-11,-7\)\\
+&1&\(-28,-24,-20,-16,-12,-8,-4\)&\(-12,-8,-4\)\\\midrule
+\(\gameB\)&0&\(-21,-19,-17,-15,-11,-7\)&\(\varnothing\)\\
+&1&\(-20,-18,-16,-14,-12,-8\)&\(\varnothing\)\\
+&2&\(-13,-11,-9,-7\)&\(-13,-11,-7\)\\
+&3&\(-12,-8,-4,0\)&\(-12,-8,-4,0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+いずれの族でも，式~\eqref{eq:first} の該当行の和集合と，上表の右端の列における該当部分の和集合は，ともに \(V\) に等しい。これで式~\eqref{eq:low} が示された。特に，\(m\) がどの \(X_k\) にも属さない場合に式~\eqref{eq:formula} が従う。
+
+\subsection{例外点から一手で得られる値}
+\(m=C_k+t\)，\(k\ge2\)，\(t\in V\) とする。次の二式を示す。
+\begin{align}
+ \bigcup_{0\le j<k}I_j&\subseteq S(n),\label{eq:earlier}\\
+ S(n)\cap I_k&=4k+L_t,\qquad L_t=\{f_{t-h}:h\in D_1,\ t-h\in V\}.\label{eq:local}
+\end{align}
+式~\eqref{eq:earlier} を示すには，残る \(1\le j<k\) について \(I_j\subseteq S(n)\) を示せばよい。次の二つの等式を用いて，\(X_j\) の一点と背景値をとる一点とを組にする。
+\begin{align}
+ \{\lambda(u)\xor B(y):u\in U,\ \delta\in\D,\ y=C+t-u-\delta\notin U\}&=I_0,\label{eq:aux}\\
+ \{f_i\xor B(y):i\in V,\ \delta\in\D,\ y=t-i-\delta\notin V\}&=I_0.\label{eq:old}
+\end{align}
+表~\ref{tab:cover} に \(I_0\) の各元を与える組を示す。数値 \(x\) は，式~\eqref{eq:aux} では \(u=\sigma+x\)，式~\eqref{eq:old} では \(i=x\) を表す。星印のない欄では \(\delta=0\)，星印のある欄では \(\delta=\max\D\) とする。
+
+\begin{table}[htb]
+\centering\small
+\caption{式~\eqref{eq:aux}，\eqref{eq:old} の各値を与える組と式~\eqref{eq:local} の集合 \(L_t\)。}
+\label{tab:cover}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}crrrrrrrrrc@{}}
+\toprule
+&&\multicolumn{4}{c}{\(u-\sigma\) \eqref{eq:aux}}&\multicolumn{4}{c}{\(i\) \eqref{eq:old}}&\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+&\(t\)&0&1&2&3&0&1&2&3&\(L_t\)\\\midrule
+\(\gameA\)&$-17$&$235$&$135^*$&$235^*$&$135$&$-12$&$-17$&$-12^*$&$-4$&$\varnothing$\\
+&$-12$&$135^*$&$235$&$135$&$235^*$&$-17$&$-12$&$-17^*$&$-7^*$&$\varnothing$\\
+&$-11$&$235$&$135^*$&$235^*$&$135$&$-12$&$-17$&$-8$&$-4^*$&$\{0\}$\\
+&$-8$&$135$&$239$&$135^*$&$235$&$-17^*$&$-12$&$-17$&$-11$&$\varnothing$\\
+&$-7$&$235$&$139^*$&$239^*$&$135$&$-12$&$-17^*$&$-12^*$&$-17$&$\{0\}$\\
+&$-4$&$139$&$235$&$135$&$239$&$-17^*$&$-12^*$&$-17$&$-12$&$\{0\}$\\\midrule
+\(\gameB\)&$-13$&$393$&$237$&$397$&$233$&$-8^*$&$-12$&$-8$&$-11$&$\varnothing$\\
+&$-12$&$237$&$401^*$&$233$&$397$&$-13$&$-7^*$&$-13^*$&$-7$&$\{0\}$\\
+&$-11$&$393$&$241$&$401$&$233$&$0^*$&$-12$&$-8$&$-13$&$\{1\}$\\
+&$-8$&$241$&$393$&$233$&$401$&$-13^*$&$-7$&$-13$&$-7^*$&$\varnothing$\\
+&$-7$&$393$&$267$&$401^*$&$233$&$-8$&$-12^*$&$-8^*$&$-13$&$\{0\}$\\
+&$-4$&$241^*$&$393$&$233$&$401^*$&$-13$&$-7^*$&$-11$&$-8$&$\{0\}$\\
+&$0$&$233$&$397$&$237$&$393$&$-13$&$-8$&$-4$&$-7$&$\{0,1\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\(j=1\) の場合，分割後の二山の座標は \(u\) と \(y+C_k-C\) である。\(k=2\) のとき，\(y-\sigma\) は順に \([136,261]\)，\([254,439]\) に属するので，\(\max A<y<\min X_2\) である。なお，条件 \(y\notin U\) は式~\eqref{eq:aux} の構成条件に含まれている。\(k\ge3\) では平行移動後の区間は \(X_{k-1}\) と \(X_k\) の間に収まり，いずれとも交わらない。
+
+\(2\le j<k\) の場合，二山の座標は \(C_j+i\) と \(C_k-C_j+y\) であり，\(|y|\le21\) である。\(j=k-1\) ならば \(C_k-C_j=C_j\) だが，\(y\notin V\) である。\(j<k-1\) ならば \(C_k-C_j\) は \(C_{k-1}\) と \(C_k\) の間にあり，両端からの距離は少なくとも \(C\) である。したがっていずれも第二の座標は合法で，背景値をとる。
+
+\(j,k\) を固定すれば，\(y\) の移動量は一定で，\(R\) の倍数である。したがって移動によって四つの値は一律に0または2とのニム和に置き換わり，\(I_0\) の元が並べ替わるだけである。第一の座標に対応するニム値の上位ビットを復元すれば \(I_j\) のすべての元が得られ，式~\eqref{eq:earlier} が従う。
+
+次に式~\eqref{eq:local} を示す。分割後の一山の座標が \(X_k\) に属すると，もう一山の座標は高々 \(13<d+1\) となり，分割の条件に反する。また，二山の座標が互いに異なる \(X_j\)（\(j<k\)）に属することもない。実際，\(k=2\) ではそのような集合は一つしかない。\(k\ge3\) では \(c=C_{k-1}\) とおくと，二つの座標の和に \(\delta\) を加えた値は次式の左辺以下である。
+\[
+ c+\max\{\max U,c/2\}+8<2c-17\le m .
+\]
+厳密不等号は \(c=C\) で成立し，\(c\) が増加しても保たれる。式~\eqref{eq:blocks} により分割で \(I_k\) の値は得られず，\(X_k\) 内で一山を残す手がちょうど \(4k+L_t\) を与える。表~\ref{tab:cover} の最終列より \(\mex L_t=f_t\) である。これと式~\eqref{eq:earlier} から \(g(n)=4k+f_t\) を得て，帰納法が完了する。\hfill\(\square\)
+
+\section{勝敗列と分割規則の制限}\label{sec:outcomes}
+\(b(n)=B(n+d)\) とおく。\(\sigma\) を固定すると，山の大きさ \(N\) 以下（すなわち座標区間 \([d+1,N+d]\)）に全体が含まれる \(X_k\) は \(\log_2 N+O(1)\) 個あり，一部のみが含まれるものは高々一つである。よって定理~\ref{thm:formula} より
+\[
+ \max_{0\le n\le N}g(n)=4\log_2N+O(1),\qquad
+ \#\{1\le n\le N:g(n)\ne b(n)\}=|V|\log_2N+O(1)
+\]
+が成り立つ。
+式~\eqref{eq:formula} より，正の不一致点 \(n\) では \(g(n)\ge2\) である。したがって \(b\) の零点が消えることはあっても，新たな零点が生じることはない。不一致点で勝敗が変わるのは，ちょうど \(b(n)=0\) のときである（図~\ref{fig:contrast}）。
+
+第一の族ではすべての \(k\ge2\) について \(40\mid C_k\) である。正の位置で消える零点は \(8,12,42,128,132\) および
+\begin{equation}\label{eq:zerosA}
+ C_k-d+t,\qquad k\ge2,\quad t\in\{-17,-11,-7\}
+\end{equation}
+である。これらの零点の集合は無限で密度0であるから，最終周期的でない。二つの最終周期的な集合の対称差は最終周期的であるから，\(p\) も最終周期的でない。
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.25cm,y=.332cm,>=Stealth,font=\scriptsize]
+\foreach \off/\lab/\vals in {
+0/{\(\gameA\)}/{-17/0/12,-12/1/12,-11/0/13,-8/1/12,-7/0/13,-4/1/13},
+32/{\(\gameB\)}/{-13/2/12,-12/3/13,-11/2/12,-8/3/12,-7/2/13,-4/3/13,0/3/14}}{
+ \begin{scope}[shift={(\off,0)}]
+ \foreach \y/\v in {0/0,1/1,2/2,3/3,5/12,6/13,7/14}{
+    \draw[black!17] (-18.5,\y) -- (9,\y);
+    \node[left,inner sep=2pt] at (-18.5,\y) {\(\v\)};
+ }
+ \draw[->] (-18.5,-.02) -- (9.5,0) node[right,inner sep=1pt] {\(t\)};
+ \draw (-18.5,0) -- (-18.5,3.72) -- (-18.15,3.92) -- (-18.85,4.08) -- (-18.5,4.28) -- (-18.5,7.33);
+ \foreach \x in {-15,-10,-5,0,5}{
+    \draw (\x,-.09) -- (\x,-.30) node[below,inner sep=1pt] {\(\x\)};
+ }
+ \foreach \x/\low/\high in \vals {
+    \draw[black!65,densely dotted] (\x,\low) -- (\x,{\high-7});
+    \draw[fill=white] (\x,\low) circle (1.65pt);
+    \fill (\x,{\high-7}) circle (1.65pt);
+ }
+ \node[fill=white,inner sep=1pt] at (-5,8.15) {\lab};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{\(X_3\) における \(B(C_3+t)\)（白丸）と \(12+f_t\)（黒丸）。第一の族では背景列の0が三つ消え，第二の族では消えない。}
+\label{fig:contrast}
+\end{figure}
+
+第二の族では \(C_2\equiv32\pmod{64}\) であり，\(k\ge3\) では \(64\mid C_k\) となる。したがって \(k=2\) の場合と \(k\ge3\) の場合を比べると，\(B(C_k+t)\) は \(t=-13,-11,-7\) で0から2に，\(V\) の他の点で1から3に変わる。\(T=\sigma+\{460,462,466\}\) とおけば，正の位置で消える零点の全体は
+\begin{equation}\label{eq:zerosB}
+ \{2,6,10,68,194,198,202\}\cup T
+\end{equation}
+である。64の真の約数はすべて32を割り切るが，\(b(32)=0,\ b(64)=2\) であるから，指示列 \([b(n)=0]\) の最小周期は64である。\(p\) がある位置以降で周期 \(P\) をもてば，比較する二点を64の倍数だけ十分先に移すことにより，\(P\) はこの指示列の周期にもなる。最後に消える零点が \(466+\sigma\) なので，\(p\) の周期の開始点は \(467+\sigma\) である。
+
+\subsection{固定局面との和}
+ニム値が \(z\) の有限不偏ゲームの局面を固定する。これに大きさ \(n\) の山を加えた局面が負けとなるのは，ちょうど \(g(n)=z\) のときである。\(z\ge4\) ならば，値 \(z\) が現れ得るのは座標 \(m\) が有限集合 \(X_{\lfloor z/4\rfloor}\) に属するときだけである。\(z<4\) ならば，有限個の初項を除いて，指示列 \([g(n)=z]\) は \([b(n)=z]\) の例外点での1を0に置き換えて得られる。\(k\ge3\) について \(B(C_k+t)\) を \(t\in V\) の昇順に並べると，それぞれ
+\[
+ (0,1,0,1,0,1),\qquad(2,3,2,3,2,3,3)
+\]
+となる。各族で，ここに現れる値 \(z\) については，1が0に変わる位置の集合は無限で密度0である。したがって，ちょうどこれらの \(z\) に対して和の勝敗列は最終周期的でない。
+
+一般に，ニム列とある周期列との不一致点が無限にあり，その密度が0ならば，ある固定局面との和の勝敗列は最終周期的でない。そうでなければ，周期列に現れる有限個の値 \(z\) のそれぞれについて \(\{n:g(n)=z\}\) が最終周期的となる。この集合と周期列が値 \(z\) をとる位置の集合との共通部分をとり，さらにすべての \(z\) について和集合をとると，両列の一致点の集合が最終周期的となって矛盾する。さらにニム列が非有界ならば，和の勝敗列が最終周期的でなくなるような固定局面のニム値は少なくとも二つある（\ref{app:levels}）。
+
+\subsection{第二の族の分割規則の制限}
+無限の除去集合について，Lomi\v{c}~\cite[定理4.4(a)]{lom} は勝敗列が周期的でもニム列が最終周期的でない例を与えた（Liang~\cite{liang} も参照）。第二の族では，二つの有限コードがすべての山の大きさで同じ勝敗を与える。
+分割をすべて禁じたときのニム列を \(\bar g\) とする。\ref{app:prefix} より
+\[
+ \bar g(n)=\begin{cases}
+ g(n)&n\le L,\\
+ 4&n\in T,\\
+ b(n)&\text{それ以外}
+ \end{cases}
+\]
+を得る。したがって \(\bar g\) の最大値は5であり，零点集合は \(g\) と一致する。一方，大きさ6の山を加えると両ゲームは区別できる。実際，\(k\ge3\)，\(n=C_k-d-13\) では \(\bar g(n)=\bar g(6)=2\) だが，\(g(n)=4k\ne2=g(6)\) である。
+
+\(\sigma=0\) の場合，分割を禁じたときのニム列の最終周期性は，大きさ626までの計算でも確かめられる。467からの96項と531からの96項は一致する。466を超えると全除去はなく，一山を残す手で取れる石は高々96個なので，以後の一致は帰納法で従う。また，分割規則を一つだけ残して直接計算すると，元のゲームと分割を禁じたゲームに共通の勝敗列から初めて外れるのは，除去数 \(199\) の分割だけを残した場合は大きさ \(706\)，除去数 \(203\) の分割だけを残した場合は大きさ \(862\) である。
+
+\(h\in\{199+\sigma,203+\sigma\}\) に対し，\(D_2\) を \(\{h\}\) に制限したときのニム列を \(g_h\) とする。\(y=h+262\) とおくとき，\(g_h(y)=5\) を示す。
+
+大きさ \(y\) 未満では，\(g_h\) と \(\bar g\) は \(T\) 上を除いて一致し，\(T\) 上ではともに4以上である。実際，\(L\) までは両者は一致する。\(L<n<y\) では分割後の二山の大きさの和が \(n-h<262\) なので，ニム値が4以上となる山の座標は \(U\) に限られる。式~\eqref{eq:first} によれば，\(U\) 内の二点への分割で \(b(n)\) が得られるとき，二山の大きさの和は最小でも \(68+194=262\) である。両方の値が \(I_0\) に入れば偶奇が合わず，一方のみが \(I_0\) に入ればニム和は4以上となる。帰納法の仮定より，一山を残す手で得られる \(I_0\) の元は変わらない。\(T\) では全除去により \(I_0\) の元がすべてそろい，ほかでは \(\mex\) は \(b(n)\) となる。
+
+大きさ \(y\) の山では，\(13\) 個および \(45\) 個を取り除く二つの手により \(0\) と \(2\) がいずれかの順で得られ，\(32\) 個を取り除く手により \(3\) が得られる。5未満の残りの値は次の二通りの分割で得られる。
+\[
+ g_h(68)\xor g_h(194)=4\xor5=1,\qquad
+ g_h(38)\xor g_h(224)=4\xor0=4 .
+\]
+分割で5を得るには，一方の山だけが4以上のニム値をもたなければならない。値が4の山の大きさは偶数なので，もう一山も大きさが偶数となり，その値は1にはならない。値が5の山の大きさは \(194,198,202\) であり，これと対になる山の大きさは順に \(68,64,60\)，その値は \(4,2,2\) である。一山を残す手で値が4以上の山に移れるのは，\(h=199+\sigma\) のときに大きさ \(460+\sigma\) の山を残す場合だけである。この山からは \((38,223)\) への分割で \(4\xor1=5\) が得られるので，この山自体の値は5ではない。したがって \(g_h(y)=5\) である。
+
+最後に，大きさ \(862+2\sigma\) の山の座標は \(X_2\) と \(X_3\) の間にあり，背景値は0である。一方，分割規則をどちらか一つに制限した場合には，次のように値5の二山へ分割できる。
+\[
+ 862+2\sigma=(199+\sigma)+202+(461+\sigma)
+             =(203+\sigma)+194+(465+\sigma).
+\]
+この分割でニム和が0となるので，どちらの場合も分割前の山は勝ち局面である。\(\sigma=0\) として定理~\ref{thm:main} を得る。
+
+\begin{corollary}\label{cor:shift}
+各族で上の条件を満たす \(\sigma\) を任意に固定する。定理~\ref{thm:main} は，\(467\) と \(862\) をそれぞれ \(467+\sigma\)，\(862+2\sigma\) に置き換えても成り立つ。また，同じ族で異なる二つの \(\sigma\) に対応するニム列は，どのように平行移動しても，ある位置以降で一致することはない。
+\end{corollary}
+\begin{proof}
+\(k\ge2\) に対し，ニム値が初めて \(I_k\) に入る山の大きさは \(C_k+\min V-d\) である。\(\sigma\) を \(\tau>0\) だけ増すと，この大きさは \((2^{k-1}-1)\tau\) だけ増加する。平行移動によってある位置以降で両列が一致すれば，十分大きい \(k\) に対してこれらの初出位置の差は一定となるはずであり，矛盾する。
+\end{proof}
+
+\section{周期列による近似と複数の山の和}\label{sec:consequences}
+\subsection{不一致点の個数の下界}
+第\ref{sec:outcomes}節で得た不一致点の個数の対数オーダーは最適である。次の命題では，石を取らずに山を分割する手（\(0\in D_2\)）も許す。
+\begin{proposition}\label{prop:gap}
+\(g\) を任意の有限8進ゲームのニム列，\(v\colon\Z\to\Z_{\ge0}\) を周期 \(P\) の列とする。\(M(N)=\#\{1\le n\le N:g(n)\ne v(n)\}\) が非有界ならば，
+\[
+ M(N)\ge\log_\varphi N-O(1),\qquad \varphi=(1+\sqrt5)/2
+\]
+が成り立つ。
+\end{proposition}
+\begin{proof}
+不一致点を \(e_1<e_2<\cdots\) とし，\(K=\max(\{0\}\cup D_0\cup D_1\cup D_2)\) とおく。各剰余 \(r\bmod P\) について
+\[
+ S_r=\{v(r-h):h\in D_1\}\cup
+ \{g(a)\xor v(r-h-a):h\in D_2,\ a\ge1\}
+\]
+と定める。
+\(S_r\) の元の表示を一つ固定し，第1の集合による表示なら \(\ell=h\)，第2の集合による表示なら \(\ell=h+a\) とおく。\(n\equiv r\pmod P\)，\(n>\ell\) のとき，\(n-\ell\) が不一致点でなければ，この表示に対応する手によってその値をもつ局面に遷移できる。
+
+\(v(r)\in S_r\) ならば，そのような各 \(n\) について \(n\) と \(n-\ell\) の少なくとも一方は不一致点であり，\(M(N)=\Omega(N)\) となる。ある \(0\le x<v(r)\) が \(S_r\) にないとする。この剰余の一致点 \(n>K\) では，値 \(x\) に移る手が必要である。その手で残る山の大きさはすべて不一致点でなければならない。一山でも一致点ならば \(x\in S_r\) となるためである。したがって \(n\) の候補を数えると
+\[
+ N/P-O(1)\le(1+|D_1|)M(N)+|D_2|M(N)^2
+\]
+となる。また，ある \(s\in\Z\) と \(h\in D_2\) に対して \(v(2s+h)=0\) ならば，等分する手によって値 \(0\) に遷移できるため，等差数列上に不一致点が生じる。いずれも命題より強い下界を与える。
+
+残る場合，各剰余 \(r\) と各 \(0\le x<v(r)\) について \(x\) の \(S_r\) における表示を一つ選ぶ。対応する有限個の \(\ell\) すべてより大きい \(L>K\) をとる。\(e_i>L\) とする。\(g(e_i)<v(e_i)\) ならば，\(g(e_i)\) に対して選んだ表示が実現できないため，直前の \(L\) 項に不一致点がある。\(g(e_i)>v(e_i)\) ならば，値 \(v(e_i)\) に移るには直前の \(K\) 項の不一致点に移るか，\(e_i\) より小さい相異なる二つの不一致点へ分割する必要がある。したがって
+\[
+ e_i\le\max\{e_{i-1}+L,\ e_{i-1}+e_{i-2}+K\}
+\]
+である。十分大きな \(i\) では第二項が最大となるので \(e_i+K\le(e_{i-1}+K)+(e_{i-2}+K)\) を得る。したがって \(e_i=O(\varphi^i)\) であり，\(N<e_{M(N)+1}\) より主張が従う。
+\end{proof}
+
+\subsection{ニム次元と正則性}
+両族のゲームは dos Santos と Silva~\cite[p.~2]{ds} の意味でニム次元が無限である。実際，任意の非負整数 \(z\) は高々二山の和の値として現れる。値が \(z\) より大きい山を選べば，\(\mex\) の定義により値 \(z\) をもつ高々二山の局面に移れるからである。これに対し，いずれの族でも値6をもつ一山は存在しない。
+
+Waldmann の書換えゲームに関する結果~\cite{wald} により，8進ゲームでニム列が最終周期的であることと，負け局面の言語が正則であることは同値である（Duch\^ene ら~\cite[定理3，18]{dmpr} 参照）。Liang~\cite[pp.~10, 14--15, 23，問題3.1]{dfa} の山を順に並べる直列一進符号化では，二山に限った正則性だけで十分である（Long~\cite[系6.3]{long} 参照）。正の大きさの山 \(n_1,\ldots,n_r\) を \(xo^{n_1}x\cdots o^{n_r}x\) と表し，不偏ゲームなので先頭の手番記号を省く。
+
+二山の勝敗を判定する決定性有限オートマトンが存在すると仮定する。\(xo^nx\) と \(xo^mx\) を読んだ後の状態が同じならば，\(o^nx\) を付け足して得られる \((n,n)\) と \((m,n)\) の勝敗は一致する。\((n,n)\) は負け局面なので，\(g(m)=g(n)\) となる。\(xo^n\) を読んだ後の状態は \(n\) に関して最終周期的であり，\(xo^nx\) についても同様である。よって \(g\) も最終周期的である。逆に \(g\) が最終周期的ならば，各山の値を有限状態で計算でき，値域も有限なのでニム和も有限状態で保持できる。したがって両族とも二山に限っても勝敗を判定する有限オートマトンは存在しないが，第二の族で一山に限れば存在する。
+
+\appendix
+\section{分割を禁じたときのニム列}\label{app:prefix}
+分割を禁じた場合のニム値を，第一の族では \(L\) まで，第二の族ではすべての山の大きさについて，\(n\) に関する帰納法で求める。\(n=Rq+r\)，\(1\le r\le R\) と書き，\(q\) を行番号，\(r\) を列番号とする。
+
+\heading{初期行} \(q=0\) では奇数位置の値はすべて1である。第一の族では \(1,9,11\) で全除去，\(13,17\) で \(11\) 個除去，ほかでは \(1\) 個除去により0に移れる。第二の族では \(1,3,7\) で全除去，\(11,25,27\) で \(7\) 個除去，\(17\) で \(13\) 個除去，ほかでは \(1\) 個除去でよい。偶数位置では \(1\) 個除去で1に移れるので，全除去が可能な位置でのみ値は2で，ほかは0である。
+
+\heading{\(q>0\) の偶数列} \(1\) 個除去と \(R+1\) 個除去で1と3がそろい，ほかの奇数個の除去でも奇数の値しか得られない。残る手は，同じ列の1行前または3行前に移る手と，全除去のうち可能なものに限られる。したがって各列には，第1行以降に全除去がない限り0と2が交互に現れる。第6行までの例外は次のとおりである。
+\[
+\begin{array}{c|c|c|rrrrrrr}
+r\ (\gameA)&r\ (\gameB)&n\in D_0\text{ となる }q&q=0&1&2&3&4&5&6\\\hline
+ 2&4&2&0&2&4&2&0&2&0\\
+ 8,12&2,6,10&0,1,6&2&4&0&4&0&2&5
+\end{array}
+\]
+これらの列では第6行を過ぎると背景値に戻る。第7行と第9行で第6行の値5に移れるときも，もう一方の偶数個の除去が使えるためである。第二の族で残る全除去の位置 \(T\) は行番号 \(14+\sigma/32\)（偶数）の第 \(12,14,18\) 列にある。いずれの位置でも二通りの偶数個の除去はともに2を与えるので，全除去によって \(\mex\) は0から4に変わる。以後，これらの列では二つの偶数個の除去の少なくとも一方が背景値を与える。
+
+\heading{\(q>0\) の奇数列} \(R\) 個の除去は \(1,3\) のうち目標値でない方を与え，\(3R\) 個の除去も可能なら同じ値を与える。奇数個の除去では1にも3にも移れない。第一の族では \(1,21\) 個の除去で0と2がそろうが，次のうち対象範囲に入る位置では代わりに表の組を使う。
+\[
+\begin{array}{c|ccc|l}
+ n&21&43&53&29,33,49,63,69,73,89,93,129,133,149,153\\\hline
+\text{除去数}&1,11&21,13&1,13&11,13
+\end{array}
+\]
+第二の族では \(33\) で \(1,7\)，\(35,39\) で \(7,33\)，\(43\) で \(13,33\)，\(37,41,45\) で \(1,33\) の除去を用いる。奇数 \(n>45\) では，\((1,33)\) と \((13,45)\) の各組につき，二つの遷移先がともに背景値をとれば0と2がそろう。両方が失敗するには \(((A\cup U)-d)\cup T\) の元で差が \(12,20,44\) のいずれかとなるものが必要だが，第\ref{sec:games}節の一覧と \(T\) までの距離からそのような対はない。
+
+\section{8進コード}\label{app:digits}
+式~\eqref{eq:rulesA}，\eqref{eq:rulesB} のコードを全桁示す。空白と改行は区切りであり，桁に数えない。
+\begin{samepage}
+\heading{\gameA\ （286桁）}
+{\small
+\begin{verbatim}
+0.3000000111 3120010002 2000000100 0100000000 0100000000 0000000002
+  0000000000 0000000000 0000000000 0000000000 0000004000 0000400000
+  0000000100 0100000000 0000000000 0000000000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000000000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000010000 010001
+\end{verbatim}
+}
+\end{samepage}
+\begin{samepage}
+\heading{\gameB\ （466桁）}
+{\small
+\begin{verbatim}
+0.3110013001 0020010000 0001010000 0221000100 0100200000 0000000000
+  0000000100 0000000000 0000000000 0000020000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000000000 0000000000 0000000000
+  0000000000 0001000140 0140000000 0000000000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000000000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000000000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000000000 0000000000 0000000000
+  0000000000 0000000000 0000000000 0000000001 010001
+\end{verbatim}
+}
+\end{samepage}
+
+\section{二つの非周期的なレベル集合}\label{app:levels}
+各手で少なくとも1個の石を取る有限8進ゲームを，パスを認めない正規プレイの下で考え，そのニム列を \(g\) とする。大きさ \(m\) の山を固定すると，大きさ \(n\) の山との和が負け局面となるのは，ちょうど \(g(n)=g(m)\) のときである。そこで
+\[
+ \mathcal E=\{z\in\Z_{\ge0} : ([g(n)=z])_{n\ge0}\text{ が最終周期的でない}\}
+\]
+とおく。Gu の構成~\cite{gu} が示すように，\(g\) が非有界であるだけでは \(\mathcal E\ne\varnothing\) とは限らない。
+
+\begin{theorem}
+\(g\) は非有界で，ある固定した周期列 \(b\) と一致する区間がいくらでも長くとれるとする。このとき，\(b\) のとる相異なる二つの値 \(a,c\) が存在し，\(g\) は \(b^{-1}(a)\) 上でも \(b^{-1}(c)\) 上でも非有界である。さらに \(a,c\) はともに \(\mathcal E\) に属し，それぞれ正の大きさの山のニム値として現れる。
+\end{theorem}
+
+\begin{proof}
+\(b\) の周期を \(P\) とする。2の冪 \(Q\) に対し，\(g(n)>Q\) を満たす最小の \(n\) をとる。\(\mex\) の定義より，ニム値が \(Q\) の局面に移る手がある。\(Q>0\) なので，この手は全除去ではない。分割する手ならば，分割後の二山のニム値は \(n\) の最小性からともに \(Q\) 以下であり，ニム和は \(Q\) である。\(Q\) 未満の二数のニム和は \(Q\) 未満なので，一方の値は \(Q\)，他方の値は0でなければならない。したがって，一山を残す場合にも分割する場合にも，\(g(x)=Q\) となる大きさ \(x<n\) の山が残る。しかも，任意の \(t\ge0\) に対し，大きさ \(n+t\) の山から値 \(g(x+t)\) の局面に移れる。分割する場合には，値0の山の大きさを変えなければよい。
+
+\(g\) と \(b\) が一致する長さ \(n+P+1\) の区間をとる。この区間に含まれる最初の \(P\) の倍数を \(t\) とすれば，\(x+t,n+t\) はともに区間内にある。一手で移る前後の局面のニム値は異なるので
+\[
+ b(x)=g(x+t)\ne g(n+t)=b(n)
+\]
+を得る。\(b\) の値は有限種類しかないから，いくらでも大きな \(Q\) に対して同じ順序対 \((b(x),b(n))=(a,c)\) が現れる。\(g(x)=Q\)，\(g(n)>Q\) なので，\(g\) は \(b^{-1}(a)\)，\(b^{-1}(c)\) のいずれの上でも非有界である。
+
+\(a,c\) の一方を \(z\) とする。指示列 \([g(n)=z]\) と \([b(n)=z]\) は無限個の位置で異なる。一方，初めの有限個の項を除いても一致区間は除いた項数だけしか短くならないので，どの位置より先でも \(g\) と \(b\) の一致区間をいくらでも長くとれる。もし前者の指示列が最終周期的ならば，周期の開始点以降で両指示列が共通の周期の長さだけ一致する区間をとれば，そこから先では両指示列が一致することになり，矛盾する。よって \(z\in\mathcal E\) である。また，正の位置で十分長い一致区間をとれば，\(b\) のとる値はすべてその区間に現れるから，\(z\) は正の大きさの山のニム値として現れる。
+\end{proof}
+
+\heading{密度と下界の達成}
+\(g\) は非有界で，周期 \(P\) の列 \(b\) との不一致点の密度が0であるとする。このとき一致区間はいくらでも長くとれる。そうでなければ，ある固定長のどの区間にも不一致点が含まれるためである。指示列 \([g(m)\in\mathcal E]\) と \([b(m)\in\mathcal E]\) は不一致点以外で等しいから，上の定理より
+\[
+ \lim_{N\to\infty}\frac{\#\{1\le m\le N:g(m)\in \mathcal E\}}{N}
+ = \frac{\#\{1\le r\le P:b(r)\in \mathcal E\}}{P}\ge\frac{2}{P}.
+\]
+下界 \(|\mathcal E|\ge2\) は達成される。定理~\ref{thm:formula} の二つの族では，それぞれ \(\mathcal E=\{0,1\}\)，\(\mathcal E=\{2,3\}\) である。背景列を半周期ずらすと下から2番目のビットが反転するため，1周期のちょうど半数の位置で背景値が \(\mathcal E\) に属する。有限個の初項を除けば，例外点の各集合 \(X_k\) でこのような位置がそれぞれ6個，7個失われる。中心 \(C_k\) は毎回2倍になるから，\(N\) 以下で \(g(m)\in\mathcal E\) となる正整数 \(m\) の個数は，それぞれ \(N/2-6\log_2 N+O(1)\)，\(N/2-7\log_2 N+O(1)\) である。
+
+\section*{形式検証}
+Lean 4.36.0 を用いて，両族で条件を満たすすべての \(\sigma\) に対するニム列の公式，分割規則を制限した場合の結果，平行移動しても二つのニム列がある位置以降で一致しないこと，および有限オートマトンによる判定の必要十分条件を証明した。固定局面との和に関する定理~\ref{thm:main}(iii) については，固定局面が山の列である場合を \texttt{FixedFollower.lean} で，一般の有限不偏ゲームの局面である場合を \texttt{FixedSide.lean} で証明した。不一致点の密度が0の場合に関する第4.1節の結果は \texttt{SparseLevels.lean} で証明した。また，命題~\ref{prop:gap} を含む対数評価を導く整数の不等式も証明した。
+
+表~\ref{tab:profiles} の形式証明では，\(H_0,H_2\) に対応する二行に別の例を用いた。\texttt{StopOctal.Profile.adjacent} の例では，分割の際に取る石の個数は \(77225\)，ニム値の最大値は \(529\) である。コードは共通の接頭辞に \(tP_*\) 個の0を続け，最後の桁を2としたもので，\(P_*>0\) は定数である。\(t,t+1\) がそれぞれ表の第3行と第2行を実現するような \(t\) はいくらでも大きくとれる。\ref{app:levels} の二つの非周期的なレベル集合に関する定理と個数評価のための整数の不等式は，別の Lean プロジェクトで証明した。
+
+\begingroup\small
+\paragraph{生成AIの利用}
+著者は，構成や証明の検討，原稿の執筆，検証コードの作成，計算結果の照合，および論証の批判的な点検に ChatGPT 6.3 Astra を使用した。研究結果およびその記述については著者が責任を負う。
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\raggedright
+\bibitem{ww}
+E.~R. Berlekamp, J.~H. Conway and R.~K. Guy,
+\emph{Winning Ways for Your Mathematical Plays}, vol.~1, 2nd ed., A K Peters, 2001.
+
+\bibitem{ds}
+C.~P. dos Santos and J.~N. Silva,
+\href{https://emis.de/ft/4753}{Konane has infinite Nim-dimension},
+\emph{Integers} \textbf{8} (2008), G02.
+
+\bibitem{dmpr}
+E.~Duch\^ene, V.~Marsault, A.~Parreau and M.~Rigo,
+\href{https://doi.org/10.23638/DMTCS-22-4-5}{Taking-and-merging games as rewrite games},
+\emph{Discrete Math. Theor. Comput. Sci.} \textbf{22} (2020), no.~4, paper~5.
+
+\bibitem{eg}
+C.~Eggimann and L.~Grigoruk, A counterexample to Guy's periodicity conjecture for octal games,
+\href{https://hexagonmath.org/2612.02164v1}{Hexagon:2612.02164v1} (2026).
+
+\bibitem{fl}
+A. Flammenkamp, \href{https://wwwhomes.uni-bielefeld.de/achim/octal.html}{Octal games}, computational tables.
+
+\bibitem{gp}
+A. Gangolli and T. Plambeck, A note on periodicity in some octal games,
+\emph{Internat. J. Game Theory} \textbf{18} (1989), 311--320.
+
+\bibitem{gn}
+J.~P. Grossman and R.~J. Nowakowski,
+\href{https://doi.org/10.1017/9780511820809.010}{A ruler regularity in hexadecimal games},
+in \emph{Games of No Chance 4}, MSRI Publications \textbf{63} (2015), 115--128.
+
+\bibitem{gu}
+Qiyuan (Alex) Gu, A finite octal game whose nim-sequence is not ultimately periodic,
+\href{https://doi.org/10.5281/zenodo.25230944}{Zenodo:25230944} (2026).
+
+\bibitem{guy}
+R.~K. Guy,
+\href{https://library.slmath.org/books/Book29/files/unsolved.pdf}{Unsolved
+problems in combinatorial games},
+in \emph{Games of No Chance}, MSRI Publications \textbf{29} (1996),
+475--491.
+
+\bibitem{gs}
+R.~K. Guy and C.~A.~B. Smith,
+\href{https://doi.org/10.1017/S0305004100031509}{The \(G\)-values of various games},
+\emph{Proc. Cambridge Philos. Soc.} \textbf{52} (1956), 514--526.
+
+\bibitem{hn}
+D.~G. Horrocks and R.~J. Nowakowski,
+\href{https://math.colgate.edu/~integers/dg1/dg1.pdf}{Regularity in the
+\(\mathcal G\)-sequences of octal games with a pass},
+\emph{Integers} \textbf{3} (2003), G01.
+
+\bibitem{hex}
+S. Howse and R.~J. Nowakowski,
+\href{https://doi.org/10.1016/j.tcs.2003.08.013}{Periodicity and arithmetic-periodicity in hexadecimal games},
+\emph{Theoret. Comput. Sci.} \textbf{313} (2004), 463--472.
+
+\bibitem{dfa}
+K. Liang, A finite automaton approach to combinatorial games,
+\href{https://arxiv.org/abs/2608.13273v2}{arXiv:2608.13273v2} (2026).
+
+\bibitem{liang}
+K. Liang, Infinite subtraction games with periodic outcomes and aperiodic
+SG values, \href{https://arxiv.org/abs/2608.17654v2}{arXiv:2608.17654v2}
+(2026).
+
+\bibitem{lom}
+\v{S}. Lomi\v{c},
+\href{https://www.itspy.cz/wp-content/uploads/2019/10/49_prace.pdf}{\emph{Taking
+and Breaking Games}}, master's thesis, Czech Technical University in Prague,
+2019.
+
+\bibitem{long}
+C.~D. Long, Undecidability of eventual periodicity for finite octal games,
+\href{https://hexagonmath.org/2612.02207v1}{Hexagon:2612.02207v1} (2026).
+
+\bibitem{now}
+R.~J. Nowakowski,
+\href{https://library.slmath.org/books/Book71/files/GONC6-04.pdf}{Unsolved
+problems in combinatorial games},
+in \emph{Games of No Chance 6}, MSRI Publications \textbf{71} (2025),
+55--98.
+
+\bibitem{siegel}
+A.~N. Siegel, \emph{Combinatorial Game Theory}, Graduate Studies in Mathematics
+\textbf{146}, AMS, 2013.
+
+\bibitem{wald}
+J.~Waldmann,
+\href{https://doi.org/10.1007/3-540-45610-4_11}{Rewrite games},
+in \emph{Rewriting Techniques and Applications}, Lecture Notes in Computer Science
+\textbf{2378}, Springer, 2002, 144--158.
+
+\bibitem{one}
+Y. Yokouchi,
+\emph{Periodicity and boundedness in finite octal games with one splitting digit},
+2026, \texttt{one-splitting-digit/en/main.tex} in this collection.
+
+\end{thebibliography}
+\endgroup
+\end{document}
