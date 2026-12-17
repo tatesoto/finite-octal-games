@@ -6,7 +6,7 @@ Yuya Yokouchi
 
 [日本語版の論文と解説](README.ja.md) · [Verification guide](VERIFICATION.md) · [BibTeX](papers.bib)
 
-The first edition of the papers and verification materials is archived on [Zenodo](https://doi.org/10.5281/zenodo.25306346).
+Download the papers and verification materials from the [CC0 edition on GitHub Releases](https://github.com/tatesoto/finite-octal-games/releases/tag/2026-12-18-cc0).
 
 Two players take turns removing a permitted number of tokens from one heap. The player who cannot move loses. With finitely many removal amounts and no splitting, the winners for heaps of size $1,2,3,\ldots$ eventually repeat in a cycle.
 

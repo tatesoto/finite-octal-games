@@ -6,7 +6,7 @@
 
 [English](README.md) · [検証方法と形式証明の範囲](VERIFICATION.md) · [BibTeX](papers.bib)
 
-論文と検証資料の初版は [Zenodo](https://doi.org/10.5281/zenodo.25306346) で公開しています。
+論文と検証資料一式は [GitHub Releases の CC0 版](https://github.com/tatesoto/finite-octal-games/releases/tag/2026-12-18-cc0) からダウンロードできます。
 
 二人が交互に山を一つ選んで石を取り、取れなくなった側が負ける。取ってよい個数はあらかじめ有限通りに決めておく。山を分ける手がなければ、最初の一山の大きさを1個、2個、3個と増やすにつれて、先手勝ちと後手勝ちの並びはやがて周期的になる。
 
