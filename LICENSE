@@ -1,24 +1,15 @@
 Finite octal games
-Copyright (c) 2026 Yuya Yokouchi
 
-The applicable license depends on the file.
+CC0 1.0 Universal (CC0-1.0)
 
-Papers and documentation (CC BY 4.0)
-------------------------------------
-The English and Japanese papers (*.tex and *.pdf), documentation
-(*.md and README.txt), and bibliography (papers.bib) are licensed
-under the Creative Commons Attribution 4.0 International License.
+Yuya Yokouchi dedicates all material in this project for which he holds
+the relevant rights to the public domain under CC0 1.0 Universal. This
+covers the papers (TeX and PDF), documentation, bibliography, Lean proofs,
+software, octal codes, and verification materials, including the same
+material in earlier releases.
 
-See LICENSES/CC-BY-4.0.txt or https://creativecommons.org/licenses/by/4.0/.
-When reusing a paper, please credit Yuya Yokouchi and give the paper's
-title, a link to the license, and an indication of any changes.
+See LICENSES/CC0-1.0.txt or https://creativecommons.org/publicdomain/zero/1.0/.
 
-Software and verification data (MIT)
--------------------------------------
-The Lean proofs, Python scripts, Makefile, toolchain and repository
-configuration, octal codes, verification outputs, logs and checksum
-manifests are licensed under the MIT License. See LICENSES/MIT.txt.
-
-These grants cover only material for which the author holds the rights.
 Third-party material, including embedded fonts, remains subject to its
-own terms. The license texts themselves retain their original terms.
+own terms. The CC BY 4.0 and MIT terms in LICENSES/ document the grants
+made in earlier releases.

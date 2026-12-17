@@ -7,6 +7,7 @@ root = Path(__file__).resolve().parent
 name = "finite-octal-games"
 files = [
     "LICENSE", "LICENSES/CC-BY-4.0.txt", "LICENSES/MIT.txt",
+    "LICENSES/CC0-1.0.txt",
     ".gitattributes", ".gitignore", "Makefile", "README.md", "README.ja.md",
     "VERIFICATION.md", "papers.bib", "verify.py", "package.py", "SHA256SUMS",
 ]

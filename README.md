@@ -6,7 +6,7 @@ Yuya Yokouchi
 
 [日本語版の論文と解説](README.ja.md) · [Verification guide](VERIFICATION.md) · [BibTeX](papers.bib)
 
-The papers and verification materials are archived on [Zenodo](https://doi.org/10.5281/zenodo.25306346).
+The first edition of the papers and verification materials is archived on [Zenodo](https://doi.org/10.5281/zenodo.25306346).
 
 Two players take turns removing a permitted number of tokens from one heap. The player who cannot move loses. With finitely many removal amounts and no splitting, the winners for heaps of size $1,2,3,\ldots$ eventually repeat in a cycle.
 
@@ -146,8 +146,6 @@ All five papers include English and Japanese TeX sources and PDFs. The [verifica
 
 The author used ChatGPT 6.3 Astra to develop the constructions and proofs, draft the manuscripts, write verification code, check the calculations and critically review the arguments. The author takes responsibility for the results and their presentation.
 
-## Licenses
+## Public domain dedication
 
-© 2026 Yuya Yokouchi
-
-The papers (TeX and PDF), documentation and bibliography are licensed under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The Lean proofs, scripts, build files, octal codes and verification data are licensed under the [MIT License](LICENSES/MIT.txt). See [LICENSE](LICENSE) for the scope of each license.
+Yuya Yokouchi dedicates the papers, documentation, Lean proofs, code and verification materials to the public domain under [CC0 1.0 Universal](LICENSES/CC0-1.0.txt) to the extent he holds the relevant rights. See [LICENSE](LICENSE) for the scope and third-party terms.
